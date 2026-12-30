@@ -89,16 +89,16 @@ a{color:inherit}
 .lang-btn:focus-visible{outline:2px solid var(--red-hi);outline-offset:2px}
 
 /* ---------- intro ---------- */
-.intro{padding:2px 2px 22px}
-.eyebrow{margin:0 0 14px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.22em;color:var(--cream-2)}
+.intro{padding:2px 2px 22px;text-align:center}
+.eyebrow{margin:0 0 14px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.22em;padding-left:.22em;text-align:center;color:var(--cream-2)}
 .intro h1{
   margin:0 0 14px;
   font-size:clamp(31px, 9.2vw, 41px);
   line-height:1.13;letter-spacing:-.045em;font-weight:900;
-  color:var(--cream);word-break:keep-all;
+  color:var(--cream);word-break:keep-all;text-align:center;
 }
 .intro h1 .hl{color:var(--red-hi)}
-.lede{margin:0;color:var(--cream-2);font-size:13.5px;line-height:1.65;letter-spacing:-.012em;word-break:keep-all}
+.lede{margin:0;color:var(--cream-2);font-size:13.5px;line-height:1.65;letter-spacing:-.012em;word-break:keep-all;text-align:center}
 html[lang="en"] .lede{word-break:normal;letter-spacing:-.005em}
 
 /* ---------- paper receipt ---------- */
@@ -123,6 +123,7 @@ html[lang="en"] .lede{word-break:normal;letter-spacing:-.005em}
   font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--ink-3);
 }
 .rc-head .r{white-space:nowrap;text-align:right}
+.input-card .rc-head{justify-content:center;gap:16px}
 
 /* ---------- input card ---------- */
 .input-card{padding:16px 18px 22px}
@@ -210,7 +211,7 @@ html[lang="en"] .footnote{word-break:normal}
 
 .receipt{padding:18px 18px 22px}
 
-.rc-mast{margin:13px 0 0;font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+.rc-mast{margin:13px 0 0;font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:var(--ink);text-align:center}
 
 /* score ring block */
 .score-wrap{position:relative;display:flex;align-items:center;gap:12px;margin-top:14px;padding-bottom:10px}
@@ -219,10 +220,10 @@ html[lang="en"] .footnote{word-break:normal}
 .ring-ticks{fill:none;stroke:rgba(17,17,16,.28);stroke-width:5;stroke-dasharray:1.2 6.6}
 .ring-track{fill:none;stroke:rgba(17,17,16,.13);stroke-width:15}
 .ring-fill{fill:none;stroke:var(--red);stroke-width:15;stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)}
-.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;pointer-events:none}
-.ring-cap{font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.14em;color:var(--ink-3)}
-.ring-num{font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:62px;font-weight:900;line-height:1;letter-spacing:-.06em;color:var(--ink);margin-top:2px}
-.ring-max{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);letter-spacing:.06em;margin-top:1px}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;pointer-events:none;text-align:center}
+.ring-cap{font-family:var(--font-mono);font-size:8.5px;font-weight:700;line-height:1;letter-spacing:.14em;padding-left:.14em;color:var(--ink-3)}
+.ring-num{font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:62px;font-weight:900;line-height:1;letter-spacing:0;text-align:center;color:var(--ink);margin-top:2px}
+.ring-max{font-family:var(--font-mono);font-size:10px;line-height:1;color:var(--ink-3);letter-spacing:.06em;padding-left:.06em;margin-top:2px}
 .score-side{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1;padding-bottom:48px}
 .side-kicker{font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.16em;color:var(--ink-3)}
 .pct{margin-top:6px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--red);line-height:1.3}
@@ -251,19 +252,12 @@ html[lang="en"] .stamp-main{letter-spacing:.06em;font-size:15.5px}
 .rc-rule{border:0;border-top:1px solid var(--line);margin:14px 0 0;height:0}
 .rc-rule.dashed{border-top:1px dashed rgba(17,17,16,.28);margin:16px 0 0}
 
-.arch{margin-top:14px}
-.arch-kicker{display:block;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--red)}
+.arch{margin-top:14px;text-align:center}
+.arch-kicker{display:block;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.16em;padding-left:.16em;color:var(--red)}
 .arch strong{display:block;margin-top:6px;font-size:25px;font-weight:900;letter-spacing:-.04em;line-height:1.16;color:var(--ink);word-break:keep-all}
 html[lang="en"] .arch strong{letter-spacing:-.03em;word-break:normal;font-size:23px}
 .arch p{margin:8px 0 0;font-size:13.5px;font-weight:500;line-height:1.62;color:var(--ink-2);letter-spacing:-.012em;word-break:keep-all}
 html[lang="en"] .arch p{word-break:normal;letter-spacing:-.005em}
-
-.signals{
-  display:flex;flex-wrap:wrap;gap:4px 0;margin:11px 0 0;
-  font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.02em;line-height:1.5;color:var(--ink-3);
-}
-.signals span{white-space:nowrap}
-.signals span + span::before{content:"·";margin:0 6px;color:var(--ink-4)}
 
 .quote-box{margin-top:14px;padding:11px 12px 12px 13px;background:var(--paper-2);border-left:3px solid var(--red);border-radius:0 2px 2px 0}
 .quote-cap{display:block;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--ink-3)}
@@ -286,15 +280,15 @@ html[lang="en"] .diag li{word-break:normal;letter-spacing:-.005em}
 .metric-label{font-size:10.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink-3)}
 .metric-val{font-family:var(--font-mono);font-size:22px;font-weight:700;line-height:1.1;letter-spacing:-.04em;color:var(--ink);margin-top:3px}
 
-.verdict{margin-top:18px;padding-top:12px;border-top:2px solid var(--ink)}
-.verdict .kicker{display:block;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--ink-3)}
+.verdict{margin-top:18px;padding-top:12px;border-top:2px solid var(--ink);text-align:center}
+.verdict .kicker{display:block;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.16em;padding-left:.16em;color:var(--ink-3)}
 .verdict p{
   display:block;margin:6px 0 0;padding:0;
   font-size:17px;font-weight:900;line-height:1.5;letter-spacing:-.028em;color:var(--ink);word-break:keep-all;
 }
 html[lang="en"] .verdict p{letter-spacing:-.02em;word-break:normal;font-size:16px}
 
-.regret-line{margin:12px 0 0;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink-2);line-height:1.5}
+.regret-line{margin:12px 0 0;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink-2);line-height:1.5;text-align:center}
 .regret-line b{font-family:var(--font-mono);font-size:20px;font-weight:800;color:var(--red);letter-spacing:-.04em;margin:0 2px}
 
 .rc-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(17,17,16,.28)}
@@ -486,7 +480,6 @@ body > #nl-badge-frame{
           <span class="arch-kicker" data-i18n="archKicker">오늘의 유형 · TODAY'S TYPE</span>
           <strong id="archLabel">—</strong>
           <p id="archDesc">—</p>
-          <p class="signals" id="signalLine" aria-hidden="true"></p>
         </div>
 
         <div class="quote-box">
@@ -596,7 +589,7 @@ var UI = {
     elapsedHint: '선택 사항',
     analyzeBtn: '미련 온도 판독하기',
     errorEmpty: '결국 못 보낸 그 말을 먼저 적어 주세요.',
-    errorPunct: '한 글자 이상 적어 주세요. 기호만으로는 판독이 안 돼요.',
+    errorPunct: '기호만으로는 판독이 안 돼요. 짧게라도 말을 적어 주세요.',
     footnote: '재미와 정리용 판독이에요. 실제 관계 결정은 차분한 낮에 하세요.',
     trustStrong: '서버 저장 0%',
     trustText: '입력한 내용은 서버에 저장되지 않습니다 (브라우저 로컬 처리)',
@@ -648,7 +641,7 @@ var UI = {
     elapsedHint: 'Optional',
     analyzeBtn: 'Read the Lingering Temperature',
     errorEmpty: 'Write the text you never sent first.',
-    errorPunct: "Add at least one character — that's not enough to read.",
+    errorPunct: "Symbols alone aren't enough to read. Add a word or two.",
     footnote: 'Just for fun and a little closure. Make the real call in daylight.',
     trustStrong: 'Server storage 0%',
     trustText: 'Nothing is saved to a server. Everything runs in your browser.',
@@ -698,9 +691,9 @@ var LANG_DATA = {
       week:    { label:'1주 미만', total:+5, expect:+6,  regret:+3, guard:-3, night:+9,
                  line:'헤어진 지 한 주도 안 됐어. 지금 이 문장은 응급실 대기표를 뽑은 상태야.' },
       month:   { label:'1개월',    total:0,  expect:0,   regret:0,  guard:0,  night:0,
-                 line:'한 달쯤 됐어. 이 시기엔 재회보다 “잘 지내는지” 확인하려는 쪽에 가까워.' },
+                 line:'한 달쯤 됐어. 이 시기엔 재회보다 상대가 잘 지내는지 확인하려는 쪽에 가까워.' },
       months3: { label:'3개월+',   total:-4, expect:-6,  regret:+2, guard:+5, night:-4,
-                 line:'세 달이 넘었으면 이 말은 “보고 싶어서”보다 “아직 정리 못 했다”는 고백에 가까워.' },
+                 line:'세 달이 넘었으면 이 말은 그리움보다 아직 정리 못 했다는 고백에 가까워.' },
       year1:   { label:'1년+',     total:-7, expect:-11, regret:+3, guard:+8, night:-6,
                  line:'1년이 넘었으면 이 말은 상대보다 너 자신에게 보내는 편지에 가까워.' }
     },
@@ -712,9 +705,9 @@ var LANG_DATA = {
       week:    { label:'< 1 week',  total:+5, expect:+6,  regret:+3, guard:-3, night:+9,
                  line:"It hasn't even been a week. Right now this sentence is sitting in the ER waiting room." },
       month:   { label:'1 month',   total:0,  expect:0,   regret:0,  guard:0,  night:0,
-                 line:"About a month in. At this stage it's less “I miss you” and more “just checking you're okay.”" },
+                 line:"About a month in. At this stage it's less about missing them and more about just checking they're okay." },
       months3: { label:'3+ months', total:-4, expect:-6,  regret:+2, guard:+5, night:-4,
-                 line:'Past three months, this reads less like “I miss you” and more like a confession that you never let go.' },
+                 line:'Past three months, this reads less like missing them and more like a confession that you never let go.' },
       year1:   { label:'1 year+',   total:-7, expect:-11, regret:+3, guard:+8, night:-6,
                  line:'More than a year on, this reads less like a message to them and more like a letter to yourself.' }
     },
@@ -726,867 +719,898 @@ var METRIC_KEYS = ['expect', 'regret', 'guard', 'night'];
 var SPOTIFY_URL = 'https://open.spotify.com/track/5c3n27oRpoJnlCScvHHCHu';
 
 /* =====================================================================
-   ARCHETYPES — 25 distinct reads (24 curated + brain-rot fallback).
-   Each has: range, stamp, label, desc, 3 verdicts, 2 obs lines, 4 pool lines,
-   base metrics + regret bonus. Placeholders: {q} {len} {style} {punct} {hour} {qmark}
+   ARCHETYPES — 36 distinct reads mapped to 10 tone buckets.
+   Each has: range, stamp, label, desc, bucket, base metrics + regret bonus.
+   Bullets + verdict come from TONE[bucket]: hooks x reads x cons x verdicts
+   (6 x 6 x 6 x 4 = 864 per archetype; 36 x 864 = 31,104 distinct cards).
+   Placeholders: {q} (user's quote) {tok} (matched word)
    ===================================================================== */
 var ARCH = {
 
   rage: {
     lo:78, hi:94, stamp:{ko:'캡처 박제 주의', en:'SCREENSHOT BAIT'},
-    label:{ko:'고소장 직전 분노 발사형', en:'Pre-Lawsuit Rage Text'},
-    desc:{ko:'욕까지 꺼냈으면 아직 한참 남았다. 진짜 잊었으면 그 글자 치느라 손가락도 안 움직였어.',
-          en:"If you were really over them, you wouldn't spend the calories typing four angry words."},
-    verdicts:{
-      ko:['이거 보내면 상대가 반성하는 게 아니라 캡처해서 단톡방에 올리고 팝콘 뜯어.',
-          '지금 보내면 증거는 상대 폰에, 후회는 네 폰에 남는다.',
-          '이 문장의 목적지는 상대가 아니라 너의 3일 뒤 아침이야.'],
-      en:["Send it and they won't reflect — they'll screenshot it and pass the popcorn.",
-          'The receipt lives on their phone. The regret lives on yours.',
-          "This message's real destination is your own morning, three days from now."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 감정 원기옥을 이렇게 압축해 놓고 차분한 척은 안 통한다.',
-          '“{q}”에서 거친 단어랑 {style}가 동시에 잡혀. {hour}에 이걸 입력하는 손은 이미 안 잠들었지.',
-          '“{q}”, {len}글자. 욕을 고르는 데 0.4초, 보내기 전에 지우는 데는 아마 한 시간 넘게 쓸 거야.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. A whole furnace compressed into {len} characters.',
-          '“{q}” at {hour}. The hand typing this is not asleep, and neither is whatever is left of your pride.',
-          '“{q}” — {len} chars. Picking the word took 0.4 seconds; deleting it before sending will take an hour.']
-    },
-    pool:{
-      ko:['욕은 미련의 뒷면이야. 기대가 남아 있으니까 화가 나는 거야.',
-          '4글자에 감정 원기옥 다 몰아넣었네. 진짜 잊었으면 욕 치는 칼로리도 아까워서 잤지.',
-          '이걸 보내도 상대는 “어쩌라고”가 먼저 나와. 읽씹하면 너는 화가 아니라 답장을 기다리며 잠들어.',
-          '욕설이 들어간 순간 상대는 스크린샷 버튼을 찾고 있어. 네 말보다 그 버튼이 먼저 반응한다.'],
-      en:["Rage is the back side of missing them. You're angry because you still expected something.",
-          "Four words, a full furnace of feeling — if you were truly over it, you'd be asleep, not proofreading.",
-          "They'll hit 'whatever' before it lands. Left on read, you won't be angry — you'll be waiting for a reply.",
-          "One swear in and they've already found the screenshot button. It reacts faster than they will."]
-    },
+label:{ko:'고소장 직전 분노 발사형', en:'Pre-Lawsuit Rage Text'},
+desc:{ko:'욕까지 꺼냈으면 아직 한참 남았다. 진짜 잊었으면 그 말 치느라 손가락도 안 움직였어.',
+          en:"If you were really over them, you wouldn't spend the calories typing this."},
+    bucket:'rage',
     m:{expect:52, regret:76, guard:40, night:82}, rb:12
   },
 
   petty_curse: {
     lo:68, hi:86, stamp:{ko:'드립 압수', en:'PETTY CURSE'},
-    label:{ko:'하찮은 저주 투척형', en:'Petty Chaos Curse'},
-    desc:{ko:'화난 건 알겠는데 저주가 급식실 수준이라 무서움이 0이야. 받는 순간 슬픔은 사라지고 어이만 남는다.',
+label:{ko:'하찮은 저주 투척형', en:'Petty Chaos Curse'},
+desc:{ko:'화난 건 알겠는데 저주가 급식실 수준이라 무서움이 0이야. 받는 순간 슬픔은 사라지고 어이만 남는다.',
           en:"You're clearly furious, but the curse level is elementary-school cafeteria. Terrifying? Zero."},
-    verdicts:{
-      ko:['분노는 100인데 공격력은 3이야. 이 말 보내면 3년 뒤에도 명절마다 생각남.',
-          '이거 보내면 이별 슬픔은 싹 사라지고 상대는 그냥 개터질 거야.',
-          '저주가 이렇게 귀여우면 상대가 화내기도 민감해져. 지금은 그냥 드립 압수.'],
-      en:["Rage level 100, attack power 3. They'll still remember this at family holidays in three years.",
-          "Send it and the heartbreak evaporates on contact — they'll just burst out laughing.",
-          "A curse this cute makes it awkward to even be angry. Petty draft impounded."]
-    },
-    obs:{
-      ko:['“{q}” 속에 하찮은 저주가 {len}글자로 정성껏 포장돼 있어. {style}에 {punct}까지 붙은 걸 보면 진심으로 유치할 작정이야.',
-          '“{q}” — 진짜로 이 단어를 {hour}에 고민해서 고른 거야? 그 정성에서 좀 웃겨.',
-          '“{q}” {len}글자. 울고 싶은데 대신 이 말을 고른 걸 보면 그냥 드립 압수가 답이야.'],
-      en:['“{q}” — {len} chars of hand-wrought petty curse, {style}, {punct}.',
-          '“{q}” at {hour}. You actually thought about that word and then typed it. That is the funny part.',
-          '“{q}” — {len} chars. You wanted to cry and chose this instead. Petty draft impounded.']
-    },
-    pool:{
-      ko:['이 정도 저주면 상대에게 피해보다 웃음이 먼저 도착함.',
-          '미련이 남아서 쓰는 걸 저주로 포장했네. 결국 하고 싶은 말은 “나 아직 신경 쓰임”임.',
-          '보내면 슬픔은 사라지고 둘 다 흙탕물. 그래도 이 저주는 너무 구려서 3점짜리임.',
-          '화난 통에 이런 말을 고르는 거 자체가 아직 여유가 남았다는 증거야.'],
-      en:["At this level of curse, they'll be too busy laughing to be hurt.",
-          "You dressed the lingering in a curse. What you actually mean is: 'I still care.'",
-          "Send it and the sadness vanishes — you both just end up muddy. Also, this curse is a 3 out of 10.",
-          "Picking a word like “{q}” in the heat of it is proof you have room left to be silly."]
-    },
+    bucket:'absurd',
     m:{expect:44, regret:68, guard:52, night:78}, rb:8
   },
 
   blame: {
     lo:72, hi:90, stamp:{ko:'탓 전가 적발', en:'BLAME SHIFT'},
-    label:{ko:'가스라이팅·네 탓 전가형', en:'Gaslight & Blame Shift'},
-    desc:{ko:'“네가 그랬잖아”로 시작해서 “내가 왜 이렇게 됐는지”로 끝난다. 책임은 죄다 상대 쪽으로 택배 발송 중.',
-          en:"Starts with 'you did this' and ends with 'look what you made me do.' All blame, shipped next-day."},
-    verdicts:{
-      ko:['상대는 쓰읍 하고 닫을 거고, 너는 “내 말이 틀렸어?”라며 더 열받을 거야.',
-          '책임을 다 떠넘겨도 그 문장을 쓰고 있는 사람은 여기야.',
-          '이 문장을 보내면 끝까지 너는 피해자고, 상대는 가해자로 남는다. 그게 정리라면 보내.'],
-      en:["They'll exhale, close the phone, and you'll get angrier because 'I wasn't wrong.'",
-          'You can hand over every ounce of blame — the person typing it is still you.',
-          "Send it and you stay the victim, they stay the villain. If that's closure, go ahead."]
-    },
-    obs:{
-      ko:['“{q}” — {len}글자, {style}, {punct}. ‘탓할 거 다 찾아놨다’는 게 문장 구조에서 바로 보여.',
-          '“{q}” — {hour}에 이 대목을 다시 쓰고 있다면, 아직 너는 상대 해명이 기다려지는 거야.',
-          '“{q}” {len}글자에 {punct}. 문장이 딱 ‘범인 지목용’으로 조립돼 있어.'],
-      en:['“{q}” — {len} chars of clean blame, {style}, {punct}. The sentence is built to have a culprit.',
-          '“{q}” at {hour}. If you are still editing this part, what you want is not an apology — it is an explanation.',
-          '“{q}” — {len} chars, {punct}. Assembled with one purpose: naming a defendant.']
-    },
-    pool:{
-      ko:['상대가 “미안” 하면 그건 거짓말이야. 미안함은 해결보다 입에 붙어서 쓰는 말임.',
-          '책임을 전가하는 문장은 상대가 변명을 늘어놓게 만들 뿐, 너의 상처를 줄여 주지 않아.',
-          '따지고 싶은 게 아니라 상대가 아직 너를 무시 못 하게 하고 싶은 거잖아.',
-          '이 문장의 화살은 상대를 향한 척 자기를 향하고 있어. 상대가 없어도 너는 계속 해설을 붙일 거야.'],
-      en:["If they say 'sorry' now it will be a lie — sorry is just the cheapest way to end the scene.",
-          "Blame only makes them explain themselves. It will never shrink the bruise.",
-          "You don't want a debate. You want to make sure they can't ignore you.",
-          "The arrow points at them, but it's aimed at you. Even with them gone, you'll keep narrating this."]
-    },
+label:{ko:'가스라이팅·네 탓 전가형', en:'Gaslight & Blame Shift'},
+desc:{ko:'탓으로 시작해서 변명으로 끝난다. 책임은 죄다 상대 쪽으로 택배 발송 중.',
+          en:'Built like a court filing: every line names a defendant. All blame, shipped next-day.'},
+    bucket:'rage',
     m:{expect:60, regret:76, guard:46, night:78}, rb:10
   },
 
   cold_cut: {
     lo:44, hi:68, stamp:{ko:'깔끔한 손절', en:'CLEAN CUT'},
-    label:{ko:'칼 차단 손절 선언형', en:'Cold Cutoff, Door Slammed'},
-    desc:{ko:'“끝” 한 글자로 문을 닫고 잠그는 타입. 다만 문 앞에서 열쇠를 만지작거리는 소리가 들린다.',
-          en:'One word to close the door and bolt it. Pity about the jingling keys just outside.'},
-    verdicts:{
-      ko:['보내고 나면 슬픔보다 “잘 보냈다”는 뿌듯함이 10분 갈 거고, 그다음 밤이 길어져.',
-          '차단은 상대를 막는 게 아니라 너의 알림 버튼을 막는 일이야.',
-          '이 문장을 보내면 끝이 아니라, 끝이라고 말한 사람이 계속 끝을 다시 세게 돼.'],
-      en:["Send it and you'll feel smug for ten minutes. Then the night gets long.",
-          'Blocking cuts them off from your phone, not from your head.',
-          "Say 'it's over' and you'll spend weeks re-explaining 'over.'"]
-    },
-    obs:{
-      ko:['“{q}”, {len}글자, {style}, {punct}. 짧게 자르는 척하지만 정리 문장을 이렇게 다듬었다면 아직 정리 중이야.',
-          '“{q}”를 보내기 전에 지운 횟수를 세어 봐. {hour}에 이걸 다시 보고 있다면 그게 진짜 대답이야.',
-          '“{q}” {len}글자에 {punct}. 칼 같은데 칼날이 조금 흔들려.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. Short and final-looking, yet you polished it.',
-          'Count how many times you deleted “{q}” before sending. At {hour}, you are still editing it — that is the real answer.',
-          '“{q}” — {len} chars, {punct}. A blade, but a slightly shaky one.']
-    },
-    pool:{
-      ko:['“다신”이라는 말은 두 번 이상 반복하게 되어 있는 문장이야. 진짜 끝은 보통 말없이 찾아와.',
-          '깔끔한 정리의 시작은 문장이 아니라 차단 버튼이야. 그건 아직 안 눌렀지?',
-          '“끝”이라고 쓴 사람이 “끝이 맞아?” 하고 다시 확인하면 상대는 이미 준비된 답을 꺼내.',
-          '정리할 사람은 이 문장을 절반만 쓰고 보내지 않아. 너는 전부 쓰고 오탈자까지 봤어.'],
-      en:["'Never again' is a sentence people repeat at least twice. Real endings usually arrive quietly.",
-          "A clean cut starts at the block button, not at this sentence. You haven't pressed it yet, have you?",
-          "Come back to double-check 'it's over' and they'll already have an answer ready.",
-          "Someone truly done writes half of this and doesn't send it. You wrote all of it and checked the spelling."]
-    },
+label:{ko:'칼 차단 손절 선언형', en:'Cold Cutoff, Door Slammed'},
+desc:{ko:'한 마디로 문을 닫고 잠그는 타입. 다만 문 앞에서 열쇠를 만지작거리는 소리가 들린다.',
+          en:'One line to close the door and bolt it. Pity about the jingling keys just outside.'},
+    bucket:'closure',
     m:{expect:34, regret:46, guard:84, night:46}, rb:-4
   },
 
   fake_blessing: {
     lo:56, hi:78, stamp:{ko:'품격 포장', en:'DIGNIFIED EXIT'},
-    label:{ko:'품격 있는 척 인사형', en:'Fake Blessing, Dignified Exit'},
-    desc:{ko:'“행복해” “좋은 사람 만나”로 끝내면 멋진 사람처럼 보일 줄 알았다. 마지막 마침표까지 세 번 고친 게 티 난다.',
-          en:'Ending with "be happy" and "find someone good" to look graceful. The thrice-edited period gives you away.'},
-    verdicts:{
-      ko:['상대는 “고마워”라고 답할지 몰라. 그 한 마디가 진짜로 날아오면 너는 아마 한참 멈춰 있을 거야.',
-          '축복하는 척했지만 마음속엔 “다른 사람 만나지 마”가 세 번째 줄에 숨어 있어.',
-          '이건 작별이라기보다 마지막 자존심 방어야. 문은 닫은 척 열어 두고 있다.'],
-      en:["They might just say 'thanks.' If that one word actually lands, it'll stop you cold.",
-          "You're blessing them, but line three still quietly says 'don't date anyone else.'",
-          "This isn't goodbye so much as a last stand for your pride. The door is closed — with a gap."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 작별 문장치고 썩 정성껏 포장돼 있어. 축복일 리가 없어.',
-          '“{q}”는 상대를 보내는 말인데, 그 말을 고르느라 {hour}까지 깨어 있었어.',
-          '“{q}”, {len}글자. 인사치고 문장이 너무 곱다. 뒤에 뭘 숨겼다는 뜻이야.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. Carefully gift-wrapped for a goodbye that is not a goodbye.',
-          '“{q}” is meant to send them off, yet you stayed up until {hour} picking the wording.',
-          '“{q}” — {len} chars. Too polished for a goodbye. That means something is hidden behind it.']
-    },
-    pool:{
-      ko:['“행복해” 대신 “행복해 줘”라고 쓰고 싶었던 거 아니야? 요구가 새어 나오기 전에 지워.',
-          '품격 있는 이별은 쿨해서 나오는 게 아니라, 상대가 너를 어떻게 기억할지가 신경 쓰여서 나와.',
-          '진짜 축복은 보내고 나서 안 보는 거야. 문장으로 남기면 그건 축복이 아니라 성적표.',
-          '상대가 “너도 행복해”라고 답하면 바로 답장을 지우고 다시 쓸 타입이야.'],
-      en:["You wanted to write 'be happy — with me,' didn't you? Delete it before the demand leaks out.",
-          "Dignified exits don't come from being cool — they come from caring how they'll remember you.",
-          "A real blessing is sent silently. Put it in writing and it's a report card.",
-          "If they reply 'you too,' you're the type to delete and rewrite your answer immediately."]
-    },
+label:{ko:'품격 있는 척 인사형', en:'Fake Blessing, Dignified Exit'},
+desc:{ko:'축복하는 말로 끝내면 멋진 사람처럼 보일 줄 알았다. 마지막 점 하나까지 세 번 고친 게 티 난다.',
+          en:'Ending on a blessing to look graceful. The thrice-edited final mark gives you away.'},
+    bucket:'closure',
     m:{expect:46, regret:58, guard:82, night:56}, rb:2
   },
 
   drunk: {
     lo:84, hi:97, stamp:{ko:'알코올 압수', en:'PHONE CONFISCATED'},
-    label:{ko:'새벽 3시 알코올 자폭형', en:'3 A.M. Drunk-Dial Hazard'},
-    desc:{ko:'자음 남발은 알코올 함량 표시야. 진심과 오타가 같은 속도로 튀어나와서 내일 아침 검색 기록만 더럽힌다.',
+label:{ko:'새벽 3시 알코올 자폭형', en:'3 A.M. Drunk-Dial Hazard'},
+desc:{ko:'자음 남발은 알코올 함량 표시야. 진심과 오타가 같은 속도로 튀어나와서 내일 아침 검색 기록만 더럽힌다.',
           en:'Keyboard-mash meets liquid courage. The truth slipped out between the typos, and tomorrow morning gets to clean up.'},
-    verdicts:{
-      ko:['폰은 냉장고에, 문장은 내일 아침에 다시 써. 근데 내일 아침엔 더 못 씀.',
-          '이걸 보내면 상대는 “취했구나”로 요약해 버려. 아주 깔끔하게 무시당할 거야.',
-          '타자 속도가 진심의 속도다. 지금 너는 한 시도 쉬지 않고 상대를 부르고 있어.'],
-      en:["Phone in the fridge. Rewrite it at noon — except at noon you won't be braver.",
-          "They'll sum it up as 'they were drunk' and ignore it with surgical precision.",
-          "Typing speed is truth speed. Right now you're calling them nonstop."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 자음이랑 오타가 한 문장에 공존해. 이건 문장이 아니라 혈중알코올농도야.',
-          '“{q}”에 반복까지. {hour}에 이 속도로 타자 친 거면 문장보다 손가락이 먼저 술 취했음.',
-          '“{q}” {len}글자, {punct}. 내일 아침 이 문장을 다시 읽을 너를 지금 벌써 걱정해야 해.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. Laughs and typos in one breath; that is a blood-alcohol reading, not a sentence.',
-          '“{q}” with repetition, typed at {hour}. Your fingers got drunk before your brain did.',
-          '“{q}” — {len} chars, {punct}. I am already worried about tomorrow-morning you reading this.']
-    },
-    pool:{
-      ko:['ㅋㅋㅋㅋ와 ㅠㅠㅠ가 같은 문장에 있으면 그건 감정이 아니라 알코올 함량 표시임.',
-          '내일 아침 “어제 뭐 보냈지” 검색 기록이 오늘 문장보다 길어질 거야.',
-          '술 취해서 보낸 문장은 취할 때는 시처럼 보이고, 깬 다음 날엔 초등학생 일기처럼 보여.',
-          '지금 굳이 보내고 싶은 게 아니라, 한 대답이라도 오면 좋겠어서 손이 나가는 거지.'],
-      en:["Laughs and tears in the same line isn't emotion — it's a proof-of-alcohol label.",
-          "Tomorrow's 'what did I send last night' search history will be longer than this message.",
-          "Drunk texts read like poetry at 3 a.m. and like a fourth-grader's diary by noon.",
-          "You don't really want to send it. You just want any reply to come back."]
-    },
+    bucket:'absurd',
     m:{expect:68, regret:90, guard:44, night:97}, rb:18
   },
 
   begging: {
     lo:88, hi:98, stamp:{ko:'차단 권장', en:'BLOCK BUTTON'},
-    label:{ko:'무릎 꿇기 3초 전 전형', en:'Direct Begging, 3 Seconds From Kneeling'},
-    desc:{ko:'“보고 싶어”보다 “제발”이 먼저 나왔다. 자존심은 이미 바닥에 내려놓고 문 앞에 두드리는 중.',
-          en:'"Please" got there before "I miss you." Your pride is already on the floor, knocking.'},
-    verdicts:{
-      ko:['한 번만 더라고 말하는 순간, 상대는 “두 번은 없다”고 확신하게 돼.',
-          '지금 보내면 답장이 한 줄로 줄고, 너의 문장은 점점 길어진다.',
-          '무릎 꿇고 보내면 상대는 일어서서 받아. 그게 이 게임의 룰이야.'],
-      en:["The moment you say 'just once more,' they're sure it will never be just once.",
-          "Send it and their replies shrink to one line while your drafts keep growing.",
-          "Kneel to send it, they read it standing. Those are the rules."]
-    },
-    obs:{
-      ko:['“{q}” + {len}글자 + {style} + {punct}. “제발”이 문장의 주인공이야. 그 단어가 나오면 뒤는 전부 각주로 보여.',
-          '“{q}”를 {hour}에 쓰고 있다면, 오늘 그만큼 참다가 결국 이 말이 먼저 나온 거야.',
-          '“{q}” {len}글자에 {punct}. 문장이 통째로 사정하고 있어.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. "Please" is the main character; everything after it is a footnote.',
-          'Typing “{q}” at {hour} means you held it in all day and finally this came out first.',
-          '“{q}” — {len} chars, {punct}. The whole sentence is pleading.']
-    },
-    pool:{
-      ko:['애원하는 문장일수록 상대의 답장은 짧아져. 길게 쓴 만큼 받는 건 한 줄이야.',
-          '“돌아와”는 질문이 아니라 100% 확률로 안 돌아오는 쪽에 목숨을 거는 거야.',
-          '제발이라는 말이 두 번 들어갔다면 그건 이미 부탁이 아니라 압박이야.',
-          '상대가 조금만 마음 약하게 굴면 너는 다시 처음부터 전부 해 주겠다고 할 타입.']
-    ,en:["The more you plead, the shorter their reply. Write longer, receive one line.",
-          "'Come back' isn't a question — it's betting 100% on the side that never comes back.",
-          "If 'please' shows up twice, it's no longer a request. It's pressure.",
-          "The second they soften even a little, you'll volunteer to redo everything from scratch."]
-    },
+label:{ko:'무릎 꿇기 3초 전형', en:'Direct Begging, 3 Seconds From Kneeling'},
+desc:{ko:'사정하는 말이 그리움보다 먼저 나왔다. 자존심은 이미 바닥에 내려놓고 문 앞에 두드리는 중.',
+          en:'Pleading arrived before the missing did. Your pride is already on the floor, knocking.'},
+    bucket:'pleading',
     m:{expect:93, regret:94, guard:10, night:92}, rb:16
   },
 
   miss: {
     lo:80, hi:93, stamp:{ko:'미련 과다', en:'LINGERING OVERLOAD'},
-    label:{ko:'보고 싶음·향수 폭발형', en:'Raw Missing & Nostalgia'},
-    desc:{ko:'돌아와 달라고 하지도 않았는데 문장 전체가 “보고 싶다”로 울고 있다. 향수가 뼛속까지 배어 있는 타입.',
-          en:"You didn't even ask them to come back — the whole sentence is just 'I miss you' crying out loud."},
-    verdicts:{
-      ko:['이 말은 상대에게 가는 게 아니라 네 안에 있는 그 시절로 돌아가는 말이야.',
-          '보내면 상대는 한참 보다가 “나도”라고 답할지, 아니면 점 세 개만 남길지 몰라.',
-          '지금 보내면 옛날 사진 앨범을 다시 여는 것과 같아. 닫는 건 훨씬 오래 걸려.'],
-      en:["This isn't going to them — it's going back to the version of you that lived in that time.",
-          "They'll stare at it for a while, then either type 'me too' or leave three dots hanging.",
-          "Sending it is reopening an old photo album. Closing it takes far longer."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자, {style}, {punct}. 요구하는 말은 없는데 문장 전체가 보고 싶다고 울고 있어.',
-          '“{q}” — {hour}에 이 단어가 떠오른 건 갑자기가 아니라, 오늘 하루 내내 그 자리에 있었다는 뜻이야.',
-          '“{q}” {len}글자에 {punct}. 이 문장은 보내는 게 아니라 꺼내는 거야.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. No demands in it, yet the whole sentence is crying miss-you.',
-          '“{q}” at {hour} — not sudden. That thought was sitting in the same spot all day.',
-          '“{q}” — {len} chars, {punct}. You are not sending this. You are taking it out.']
-    },
-    pool:{
-      ko:['“갑자기 생각나서”는 거짓말이야. 그 생각이 안 난 시간을 세는 게 더 빠를 정도니까.',
-          '기억은 상대가 아니라 그때의 날씨와 노래까지 같이 데려와. 그래서 더 못 놓지.',
-          '보고 싶다는 말은 사실 “그때로 돌아가고 싶다”는 말이고, 그건 상대 혼자서는 못 이뤄 줘.',
-          '그 사람이 그리운 게 아니라 그 사람 옆에서 아무렇지 않았던 네가 그리운 걸 수도 있어.'],
-      en:["'Out of nowhere' is a lie — count how few minutes today it wasn't there.",
-          "Memory brings back the weather and the song, not just the person. That's why it's harder to put down.",
-          "'I miss you' really means 'I want that time back,' and they can't give that to you alone.",
-          "Maybe it's not them you miss — it's the version of you that was okay next to them."]
-    },
+label:{ko:'보고 싶음·향수 폭발형', en:'Raw Missing & Nostalgia'},
+desc:{ko:'돌아와 달라고 하지도 않았는데 문장 전체가 보고 싶다는 말로 울고 있다. 향수가 뼛속까지 배어 있는 타입.',
+          en:"You didn't even ask them to come back — the whole sentence is crying that you miss them."},
+    bucket:'pleading',
     m:{expect:76, regret:82, guard:24, night:88}, rb:10
   },
 
   night_wait: {
     lo:82, hi:95, stamp:{ko:'읽씹 확정', en:'LEFT ON READ'},
-    label:{ko:'새벽 2시 읽씹 대기형', en:'2 A.M. Left-on-Read Standby'},
-    desc:{ko:'묻는 척하지만 사실은 기다리는 중. 답장이 오는 시간만큼 밤이 길어지는 타입.',
+label:{ko:'새벽 2시 읽씹 대기형', en:'2 A.M. Left-on-Read Standby'},
+desc:{ko:'묻는 척하지만 사실은 기다리는 중. 답장이 오는 시간만큼 밤이 길어지는 타입.',
           en:'Asking, but really waiting. Every minute before the reply stretches the night longer.'},
-    verdicts:{
-      ko:['지금 누르면 상대는 낮에 읽고, 너는 밤새 그 알림을 기다리게 돼.',
-          '질문 한 줄에 상대의 하루가 들어오겠냐마는, 너의 밤은 이미 전부 들어가 있어.',
-          '이 문장을 보내면 읽씹 확정은 아니어도, 새벽 3시에 다시 확인하는 건 확정이야.'],
-      en:["They'll read it at noon. You'll wait all night.",
-          "A one-line question won't fit their whole day, but your whole night is already in it.",
-          "Send it and 'left on read' isn't guaranteed — but re-checking at 3 a.m. is."]
-    },
-    obs:{
-      ko:['“{q}” 끝 {len}글자에 {style}, {punct}. 질문 한 개에 물음표 {qmark}개. 대답만 열리면 그다음 문장은 이미 머릿속에 써 놨지?',
-          '“{q}”를 {hour}에 보내는 건 질문이 아니라 “나 아직 여기 있어”라는 생존 신고야.',
-          '“{q}” {len}글자, {punct}. 대답을 듣고 싶은 게 아니라, 대답이 오는지 보고 싶은 거야.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. One question, {qmark} question mark(s). Once they answer, you already know what you will type next.',
-          'Sending “{q}” at {hour} is not a question — it is a survival flare: "I am still here."',
-          '“{q}” — {len} chars, {punct}. You do not want the answer. You want to watch whether an answer comes.']
-    },
-    pool:{
-      ko:['“뭐해”는 상대의 답장 속도를 재는 초시계야. 그런데 그 초시계는 대개 멈춰 있어.',
-          '“자?” 한 글자에 질문 만 개를 눌러 담았어. 상대는 원문 하나만 읽을 텐데도.',
-          '답장이 빨리 오면 좋고, 안 오면 “자겠지” 하면서 30분 뒤에 또 확인할 타입.',
-          '낮에 보내면 그냥 안부지만, 지금 보내면 “아직 못 잤어”의 의미로 읽혀. 그게 문제야.'],
-      en:["'What are you doing' is a stopwatch for their reply speed. The stopwatch is usually frozen.",
-          "One word, ten thousand questions packed inside. They'll only read the one.",
-          "Fast reply, great. No reply, you'll say 'they're asleep' and check again in 30 minutes.",
-          "At noon it's a check-in. At this hour it reads as 'I'm still awake.' That's the problem."]
-    },
+    bucket:'pleading',
     m:{expect:88, regret:80, guard:30, night:96}, rb:8
   },
 
   weather: {
     lo:74, hi:90, stamp:{ko:'안부 핑계', en:'CHECK-IN EXCUSE'},
-    label:{ko:'날씨·안부 핑계형', en:'Weather & Daily Excuse'},
-    desc:{ko:'“추워” “밥은 먹었어”. 날씨와 안부로 문을 두드리지만, 문 뒤에서 하고 싶은 말은 하나야: 나 아직 네 소식 궁금해.',
-          en:'"It\'s cold." "Did you eat?" Knocking with weather and small talk — but the only real line is: I still wonder about you.'},
-    verdicts:{
-      ko:['상대가 “응 먹었어”라고 답하면 너는 그 두 글자로 하루종일 버틸 거야.',
-          '날씨 걱정인 척했지만 사실은 오늘 상대 머리카락이 바람에 날리는지 궁금한 거야.',
-          '안부는 가장 안전한 핑계이자, 가장 자주 들키는 핑계야.'],
-      en:["If they reply 'yeah, ate,' you'll survive the whole day on those two words.",
-          "You're pretending to care about the weather — really you're wondering if the wind touched their hair today.",
-          'A check-in is the safest excuse and the one that gets caught the most.']
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 걱정하는 척했지만 사실은 네가 먼저 안부를 묻고 싶었던 거야.',
-          '“{q}” — {hour}에 날씨 얘기를 꺼낸 건 날씨가 궁금해서가 아니라 상대 얼굴이 궁금해서야.',
-          '“{q}” {len}글자에 {punct}. 안부의 탈을 쓴 “보고 싶어”야.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. Sounds like concern; really you just wanted to ask first.',
-          'Bringing up the weather at {hour} is not about the weather. It is about their face.',
-          '“{q}” — {len} chars, {punct}. It is "I miss you" wearing a check-in costume.']
-    },
-    pool:{
-      ko:['“밥은 먹었어”는 상대의 식사보다 네가 지금 누구를 생각하는지가 먼저야.',
-          '“추워”라니. 날씨 이야기로 문을 두드리는 척했지만 문 뒤에 있는 사람은 너야.',
-          '안부로 시작한 대화는 대개 “그래서 잘 지내?”까지 세 문장 안에 도착해.',
-          '이런 문장을 보낼 거면 차라리 “보고 싶어”가 정직해. 안부는 그 말을 숨기는 껍질이야.'],
-      en:["'Did you eat' is less about their meal and more about who's on your mind right now.",
-          "'It's cold' — knocking with the weather, but the person behind the door is you.",
-          "Small talk hits 'so, how have you been?' within three lines, every time.",
-          "If you're sending anything, 'I miss you' is more honest. Small talk is just its shell."]
-    },
+label:{ko:'날씨·안부 핑계형', en:'Weather & Daily Excuse'},
+desc:{ko:'날씨와 안부로 문을 두드리지만, 문 뒤에서 하고 싶은 말은 하나야: 나 아직 네 소식 궁금해.',
+          en:'Weather. A quick did-you-eat. Knocking with small talk — but the only real line is: I still wonder about you.'},
+    bucket:'excuse',
     m:{expect:78, regret:72, guard:52, night:74}, rb:5
   },
 
   excuse: {
     lo:71, hi:89, stamp:{ko:'핑계 기각', en:'EXCUSE OVERRULED'},
-    label:{ko:'핑계 포장 재접속 시도형', en:'The Hoodie-Return Excuse'},
-    desc:{ko:'“짐 돌려줄게” “충전기 아직 있어?”. 물건은 진짜지만 그 물건은 대화를 여는 열쇠로 쓰일 물건이야.',
-          en:'"I\'ll return your stuff." "Still got my charger?" The item is real. So is the excuse — it\'s just a key to open a conversation.'},
-    verdicts:{
-      ko:['후드티도 충전기도 택배가 되는데, 네 미련만 택배가 안 된다.',
-          '상대는 이 핑계를 백에 하나 안 믿어. 하지만 답장은 해 줄지도 몰라.',
-          '물건 돌려주는 척하며 만날 시간을 묻는 순간, 핑계는 이미 들켰어.'],
-      en:["A hoodie can ship. A charger can ship. Your lingering can't.",
-          "They don't believe this excuse for a second. But they might still reply.",
-          "The moment you ask when to meet, the excuse is already blown."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 물건 이름 하나를 앞세워 만날 명분을 공식 발급한 거야. 진짜 용건은 그 뒤에 숨어 있어.',
-          '“{q}” — {hour}에 물건 얘기를 꺼내는 속도가 너무 빨라. 오늘 처음 떠오른 게 아니라 몇 번이나 쓰려다 만 문장이야.',
-          '“{q}” {len}글자에 {punct}. 물건은 진짜, 명분은 거짓. 그게 이 문장의 구성이야.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. You issued an official permit to meet them, with an item as the front.',
-          'Bringing up “{q}” at {hour} came out too fast. This is a draft you have tried before.',
-          '“{q}” — {len} chars, {punct}. Real item, fake errand. That is the whole structure.']
-    },
-    pool:{
-      ko:['“주말에 시간 돼”가 붙는 순간, 용건은 물건이 아니라 다시 만나고 싶다는 쪽으로 바뀜.',
-          '택배비 3,500원 아니면 커피 한 잔으로 여는 창구. 상대도 그 계산을 비슷하게 해.',
-          '빌린 건 돌려줘도 대화로 열어 본 창은 닫으면 먼저 닫는 사람이 항상 너야.',
-          '물건을 돌려주고 나면 너는 또 다른 핑계를 찾게 되어 있어. 그게 이 문장의 진짜 문제야.'],
-      en:["Add 'are you free this weekend?' and the errand is no longer the errand.",
-          "Shipping costs 3,500 won or a cup of coffee. They're doing the same math.",
-          "You can return a borrowed thing. A conversation-window you opened, you'll be the one to close first.",
-          "Once the item is returned, you'll go find another excuse. That's the real problem here."]
-    },
+label:{ko:'핑계 포장 재접속 시도형', en:'The Object-Return Excuse'},
+desc:{ko:'물건 돌려줄게, 혹시 그거 아직 있어? 같은 말. 물건은 진짜지만 그 물건은 대화를 여는 열쇠로 쓰일 물건이야.',
+          en:'Returning a thing. Asking if they still have your thing. The item is real — and so is the excuse: it is just a key to open a conversation.'},
+    bucket:'excuse',
     m:{expect:74, regret:68, guard:70, night:64}, rb:5
   },
 
   bait_apology: {
     lo:68, hi:86, stamp:{ko:'답장 낚시', en:'REPLY FISHING'},
-    label:{ko:'사과인 척 답장 낚시형', en:'Apology Disguised as Bait'},
-    desc:{ko:'사과는 정중한데 끝에 붙은 질문이 너무 수상하다. 용서를 묻는 척 답장을 기다리는 타입.',
+label:{ko:'사과인 척 답장 낚시형', en:'Apology Disguised as Bait'},
+desc:{ko:'사과는 정중한데 끝에 붙은 질문이 너무 수상하다. 용서를 묻는 척 답장을 기다리는 타입.',
           en:'A polite apology with a suspicious question attached. Asking forgiveness — fishing for a reply.'},
-    verdicts:{
-      ko:['사과와 재회는 세트가 아니야. 묶음으로 보내면 상대는 환불부터 찾아.',
-          '상대가 “미안해”라고 답하지 않으면, 너는 사과가 아니라 심판을 받고 싶었던 거야.',
-          '용서는 들을 수 있어도, 답장까지 같이 오지는 않아.'],
-      en:["Apology and reunion are sold separately. Bundle them and they'll ask for a refund.",
-          "If they don't say 'sorry back,' you never wanted an apology — you wanted a verdict.",
-          'You might hear forgiveness. The reply is not included.']
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. “미안” 뒤에 붙은 물음표 하나가 결국 이 문장의 진짜 목적지야.',
-          '“{q}” — {hour}에 사과를 다시 꺼내는 건, 용서가 아니라 그 사람 대답 한 번이 듣고 싶어서야.',
-          '“{q}” {len}글자에 {punct}. 사과문인데 문장 끝이 상대 쪽을 향해 열려 있어.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. The question mark hanging off "sorry" is the real destination.',
-          'Pulling “{q}” out again at {hour} is not about forgiveness — it is wanting to hear their voice one time.',
-          '“{q}” — {len} chars, {punct}. An apology, but the last line stays open toward them.']
-    },
-    pool:{
-      ko:['“그때 내가 서툴렀어”는 고백이지만, 상대는 “또 무슨 일인데”를 먼저 추측해.',
-          '사과는 짧을수록 진심인데 이 문장은 꽤 길어. 변명이 슬쩍 끼어든 증거야.',
-          '용서를 빌면서 “혹시 잘 지내?”를 붙이는 건 사과가 아니라 꼬리 물기야.',
-          '진심으로 미안하면 상대가 아무 말도 안 해도 버틸 수 있어야 하는데, 너는 이미 답장 화면을 켜 두고 있지.'],
-      en:["'Back then I was clumsy' is a confession, but they'll first guess 'what did you do now?'",
-          "A real apology is short. This one's long — a defense snuck into it.",
-          "Attaching 'so, how have you been?' to an apology isn't apologizing. It's bait.",
-          "If you were truly sorry, you'd survive their silence. You already have the reply screen open."]
-    },
+    bucket:'excuse',
     m:{expect:66, regret:82, guard:40, night:72}, rb:7
   },
 
   stalker: {
     lo:76, hi:93, stamp:{ko:'염탐 발각', en:'STORY STALKER'},
-    label:{ko:'새벽 염탐 들킴 직전형', en:'Caught Stalking Their Story'},
-    desc:{ko:'스토리가 먼저 도착했고, 그다음에 문자가 도착한 타입. 순서가 이미 들통났어.',
+label:{ko:'새벽 염탐 들킴 직전형', en:'Caught Stalking Their Story'},
+desc:{ko:'스토리가 먼저 도착했고, 그다음에 문자가 도착한 타입. 순서가 이미 들통났어.',
           en:'The story view landed first, the message second. The order already gave you away.'},
-    verdicts:{
-      ko:['스토리 염탐은 기록이 안 남는 게 아니라, 상대가 “그 사람 왔다 갔다”로 이미 각인해.',
-          '“누구야”라고 묻는 순간, 상대는 방금 네가 스토리를 봤다는 걸 먼저 알아.',
-          '지금 보내면 상대는 새 사람 자랑을 세 문장으로 해 줄 거야.'],
-      en:["A story view doesn't disappear — they've already clocked 'they were here.'",
-          "Asking 'who's that' tells them you just watched their story.",
-          "Send it and you'll get a three-sentence showcase of the new person."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 스토리 본 시각과 이 문장의 시각이 너무 가까워. {hour}에 보내면 그냥 자백이야.',
-          '“{q}” — 질문인 척하지만 답은 정해져 있어. 네가 듣고 싶은 건 “아무도 아니야”야.',
-          '“{q}” {len}글자, {punct}. 검색 기록이 벌써 몇 줄째야.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. Your story-view timestamp and this message are way too close together.',
-          '“{q}” pretending to be a question. You already know the answer you want: "nobody."',
-          '“{q}” — {len} chars, {punct}. How many lines of search history is that now?']
-    },
-    pool:{
-      ko:['“새로 생긴 사람”을 묻는 문장은 질문이 아니라 최초 고백에 가까워.',
-          '팔로우 목록 한 칸 늘어난 거에 밤새 검색 기록이 열 줄 넘게 쌓였을 거야.',
-          '상대가 “응 새 사람이야”라고 답하면 너는 그 한 줄로 일주일을 못 자.',
-          '스토리는 24시간 뒤 사라지는데, 이 문장은 아마 1년은 남아.'],
-      en:["Asking about 'someone new' isn't a question — it's a first confession.",
-          "One new follower on their list probably cost you ten search tabs tonight.",
-          "If they answer 'yeah, new person,' that one line costs you a week of sleep.",
-          "The story vanishes in 24 hours. This message will last about a year."]
-    },
+    bucket:'stalking',
     m:{expect:76, regret:84, guard:46, night:94}, rb:10
   },
 
   holiday: {
     lo:74, hi:91, stamp:{ko:'명분 사냥', en:'EXCUSE HUNTING'},
-    label:{ko:'명분 사냥꾼형', en:'Holiday-Excuse Texter'},
-    desc:{ko:'생일, 새해, 해피뉴이어. 축하할 명분이 하나 생길 때마다 가장 먼저 나타나는 타입.',
+label:{ko:'명분 사냥꾼형', en:'Holiday-Excuse Texter'},
+desc:{ko:'생일, 새해, 해피뉴이어. 축하할 명분이 하나 생길 때마다 가장 먼저 나타나는 타입.',
           en:'Birthday. New Year. Happy holidays. The first to appear whenever a reason to text exists.'},
-    verdicts:{
-      ko:['새해 첫 메시지의 절반은 “올해는 연락해도 되는 날인가” 확인용이야.',
-          '이 문장을 보내면 상대는 축하 이모지 하나로 답하고, 너는 그걸로 몇 달을 버텨.',
-          '생일은 1년에 한 번 오는데, 이 문장 준비는 몇 달 전부터 했을 거야.'],
-      en:["Half of every New Year text is really 'is it okay to talk to you this year?'",
-          "They'll reply with one celebratory emoji, and you'll survive on it for months.",
-          "A birthday comes once a year. You've been drafting this since months ago."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 축하인 척했지만 그 안에 “답장해 줘”가 면적으로 숨어 있어.',
-          '“{q}” — {hour}에 이 문장을 준비한다는 건 새해가 기다려진 게 아니라 그 사람이 기다려진 거야.',
-          '“{q}” {len}글자에 {punct}. 축하 문구치고 너무 정성스럽다. 정성의 목적지가 따로 있어.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. It looks like congratulations; underneath it says "please reply."',
-          'Preparing “{q}” at {hour} means you are waiting for them, not the holiday.',
-          '“{q}” — {len} chars, {punct}. Too carefully written for a greeting. The effort has another target.']
-    },
-    pool:{
-      ko:['“새해 복 많이 받아”는 “올해는 답장해 줄 거지?”를 공손하게 포장한 거야.',
-          '“2027”이라는 숫자를 직접 꺼냈다면, 새해는 구실이고 기다렸다는 쪽에 가까워.',
-          '1월 1일 0시에 보내는 메시지는 눈이 아니라 알림으로 큰 물건이야.',
-          '명절 인사는 1년에 몇 번뿐이야. 그걸 다 써 버리면 다음 건 또 뭘로 핑계 댈 건데?'],
-      en:["'Happy New Year' is 'you'll reply to me this year, right?' wrapped politely.",
-          'Bring up the year number directly and the holiday is just a cover story.',
-          'A message sent at 00:00 on January 1 is a fireworks display made of notification.',
-          "There are only so many holidays a year. Burn this excuse and what's left?"]
-    },
+    bucket:'excuse',
     m:{expect:78, regret:74, guard:58, night:70}, rb:6
   },
 
   trigger: {
     lo:70, hi:88, stamp:{ko:'기억 소환', en:'MEMORY TRIGGER'},
-    label:{ko:'노래·장소·기억 소환형', en:'Song, Movie & Place Trigger'},
-    desc:{ko:'“우리 노래 듣다가” “그 카페 지나가다가”. 일상 속 사물 하나가 그 사람을 다시 불러내는 타입.',
-          en:'"Heard our song." "Walked past our café." One ordinary thing keeps summoning them back.'},
-    verdicts:{
-      ko:['노래 하나에 그 사람이 통째로 소환되면, 이 문장은 그 노래를 상대에게도 다시 재생하는 일이야.',
-          '상대도 그 노래를 기억할 거야. 기억이 안 나도 이 문자 덕분에 기억하게 될 거고.',
-          '그 장소에 그 사람이 없는 게 아니라, 너 혼자 그 장소에 계속 서 있는 거야.'],
-      en:["One song summons all of them back — and this message replays that song for them too.",
-          "They remember the song. Even if they don't, this text will remind them.",
-          "They're not standing in that place. You're the one still standing there alone."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 노래 한 곡, 장소 하나로 그 사람을 전부 소환해 놓고 “그냥 생각나서”라고 포장했어.',
-          '“{q}” — {hour}에 이 노래가 떠올랐다면 오늘 하루 종일 네 라디오가 그 사람 고정이었던 거야.',
-          '“{q}” {len}글자에 {punct}. 사물은 핑계고, 그 사물에 붙은 기억이 진짜 발신자야.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. One song or one street summons them whole, wrapped in "just thought of you."',
-          'If “{q}” popped up at {hour}, your radio has been stuck on them all day.',
-          '“{q}” — {len} chars, {punct}. The thing is an excuse; the memory attached to it is the real sender.']
-    },
-    pool:{
-      ko:['노래는 기억의 저장 장치야. 그 노래를 틀지 말고 다른 걸 틀면 그 사람도 조금 조용해져.',
-          '그 카페 메뉴가 생각나는 게 아니라 그 카페에서 웃던 네가 생각나는 거야.',
-          '“우리 노래”라고 쓰는 순간 이미 상대도 그 노래를 자동으로 틀어.',
-          '기억은 사진보다 잔인해. 장면을 전부 고해상도로 재생해 주니까.'],
-      en:["A song is a memory drive. Put on a different one and they get a little quieter.",
-          "It's not the café menu you miss. It's the version of you laughing there.",
-          "Write 'our song' and their playlist queues it up automatically.",
-          "Memories are crueler than photos — they replay in full resolution."]
-    },
+label:{ko:'노래·장소·기억 소환형', en:'Song, Movie & Place Trigger'},
+desc:{ko:'우리 노래를 듣다가, 그 카페를 지나가다가. 일상 속 사물 하나가 그 사람을 다시 불러내는 타입.',
+          en:'Heard our song. Walked past our café. One ordinary thing keeps summoning them back.'},
+    bucket:'excuse',
     m:{expect:68, regret:78, guard:42, night:80}, rb:8
   },
 
   health: {
     lo:72, hi:89, stamp:{ko:'관심 낚시', en:'CARE-FISHING'},
-    label:{ko:'아픈 척 관심 낚시형', en:'Health & Fake Concern'},
-    desc:{ko:'“아파?” “다쳤다는 거 진짜야?”. 걱정인 척하지만 진짜 목적은 상대가 아직 너에게 답할 이유를 찾아 주는 거야.',
-          en:'"Are you sick?" "You really got hurt?" Pretending to care, but the real goal is handing them a reason to reply.'},
-    verdicts:{
-      ko:['상대가 “괜찮아”라고 답하면 그 한 줄로 너는 하루가 충전돼. 그게 이 문장의 요금제야.',
-          '진짜 아픈 게 아니라 아픈 사람 옆에 있어 줄 명분이 없는 거야.',
-          '“병원 가 봤어?”까지 붙이면 걱정이 아니라 가족 면담 수준이야.'],
-      en:["If they answer 'I'm fine,' you'll recharge for the whole day. That's this message's subscription plan.",
-          "They're not really sick. You just lack a reason to stand beside a sick person.",
-          "Add 'did you see a doctor?' and it's not concern — it's a family meeting."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 걱정하는 문장인데 주어가 상대가 아니라 네 불안이야.',
-          '“{q}” — {hour}에 건강 얘기를 꺼내는 건 최근에 그 사람 소식을 봤다는 말이랑 같아.',
-          '“{q}” {len}글자에 {punct}. 물음표가 걱정인 척 대화 문을 열고 있어.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. Looks like worry for them, but the subject is your own anxiety.',
-          'Bringing up “{q}” at {hour} means you saw something about them recently.',
-          '“{q}” — {len} chars, {punct}. The question mark pretends to care and props the door open.']
-    },
-    pool:{
-      ko:['“아프지 않게 조심해”는 상대 몸보다 네가 다시 안부를 물을 수 있는 통로를 지키는 말이야.',
-          '상대가 감기 걸렸다는 걸 듣고 간호할 생각보다 “답장할 핑계 생겼다”가 먼저 떠올랐지?',
-          '정말 걱정된다면 약 한 봉지라도 보내거나 병원비를 얹어 줘. 말로만 하면 그건 걱정이 아니라 핑계야.',
-          '이 문장을 보내고 나면 너는 상대가 “고마워”라고 답할 때까지 알림을 세 번 확인해.'],
-      en:["'Take care of yourself' is less about their body and more about keeping a channel open for your next check-in.",
-          "When you heard they had a cold, did you think 'nursing' or 'finally, a reason to reply'?",
-          "If you're truly worried, send medicine or pay the bill. Words alone are just an excuse.",
-          "After sending this, you'll check your notifications three times waiting for 'thanks.'"]
-    },
+label:{ko:'아픈 척 관심 낚시형', en:'Health & Fake Concern'},
+desc:{ko:'아프냐고, 다쳤다는 게 진짜냐고. 걱정인 척하지만 진짜 목적은 상대가 아직 너에게 답할 이유를 찾아 주는 거야.',
+          en:'Asking if they are sick. Asking if the injury is real. Pretending to care, but the real goal is handing them a reason to reply.'},
+    bucket:'excuse',
     m:{expect:74, regret:72, guard:50, night:76}, rb:6
   },
 
   pet: {
     lo:66, hi:84, stamp:{ko:'동물원 핑계', en:'PET EXCUSE'},
-    label:{ko:'고양이·강아지·친구 핑계형', en:'Pet & Mutual Friend Excuse'},
-    desc:{ko:'“우리 고양이 보고 싶어할 거 같아서” “걔가 너 얘기 다시 해”. 강아지와 친구를 앞세워 대화를 여는 타입.',
-          en:'"I think our cat misses you." "They brought you up again." Leading with a pet or a mutual friend to open the door.'},
-    verdicts:{
-      ko:['고양이는 너보다 먼저 이별을 이해했을 텐데, 아직 가장 냉정한 건 그 고양이야.',
-          '친구 이름을 빌려도 결국 말하는 사람은 너야. 그 친구는 지금 이 대화가 불편해.',
-          '동물은 핑계가 될 수 있어도 대화 상대가 되어 주지는 못해.'],
-      en:["The cat understood the breakup before you did — and it's the calmest one in this chat.",
-          "Borrow your friend's name all you want, the person talking is still you. They're uncomfortable now.",
-          "A pet can be an excuse. It can't be the one replying."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 고양이·강아지·친구를 앞세웠는데, 그중 누구도 이 문장을 대신 쓰고 있지 않아.',
-          '“{q}” — {hour}에 이 이름을 꺼낸 건 그 존재가 보고 싶어서가 아니라 그 존재의 주인이 보고 싶어서야.',
-          '“{q}” {len}글자에 {punct}. 핑계의 주어는 동물인데, 문장의 주인은 너야.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. You led with the cat, the dog, or the friend — none of whom are typing.',
-          'Bringing up “{q}” at {hour} is not missing the pet. It is missing the person holding the leash.',
-          '“{q}” — {len} chars, {punct}. The excuse is an animal; the owner of the sentence is you.']
-    },
-    pool:{
-      ko:['“고양이가 너 보고 싶대”는 고양이 입장에서 할 수 없는 말을 네가 대신 지어낸 거야.',
-          '친구가 “너 얘기하더라”고 한 건 사실일 수도 있어. 그런데 그 말 꺼낸 건 너지, 친구가 아니야.',
-          '동물은 거짓말을 안 해. 거짓말하는 건 이 문장 쓰는 사람뿐이야.',
-          '사료값 얘기까지 붙이면 그건 핑계가 아니라 영수증 청구서야.'],
-      en:["'The cat misses you' is a line the cat can't say — you wrote it for them.",
-          "Maybe your friend did mention them. But you're the one repeating it, not the friend.",
-          "Animals don't lie. The only liar here is the person typing.",
-          "Bring up pet-food receipts and it stops being an excuse — it's an invoice."]
-    },
+label:{ko:'고양이·강아지·친구 핑계형', en:'Pet & Mutual Friend Excuse'},
+desc:{ko:'우리 고양이가 보고 싶어할 것 같아서, 걔가 너 얘기를 다시 해. 강아지와 친구를 앞세워 대화를 여는 타입.',
+          en:'The cat misses you, supposedly. They brought you up again, supposedly. Leading with a pet or a mutual friend to open the door.'},
+    bucket:'excuse',
     m:{expect:66, regret:64, guard:62, night:62}, rb:3
   },
 
   passive: {
     lo:64, hi:84, stamp:{ko:'비꼬기 과다', en:'SNARK OVERLOAD'},
-    label:{ko:'비꼬는 질문 폭탄형', en:'Passive-Aggressive Question'},
-    desc:{ko:'“그래서?” “왜?” “말해 봐”. 답을 듣기 위한 질문이 아니라, 상대를 궁지에 몰아넣기 위한 질문.',
-          en:'"So?" "Why?" "Explain it." These aren\'t questions to hear an answer — they\'re questions to corner someone.'},
-    verdicts:{
-      ko:['상대는 답을 쓰다가 지워. 물음표가 많을수록 대답할 공간은 줄어들어.',
-          '이 문장을 보내면 상대가 답할 의무가 생긴다고 생각했겠지만, 실제로는 답할 마음이 먼저 사라져.',
-          '비꼬는 질문은 대화를 여는 게 아니라 취조실 문을 잠그는 거야.'],
-      en:["They'll type an answer and delete it. More question marks, less room to reply.",
-          "You think this puts them on the spot. It just gives them a reason to close the door.",
-          "A snarky question doesn't open a conversation. It locks the interrogation room."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 질문이 {qmark}개인데 듣고 싶은 답은 딱 하나야. “네 잘못이야”라고 말해 주길 바라고 있지?',
-          '“{q}” — {hour}에 이 질문을 골랐다면, 화가 난 게 아니라 답답해서 붙잡고 싶은 거야.',
-          '“{q}” {len}글자에 {punct}. 물음표가 많은데 묻는 척만 하고 있어.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. {qmark} question mark(s), yet there is only one answer you want: "I was wrong."',
-          'Choosing “{q}” at {hour} means you are not angry — you are cornered and grabbing for them.',
-          '“{q}” — {len} chars, {punct}. Lots of question marks, all pretending to ask.']
-    },
-    pool:{
-      ko:['“그래서 뭐 어쩌라고”는 질문이 아니라 방어벽이야. 상대는 그 벽에 부딪히고 그냥 나가 버려.',
-          '물음표 세 개는 대화 요청이 아니라 압박 카드야.',
-          '왜냐고 묻는 순간 너는 답을 생각할 권리를 상대에게서 빼앗고 싶었던 거야.',
-          '상대가 “미안”이라고 답하면 “그거 말고”라고 또 물을 타입이야. 그래서 그 사람은 답을 안 해.'],
-      en:["'So what am I supposed to do' isn't a question, it's a wall. They hit it and leave.",
-          "Three question marks is not a conversation request. It's a pressure card.",
-          "The moment you ask 'why,' you're trying to take away their right to explain.",
-          "If they say 'sorry' you'll ask 'what else?' You know that, so they won't answer."]
-    },
+label:{ko:'비꼬는 질문 폭탄형', en:'Passive-Aggressive Question'},
+desc:{ko:'그래서? 왜? 말해 봐. 답을 듣기 위한 질문이 아니라, 상대를 궁지에 몰아넣기 위한 질문.',
+          en:'So? Why? Explain it. These are not questions to hear an answer — they are questions to corner someone.'},
+    bucket:'resentment',
     m:{expect:54, regret:66, guard:62, night:76}, rb:4
   },
 
   ultimatum: {
     lo:74, hi:90, stamp:{ko:'마지막 경고', en:'FINAL NOTICE'},
-    label:{ko:'마지막 기회 협박형', en:'Ultimatum / Last Chance'},
-    desc:{ko:'“이게 마지막이야” “딱 한 번만 기회 줄게”. 시한폭탄을 들고 있는 척하지만, 실제로는 그 사람이 아직 불을 안 붙여서 안 터지는 거야.',
-          en:'"This is your last chance." Holding a timed bomb — except it\'s only ticking because they haven\'t lit it.'},
-    verdicts:{
-      ko:['마지막 기회라고 말하는 사람이 보통 세 번째 마지막을 준비하게 돼 있어.',
-          '상대가 “그래서 뭐 어쩌라고”라고 답하면 너는 아무 말도 못 하고 문을 못 잠글 거야.',
-          '진짜 마지막은 말로 하는 게 아니라 조용히 사라지는 거야.'],
-      en:["People who announce their last chance are already drafting the third one.",
-          "If they answer 'okay then what,' you won't have a line and you won't be able to lock the door.",
-          "A real last chance doesn't get announced. It disappears quietly."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 기한을 정해 놓고 상대가 못 미치길 바라는 마음이 문장마다 묻어 있어.',
-          '“{q}” — {hour}에 마감을 정한 건 상대를 재촉하기보다 내일의 나에게 책임을 미루는 거야.',
-          '“{q}” {len}글자에 {punct}. 협박장인데 마감이 붙어 있어.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. You set a deadline, but the one hoping they miss it is you.',
-          'Setting a cut-off at {hour} isn\'t pushing them — it\'s pushing the blame onto tomorrow-you.',
-          '“{q}” — {len} chars, {punct}. A threat letter with an expiry date attached.']
-    },
-    pool:{
-      ko:['“마지막”이라는 말이 들어간 문장은 보통 상대의 답장을 받을 때까지 몇 번이고 수정돼.',
-          '협박은 상대를 움직이지 않아. 그냥 상대가 무서워서 피하게 할 뿐이야.',
-          '“이번이 마지막 기회야”는 사실 “나 지금 너무 무서워서 혼자 못 견디겠어”의 번역이야.',
-          '기한을 오늘 밤으로 잡았다면, 그 시각을 지난 뒤에도 너는 알림을 끄지 못하고 있을 거야.'],
-      en:["Any sentence with 'last' in it gets edited again and again while waiting for a reply.",
-          "Threats don't move people. They just make people avoid you.",
-          "'This is your last chance' is really a translation of 'I'm terrified and can't hold this alone.'",
-          "Make the deadline tonight, and you'll still be staring at notifications after it passes."]
-    },
+label:{ko:'마지막 기회 협박형', en:'Ultimatum / Last Chance'},
+desc:{ko:'이게 마지막이야. 딱 한 번만 기회 줄게. 시한폭탄을 들고 있는 척하지만, 실제로는 그 사람이 아직 불을 안 붙여서 안 터지는 거야.',
+          en:'This is your last chance — or else. Holding a timed bomb — except it is only ticking because they have not lit it.'},
+    bucket:'rage',
     m:{expect:68, regret:80, guard:56, night:84}, rb:8
   },
 
   punct: {
     lo:66, hi:86, stamp:{ko:'유령 핑', en:'GHOST PING'},
-    label:{ko:'점 하나·이모지 유령 핑', en:'Silent Punctuation & Ghost Ping'},
-    desc:{ko:'마침표 하나, 이모지 하나. 문장이 없는 게 아니라 문장을 다 지우고 마지막 한 글자만 남긴 타입.',
+label:{ko:'점 하나·이모지 유령 핑', en:'Silent Punctuation & Ghost Ping'},
+desc:{ko:'점 하나, 이모지 하나. 문장이 없는 게 아니라 문장을 다 지우고 마지막 조각만 남긴 타입.',
           en:"A single period. One emoji. The message isn't missing — everything got deleted except the last thing."},
-    verdicts:{
-      ko:['상대는 이 점 하나를 보고 스크린샷을 찍은 다음 “뭐지?” 하며 한참 쳐다볼 거야.',
-          '마침표 하나는 대화 요청이 아니라 “먼저 말 걸어 봐”라는 신호탄이야.',
-          '이모지 하나로 끝내면 상대는 답장을 이모지로 받아칠지, 그냥 무시할지 진짜 고민해.'],
-      en:["They'll screenshot that single dot and stare at it for a while going 'what?'",
-          "One period isn't a conversation request — it's a flare saying 'you talk first.'",
-          "End on one emoji and they'll genuinely debate whether to reply with an emoji or ignore it."]
-    },
-    obs:{
-      ko:['“{q}” — {len}자에 {punct}. 문장을 다 지우고 마지막 한 글자만 남긴 거 보면, 그 전에 몇 개를 지웠는지가 진짜 내용이야.',
-          '“{q}” 하나를 {hour}에 보내려고 버티고 있다면, 그건 문자라기보다 알림 유도 장치야.',
-          '“{q}” {len}자. 보낼 말이 없어서가 아니라, 보낼 말이 너무 많아서 이 한 글자만 남은 거야.'],
-      en:['“{q}” — {len} char(s), {punct}. You deleted a whole sentence and left only the last mark. The deleted part is the real message.',
-          'Holding onto a “{q}” at {hour} is less of a text and more of a notification bait.',
-          '“{q}” — {len} char(s). Not because there was nothing to say — because there was too much, and this one mark is all that survived.']
-    },
-    pool:{
-      ko:['이모지 하나 보내는 데 걸린 시간은 아마 그 이모지가 만들어진 시간보다 길지 않을까.',
-          '“.”은 문장부호가 아니라 “먼저 말 걸어 봐”라는 뜻이야. 상대도 그 뜻을 알면 더 답을 안 해.',
-          '“ㅋ”이나 “ㅎ” 한 글자도 마찬가지야. 웃음이 아니라 실패한 대화의 꼬리야.',
-          '답장이 안 오면 너는 이 한 글자를 보낸 걸 몇 시간째 후회하게 될 거야.'],
-      en:["Picking one emoji probably took longer than the emoji itself has existed.",
-          "'...' isn't punctuation — it's a sign reading 'you say something first.' They'll read it that way, and stay quiet.",
-          "Same for a lone 'k' or 'lol.' It's not laughter. It's the tail of a failed conversation.",
-          "If no reply comes, you'll regret sending this one mark for hours."]
-    },
+    bucket:'neutral',
     m:{expect:70, regret:66, guard:40, night:86}, rb:6
   },
 
   oneword: {
-    lo:58, hi:80, stamp:{ko:'한 글자 탐색', en:'ONE-SYLLABLE PROBE'},
-    label:{ko:'한 음절 탐색형', en:'One-Syllable Probe'},
-    desc:{ko:'“야” “어” “hey”. 한 글자에 숨은 감정은 백 개. 짧을수록 지운 자리가 많다는 뜻.',
-          en:'"Hey." "Yo." "Huh." One syllable, a hundred feelings. The shorter the text, the more drafts got deleted.'},
-    verdicts:{
-      ko:['한 글자를 고르는 데 걸린 20분을 상대는 모르지. 그런데 상대도 이 글자를 보고 똑같이 고민할 거야.',
-          '이 한 글자는 질문이 아니라 초인종이야. 상대가 무시하면 문 앞에 계속 서 있는 너만 남아.',
-          '“야” 한 글자에 모든 미련을 넣으면 상대는 그걸 다 읽어 내지 못하고 그냥 지나쳐.'],
-      en:["They'll never know the twenty minutes it took to pick that one syllable. They'll also stare at it for ten.",
-          "This isn't a question, it's a doorbell. If they don't answer, you're just standing outside.",
-          "Pack all of it into one syllable and they won't unpack it. They'll scroll past."]
-    },
-    obs:{
-      ko:['“{q}” — {len}글자에 {punct}. 이걸 보내기 전에 검은 입력창을 몇 번이나 비웠는지가 진짜 내용이야.',
-          '“{q}” 한 글자를 {hour}에 보낼 거면, 상대가 뭘 답해도 너는 이미 속으로 열 문장은 정해 놨을 거야.',
-          '“{q}” {len}글자, {punct}. 짧은 문장일수록 지운 자리가 많다는 뜻이야.'],
-      en:['“{q}” — {len} char(s), {punct}. How many times the empty input box got cleared is the real content.',
-          'Send a single “{q}” at {hour} and you will already have ten possible replies scripted in your head.',
-          '“{q}” — {len} char(s), {punct}. The shorter the text, the more drafts got deleted.']
-    },
-    pool:{
-      ko:['물음표가 없으면 상대는 답장할 이유를 못 찾아. 이 문장은 차라리 문 닫기 쪽에 가까워.',
-          '한 글자짜리 메시지일수록 상대는 “뭐지?” 하고 기록을 캐게 돼. 이미 읽었단 뜻이야.',
-          '마침표 하나가 문장보다 정직해. 너는 지금 쿨한 척을 하고 있는 거야.',
-          '대답이 한 글자로 돌아오면 너는 그걸로 오늘 밤을 다 쓸 거야. 그걸 상대는 알아.'],
-      en:["No question mark, no reason to reply. This is closer to closing a door.",
-          "The shorter the message, the more they'll dig through the history. They already read it.",
-          "One period is more honest than a whole sentence. You're playing it cool.",
-          "If one syllable comes back, you'll spend the whole night on it. They know."]
-    },
+    lo:58, hi:80, stamp:{ko:'한 음절 탐색', en:'ONE-SYLLABLE PROBE'},
+label:{ko:'한 음절 탐색형', en:'One-Syllable Probe'},
+desc:{ko:'야, 어, hey. 한 마디에 숨은 감정은 백 개. 짧을수록 지운 자리가 많다는 뜻.',
+          en:'Hey. Yo. Huh. One syllable, a hundred feelings. The shorter the text, the more drafts got deleted.'},
+    bucket:'neutral',
     m:{expect:46, regret:60, guard:70, night:70}, rb:3
   },
 
   brag: {
     lo:54, hi:76, stamp:{ko:'행복 과장', en:'BETTER OFF, HUH?'},
-    label:{ko:'잘 지내는 척 자랑형', en:'Self-Hyping & Moving-On Brag'},
-    desc:{ko:'“나 잘 지내” “요즘 너무 바빠서”. 잘 살고 있다는 걸 보여 주려고 애쓰는 만큼 아직 신경 쓰고 있다는 뜻.',
-          en:'"I\'m doing great." "So busy lately." The harder you show how well you\'re doing, the more it shows you care.'},
-    verdicts:{
-      ko:['상대는 “다행이다”라고 답하고 바로 넘길 거야. 그 답장이 제일 아플 수도 있어.',
-          '바쁘다는 말은 안 바쁜 사람도 해. 하지만 바쁘다는 걸 증명하러 문자를 쓰는 사람은 바쁘지 않은 거야.',
-          '새로 만났다는 말을 굳이 전하는 건 자랑이 아니라 “나도 괜찮아 보이지?” 묻는 거야.'],
-      en:["They'll say 'good for you' and scroll on. That reply might sting the most.",
-          "Busy people say they're busy. People who write a message to prove it aren't busy.",
-          "Announcing someone new isn't bragging — it's asking 'I seem fine, right?'"]
-    },
-    obs:{
-      ko:['“{q}” {len}글자에 {style}, {punct}. 잘 지내는 척하는 문장인데 왜 자꾸 상대 반응을 확인하게 될까.',
-          '“{q}” — {hour}에 이 자랑을 적고 있다면, 오늘 하루는 그 사람 생각보다 네 얼굴 보여 주는 데 더 쓴 거야.',
-          '“{q}” {len}글자에 {punct}. 문장이 “나 잘 살아”로 기울어져 있는데, 끝이 자꾸 상대 쪽을 봐.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. A sentence pretending to be fine — so why does it keep checking if they are watching?',
-          'Typing “{q}” at {hour} means today went more into showing your face than into being fine.',
-          '“{q}” — {len} chars, {punct}. It leans "I am thriving," yet the last line keeps glancing at them.']
-    },
-    pool:{
-      ko:['잘 지내는 사람은 그걸 문자로 발행하지 않아. 발행하는 순간 상대를 신경 쓰고 있다는 뜻이야.',
-          '“바빠서”는 이유가 아니라 방패야. 바쁜 게 아니라 그 사람보다 우선순위가 높은 척하고 싶은 거지.',
-          '새 사람을 언급하면 상대는 축하 대신 “그래서 뭐”라고 생각해. 자랑은 뜻대로 전달되지 않아.',
-          '진짜 잘 지내고 있다면 이 문장의 수신인에게 보고할 필요가 없어.'],
-      en:["People who are fine don't publish a bulletin about it. Pressing send means you still have a subscriber.",
-          "'I'm busy' is a shield, not a reason. You just want to rank above them for once.",
-          "Mention someone new and they won't congratulate — they'll think 'so what.'",
-          "If you're truly fine, you don't owe this recipient a status report."]
-    },
+label:{ko:'잘 지내는 척 자랑형', en:'Self-Hyping & Moving-On Brag'},
+desc:{ko:'나 잘 지내, 요즘 너무 바빠서. 같은 말. 잘 살고 있다는 걸 보여 주려고 애쓰는 만큼 아직 신경 쓰고 있다는 뜻.',
+          en:'I am doing great. So busy lately. The harder you show how well you are doing, the more it shows you care.'},
+    bucket:'absurd',
     m:{expect:48, regret:56, guard:82, night:56}, rb:0
   },
 
   novel: {
     lo:86, hi:99, stamp:{ko:'장문 주의', en:'WALL OF TEXT'},
-    label:{ko:'장문 자폭 소설가형', en:'Novel-Length Regret Draft'},
-    desc:{ko:'한 문장으로 시작했는데 읽어 보니 단편소설. 챕터가 길수록 상대는 도망간다.',
+label:{ko:'장문 자폭 소설가형', en:'Novel-Length Regret Draft'},
+desc:{ko:'한 문장으로 시작했는데 읽어 보니 단편소설. 챕터가 길수록 상대는 도망간다.',
           en:'Started as one sentence, ended up a short story. The more chapters, the faster they scroll.'},
-    verdicts:{
-      ko:['상대는 두 번째 문단에서 이미 스크롤을 내렸을 거야. 끝까지 읽는 건 너뿐이야.',
-          '이 장문을 보내면 상대의 답장은 “길게 썼네” 한 줄이 전부일 거야.',
-          '장문은 마음이 커서가 아니라 상대가 도망가지 못하게 문을 잠근 거야.'],
-      en:["They'd already scrolled away by paragraph two. You're the only one who read it to the end.",
-          "Send this essay and their entire reply will be 'that's a lot.'",
-          "A wall of text isn't a big heart — it's locking the door so they can't walk out mid-read."]
-    },
-    obs:{
-      ko:['“{q}”에서 시작했는데 {len}글자, {style}, {punct}. 문단마다 “마지막으로”가 붙어. 마지막이 세 번째면 그건 아직 끝이 아니라는 뜻이야.',
-          '“{q}” — {len}글자를 {hour}에 썼다면 오늘 밤 잠은 글자 수만큼 멀어졌어.',
-          '“{q}” 이하 {len}글자. 이건 문자라기보다 챕터 하나야.'],
-      en:['Starting at “{q}”, you reached {len} chars, {style}, {punct}. Every paragraph starts with "lastly." Third "lastly" means it is not over.',
-          'Writing {len} characters at {hour} means sleep is now as far away as the word count.',
-          '“{q}” and then {len} chars. This is less a text and more a chapter.']
-    },
-    pool:{
-      ko:['{len}자. 숏폼으로 치면 이미 30초 분량이야. 상대는 30초를 못 버텨.',
-          '장문은 감정의 양이 아니라, 상대가 도망가지 못하게 문을 잠근 행동이야.',
-          '읽는 사람은 세 문장마다 “그래서 뭘 어쩌라는 거지”를 생각하게 돼.',
-          '이걸 다 읽고도 상대가 한 줄로 답하면 너는 “그게 다야?”라고 또 장문을 쓸 거야.'],
-      en:["{len} characters — a 30-second short-form video by length. They won't last 30 seconds.",
-          "A wall of text isn't emotion's volume; it's locking the door so they can't walk out mid-read.",
-          "Every three sentences they think 'so what do you want me to do?'",
-          "If they reply in one line after all that, you'll write another essay: 'that's it?'"]
-    },
+    bucket:'absurd',
     m:{expect:80, regret:96, guard:18, night:90}, rb:15
   },
 
   moved_on: {
     lo:10, hi:30, stamp:{ko:'완전 졸업', en:'MOVED ON'},
-    label:{ko:'완전 졸업 상위 5%형', en:'Genuinely Calm Closure (Rare)'},
-    desc:{ko:'진짜로 정리된 타입. 이 문장을 쓰는 사람은 열 명 중 반 명도 안 돼. 온도가 낮아서 오히려 의심이 갈 정도.',
+label:{ko:'완전 졸업 상위 5%형', en:'Genuinely Calm Closure (Rare)'},
+desc:{ko:'진짜로 정리된 타입. 이 문장을 쓰는 사람은 열 명 중 반 명도 안 돼. 온도가 낮아서 오히려 의심이 갈 정도.',
           en:'Genuinely done. Fewer than half of ten people ever type this calm. So cool it looks suspicious.'},
-    verdicts:{
-      ko:['이건 보내도 돼. 다만 상대가 다시 흔들려도 너는 흔들리지 마.',
-          '지금까지 본 판독 중 손꼽히게 낮은 온도야. 이 정도면 상대가 오히려 어색해할 정도.',
-          '문장에 미련이 없어. 이건 이별이 아니라 다음 챕터의 첫 줄이야.'],
-      en:["You can send this one. Just don't wobble if they do.",
-          'Among the coldest readings yet. Calm enough to make them uncomfortable.',
-          "No lingering in the line. This isn't a breakup — it's the first line of the next chapter."]
-    },
-    obs:{
-      ko:['“{q}” {len}글자, {style}, {punct}. 질문도, 사과도, 명분도 없어. {hour}에 이걸 쓸 수 있다는 게 제일 놀라워.',
-          '“{q}” — 상대가 뭐라고 답하든 너의 하루가 흔들리지 않는 문장이야. 새벽에 쓰지 않은 티가 나.',
-          '“{q}” {len}글자에 {punct}. 미련이 안 묻어 있어서 오히려 눈을 여러 번 비비게 돼.'],
-      en:['“{q}” — {len} chars, {style}, {punct}. No question, no apology, no excuse. That you can write this at {hour} is the surprise.',
-          '“{q}” — whatever they answer, your day will not move. This is not a 3 a.m. line.',
-          '“{q}” — {len} chars, {punct}. So free of lingering it makes you rub your eyes.']
-    },
-    pool:{
-      ko:['질문도, 사과도, 명분도 없어. 상대가 뭐라고 해도 너의 하루가 흔들리지 않는 문장이야.',
-          '이미 다음 챕터를 3페이지쯤 넘긴 사람만 이런 문장을 쓸 수 있어.',
-          '진짜 졸업한 사람은 상대가 다시 연락해도 답장을 오늘 안 해도 되는 사람이야.',
-          '이 문장은 보내고 나서 알림을 안 봐도 되는 유일한 문장이야.'],
-      en:["No question, no apology, no excuse. Whatever they say, your day stays level.",
-          "Only someone three pages into the next chapter can write a line like this.",
-          "Real graduation is being able to leave their message unanswered for a day.",
-          "This is the one message you can send and never check the notifications for."]
-    },
+    bucket:'closure',
     m:{expect:12, regret:14, guard:86, night:12}, rb:-12
   },
 
   brainrot: {
     lo:48, hi:77, stamp:{ko:'휴대폰 압수', en:'PHONE CONFISCATED'},
-    label:{ko:'해독 불가 뇌절형', en:'Cryptic Brain-Rot Draft'},
-    desc:{ko:'무슨 말인지 해독이 안 돼. 미안한데 이건 전 애인이 아니라 이비인후과나 수면클리닉에 보낼 문자임.',
+label:{ko:'해독 불가 뇌절형', en:'Cryptic Brain-Rot Draft'},
+desc:{ko:'무슨 말인지 해독이 안 돼. 미안한데 이건 전 애인이 아니라 이비인후과나 수면클리닉에 보낼 문자임.',
           en:"No idea what this says. Sorry — this isn't for an ex. It's for an ENT clinic or a sleep lab."},
-    verdicts:{
-      ko:['이 시간에 폰 붙잡고 이런 걸 치고 있다면 미련보다 수면 부족이 더 심각해.',
-          '보내면 상대는 읽지도 못하고 “뭐라는 거야” 하고 넘길 거야. 최소한 해독은 가능하게 써.',
-          '이건 문자라기보다 키보드에 앉아 있던 고양이가 밟은 흔적에 가까워.'],
-      en:["If you're holding your phone typing this at this hour, the real problem is sleep, not lingering.",
-          "Send it and they won't even read it — they'll just go 'what?' and scroll past.",
-          "This isn't a message so much as what the cat typed walking across your keyboard."]
-    },
-    obs:{
-      ko:['“{q}” {len}자, {style}, {punct}. 우리말도 외국어도 아니고 그냥 {hour}의 뇌 상태를 그대로 옮긴 문자열이야.',
-          '“{q}” — 이걸 해독하려고 잠깐 멈췄음. 혹시 지금 폰 액정에 이마 대고 쓴 거 아니지?',
-          '“{q}” {len}자에 {punct}. 이건 문장이 아니라 타이핑 사고 현장이야.'],
-      en:['“{q}” — {len} char(s), {style}, {punct}. Not Korean, not English — just a raw dump of your brain at {hour}.',
-          '“{q}” — I paused to decode this. Be honest: were you typing with your forehead?',
-          '“{q}” — {len} char(s), {punct}. This is not a sentence. This is a typing accident scene.']
-    },
-    pool:{
-      ko:['이건 상대가 읽어도 “뭐지?”밖에 안 나와. 차라리 “보고 싶어”가 3배는 설득력 있어.',
-          '웃기게 하고 싶었으면 성공했는데, 그게 애도인지 뇌절인지는 구분하자.',
-          '술 취했거나 잠이 안 오거나 둘 중 하나야. 둘 다라면 내일 아침에 이 문자 스크린샷과 함께 진지한 대화를 나누게 될 거야.',
-          '휴대폰 내려놓고 물 한 컵 마시고 이불 덮어. 이 문장은 내일의 너도 해독 못 해.'],
-      en:["They'll get 'what?' out of this. Honestly, 'I miss you' has three times the persuasion.",
-          "It's hilarious, sure — but let's separate 'comedy' from 'grief.'",
-          "You're either drunk or sleepless. If both, tomorrow you'll have a serious talk with your screenshots.",
-          "Phone down, a glass of water, blanket. Even tomorrow-you won't decode this."]
-    },
+    bucket:'gibberish',
     m:{expect:52, regret:58, guard:44, night:74}, rb:2
+  },
+
+  resentment: {
+    lo:66, hi:86, stamp:{ko:'서운함 누적', en:'RESENTMENT BUILD-UP'},
+label:{ko:'서운·확인 강요형', en:'Resentment & Reassurance Test'},
+desc:{ko:'확인받고 싶어서 던진 말인데, 입에서 나올 땐 이미 원망처럼 나왔다. 상대는 질문으로 받고, 너는 시험으로 던진 타입.',
+          en:'You only wanted reassurance, but it came out sounding like an accusation. Thrown as a test, read as a complaint.'},
+    bucket:'resentment',
+    m:{expect:66, regret:68, guard:42, night:82}, rb:6
+  },
+
+  confession: {
+    lo:80, hi:95, stamp:{ko:'뒤늦은 고백', en:'LATE CONFESSION'},
+label:{ko:'뒤늦은 진심 고백형', en:'Late-Blooming Confession'},
+desc:{ko:'타이밍은 한참 늦었는데 진심만은 제일 진해졌다. 지금 하고 싶은 건 설명이 아니라 고백 하나야.',
+          en:'The timing is way late, but the feeling is at its ripest. This is not an explanation — it is one confession.'},
+    bucket:'pleading',
+    m:{expect:82, regret:84, guard:22, night:86}, rb:10
+  },
+
+  existential: {
+    lo:70, hi:88, stamp:{ko:'관계 해명', en:'WHAT WERE WE?'},
+label:{ko:'관계 해명 요구형', en:'What-Were-We Interrogation'},
+desc:{ko:'우리가 뭐였냐고 묻는 순간, 이미 답은 정해져 있다. 그냥 상대 입으로 한 번 더 듣고 싶은 거야.',
+          en:'By the time you ask what you two were, you already know. You just want to hear them say it.'},
+    bucket:'resentment',
+    m:{expect:64, regret:78, guard:36, night:82}, rb:7
+  },
+
+  broken_promise: {
+    lo:74, hi:92, stamp:{ko:'약속 위반', en:'PROMISE BROKEN'},
+label:{ko:'약속 배신 소환형', en:'Broken-Promise Summons'},
+desc:{ko:'평생 같은 말이 아직 귀에 남아 있다. 약속을 지키지 않은 쪽보다, 아직 그 말을 기억하는 쪽이 더 오래 아파.',
+          en:'The promise never left your ears. The one who remembers it ends up hurting longer than the one who broke it.'},
+    bucket:'resentment',
+    m:{expect:70, regret:86, guard:30, night:86}, rb:9
+  },
+
+  self_blame: {
+    lo:60, hi:80, stamp:{ko:'자책 경보', en:'SELF-BLAME ALERT'},
+label:{ko:'자책·자학 소용돌이형', en:'Self-Blame Spiral'},
+desc:{ko:'이별은 상대가 떠난 일인데, 문장 안에서 혼자 다 짊어지고 있다. 자책은 반성이 아니라 아직 상대를 부르는 또 다른 방법이야.',
+          en:'The breakup is about them leaving, but in this message you carry all of it alone. Self-blame is not reflection — it is another way of calling them.'},
+    bucket:'resentment',
+    m:{expect:50, regret:82, guard:20, night:80}, rb:8
+  },
+
+  rebound_probe: {
+    lo:68, hi:88, stamp:{ko:'새 연애 탐색', en:'REBOUND CHECK'},
+label:{ko:'새 연애 떠보기형', en:'New-Dating Probe'},
+desc:{ko:'새 사람 생겼냐고 묻는 척하지만, 진짜 질문은 나를 다 잊었냐다. 소개팅 얘기를 꺼내는 손이 아직 그 사람의 팔로우 목록에 가 있다.',
+          en:'You are asking if they are seeing someone, but the real question is whether they forgot you. Your hand is still on their follower list.'},
+    bucket:'stalking',
+    m:{expect:70, regret:82, guard:38, night:88}, rb:8
+  },
+
+  keepsake: {
+    lo:62, hi:84, stamp:{ko:'물건·기억 소환', en:'KEEPSAKE PULL'},
+label:{ko:'추억 물건·삭제 언급형', en:'Keepsake & Deleted-Photo Mention'},
+desc:{ko:'반지, 편지, 대화방. 물건은 아직 있는데 사람이 없다. 물건을 정리하는 척하면서 사실은 그 사람을 다시 꺼내고 있다.',
+          en:'A ring, a letter, an old chat room. The things are still there; the person is not. Sorting through the objects is really pulling them out again.'},
+    bucket:'stalking',
+    m:{expect:62, regret:74, guard:44, night:82}, rb:6
+  },
+
+  casual_drift: {
+    lo:46, hi:68, stamp:{ko:'아련한 척', en:'CASUAL DRIFT'},
+label:{ko:'아련한 척 잡담형', en:'Just-Wondering Small Talk'},
+desc:{ko:'오랜만이야, 길에서 비슷한 사람을 봤어. 아무 일도 아닌 척 던지지만, 이 잡담의 모든 길은 잘 지내?로 모여.',
+          en:'Long time no see. Saw someone who looked like you. Tossed off like nothing — but every road in this small talk ends on: how have you been?'},
+    bucket:'neutral',
+    m:{expect:54, regret:50, guard:66, night:64}, rb:0
+  },
+
+  formal_wall: {
+    lo:34, hi:56, stamp:{ko:'거리두기 완료', en:'FORMAL WALL'},
+label:{ko:'거리두기 정중 인사형', en:'Polite-Distance Wall'},
+desc:{ko:'잘 지내시죠, 건강하세요. 예의 바른 말투로 방을 닫습니다. 다정해서가 아니라 더 이상 들어오지 말라는 표지판을 곱게 세운 거야.',
+          en:'Hope you are well. Take care. Politeness used as a door sign: nothing to say you are welcome in here.'},
+    bucket:'closure',
+    m:{expect:26, regret:38, guard:90, night:40}, rb:-6
+  },
+
+  raw_feeling: {
+    lo:70, hi:90, stamp:{ko:'감정 원문', en:'RAW FEELING'},
+label:{ko:'감정 단답 폭발형', en:'Raw-Feeling Short Burst'},
+desc:{ko:'힘들어, 보고 싶어, 아파. 설명은 하나도 없는데 감정은 전부 들어 있다. 이런 문장은 읽는 사람이 가장 조심해야 하는 문장이야.',
+          en:'It hurts. I am lonely. I miss you. No explanations at all — and all of it is feeling. This is the message people read with the most care.'},
+    bucket:'pleading',
+    m:{expect:74, regret:84, guard:16, night:92}, rb:12
+  },
+
+  horny_booty: {
+    lo:88, hi:97, stamp:{ko:'차단 직행', en:'INSTA-BLOCK'},
+    label:{ko:'새벽 직진 본능형', en:'No-Filter Booty Text'},
+    desc:{ko:'이별 얘기할 시간에 본능이 먼저 운전대를 잡았다. 지금 보내는 건 미련이 아니라 체온이야.',
+          en:'Instinct grabbed the wheel before the breakup talk could start. Right now this isn’t lingering — it’s body temperature.'},
+    bucket:'booty',
+    m:{expect:40, regret:97, guard:8, night:98}, rb:20
+  },
+};
+
+var TONE = {
+
+  rage: {
+    hooks:{
+      ko:['“{q}” — 화가 난 게 아니라 아직 기대가 남아서 그래. 기대가 0이면 이 문장도 안 나와.',
+          '“{q}” — 소리치는 사람이 사실 제일 안 끝난 사람이야. 끝난 사람은 조용히 지워.',
+          '“{q}” — 지금 손가락이 누르려는 건 보내기 버튼이 아니라, 상대가 아파하는 얼굴이야.',
+          '“{q}” — 분노는 아직 붙잡고 싶다는 말을 가장 시끄럽게 번역한 거야.',
+          '“{q}” — {tok}. 이 말을 고르는 동안 상대와의 지난 대화를 몇 번이나 다시 읽었어?',
+          '“{q}” — 받은 사람보다 쓴 사람이 더 아파 보이는 문장이야. 화는 이별의 뒷면이니까.'],
+      en:['“{q}” — this isn’t rage so much as leftover hope. Zero hope, zero message.',
+          '“{q}” — the loudest ones are the least finished. Finished people just go quiet.',
+          '“{q}” — your finger isn’t aiming for send. It’s aiming for the look on their face.',
+          '“{q}” — anger is just still wanting them, translated at maximum volume.',
+          '“{q}” — how many times did you reread your old chats while picking {tok}?',
+          '“{q}” — this hurts the sender more than the reader. Rage is the back side of missing them.']
+    },
+    reads:{
+      ko:['진짜 하고 싶은 말은 나 좀 봐 달라는 건데, 입에서 나올 땐 화로 포장됐어.',
+          '상대를 이기고 싶은 게 아니라, 상대가 아직 너를 신경 쓰는지 알고 싶은 거야.',
+          '당장 보내면 3일 뒤 아침의 네가 이 문장을 세 번 읽고 얼굴을 붉힐 거야.',
+          '지금 느끼는 감정은 진짜야. 다만 그 감정을 상대에게 배달하는 방식이 문제지.',
+          '이 문장의 수신인을 상대가 아니라 그때의 나로 바꿔 읽으면 조금 더 정확해져.',
+          '이 말을 상대가 읽으면 반성보다 방어가 먼저 올라와. 그래서 네 화는 더 안 풀려.'],
+      en:['What you actually mean is look at me once — but it came out dressed as fury.',
+          'You don’t want to win. You want to know whether they still care enough to flinch.',
+          'Send it now and you will reread it at 3 a.m. three nights running, face burning.',
+          'The feeling is real. The delivery method is the problem.',
+          'Read it again with the me from back then as the recipient and it suddenly makes sense.',
+          'They will reach for defense before reflection, and your anger will not cool — it will feed.']
+    },
+    cons:{
+      ko:['보내면 상대는 캡처해서 단톡방에 올릴 거고, 너는 그 스크린샷이 도는 걸 알게 돼.',
+          '답장은 온다 해도 방어뿐이야. 그 답장을 읽고 너는 더 화날 거야.',
+          '지금 보내면 증거는 상대 폰에, 후회는 네 폰에 남아.',
+          '한 번 터뜨리면 다시는 차분하게 얘기하자는 말을 꺼낼 명분을 네가 먼저 빼앗아.',
+          '이 문장 하나로 지난 몇 달간 네가 애써 참아 온 사람이라는 기록이 리셋돼.',
+          '보내고 나면 상대는 답장을 안 해. 그리고 너는 그 침묵을 몇 밤이나 곱씹게 돼.'],
+      en:['Send it and they screenshot it for their group chat, and you find out it’s making the rounds.',
+          'Any reply will be defense only. Reading it will make you angrier.',
+          'Send it now and the proof lives on their phone while the regret lives on yours.',
+          'Blow up once and you lose the right to ever say let’s talk calmly.',
+          'One line like this resets months of you being the bigger person.',
+          'After you send it they go silent — and you will chew on that silence for nights.']
+    },
+    verdicts:{
+      ko:['이거 보내면 상대가 반성하는 게 아니라 캡처해서 단톡방에 올리고 팝콘 뜯어.',
+          '지금 보내면 그날 밤은 네가 이기고, 그 뒤 일주일은 네가 벼랑 끝이야.',
+          '화는 네 것이고 결과는 상대 것이 되는 문장이야.',
+          '이 문장의 목적지는 상대가 아니라 너의 3일 뒤 아침이야.'],
+      en:["Send it and they won't reflect — they'll screenshot it and pass the popcorn.",
+          'Send it and you win tonight — then lose the next seven mornings.',
+          'Your rage, their consequences. That is the trade.',
+          "This message's real destination is your own morning, three days from now."]
+    }
+  },
+
+  absurd: {
+    hooks:{
+      ko:['“{q}” — 이 글은 웃음이지만, 그 밑에 있는 감정은 꽤 진지해.',
+          '“{q}” — 이걸 보낼지 고민하는 사람이 아직 있을 줄은 상대도 몰랐겠다.',
+          '“{q}” — 화도 났겠고, 그 순간 잠깐 웃었겠다. 둘 다 사실이야.',
+          '“{q}” — 지금의 너는 무언가를 크게 착각하거나, 아주 큰 망설임 중이다.',
+          '“{q}” — 이 문장은 상대에게 안 읽히는 게 오히려 다행일 수도 있어.',
+          '“{q}” — 진심과 과장이 반반 섞여서 지금 이 모양이 됐어.'],
+      en:['“{q}” — this reads like a joke, and underneath it the feeling is dead serious.',
+          '“{q}” — they never imagined anyone would agonize over sending this.',
+          '“{q}” — you are furious and you laughed at yourself for a second. Both are true.',
+          '“{q}” — right now you are either badly overestimating something or deeply stalling.',
+          '“{q}” — honestly, not being read might be the kindest outcome.',
+          '“{q}” — half sincerity, half overreaction, and this is the shape it made.']
+    },
+    reads:{
+      ko:['웃기게 포장했지만, 웃음은 대개 아직 말 못 한 진심의 포장지야.',
+          '이 문장을 쓰는 데 걸린 시간이 진심의 크기야. 어이없을 만큼 고민했다는 거, 나는 알아.',
+          '상대에게 보이려는 문장이 아니라, 혼자 이 밤을 견디려고 만든 문장처럼 보여.',
+          '과장과 자랑은 둘 다 아직 괜찮지 않다는 말의 다른 버전이야.',
+          '이 문장을 다시 읽으면 부끄러움과 애틋함이 동시에 올 거야. 그게 진짜 마음이라는 증거지.',
+          '길게 쓰든 짧게 쓰든, 결국 내 얘기 좀 들어 달라는 말로 끝나.'],
+      en:['You wrapped it in comedy, but jokes are usually just wrapping around something unsaid.',
+          'The time it took to write this is the size of the feeling. You agonized — I can tell.',
+          'This doesn’t look like it is for them. It looks like something made to get you through the night.',
+          'Exaggeration and bragging are both just other versions of I’m not okay yet.',
+          'Read it again and embarrassment and fondness will arrive together. That means it is real.',
+          'Long or short, it all ends on: just listen to me for a second.']
+    },
+    cons:{
+      ko:['보내면 상대는 웃고 넘기든, 읽고도 뭐라는 거야 하든, 둘 중 하나야.',
+          '내일 아침에도 이 문장은 남아 있어. 지우는 손이 오늘보다 무거울 거야.',
+          '지금 보내면 상대에게 이별의 아픔보다 이 사람 뭐지 하는 인상이 먼저 남아.',
+          '이 문장은 상대를 움직이지 못해. 다만 네가 얼마나 흔들렸는지는 정확히 알려 줘.',
+          '보내면 잠깐 웃기고, 밤에 혼자 다시 읽으면 슬퍼져.',
+          '상대가 답을 안 하면 그 침묵이 네가 쓴 것 중 가장 진지한 문장처럼 느껴질 거야.'],
+      en:['Send it and they either laugh it off or stare and wonder what that was. One of the two.',
+          'Tomorrow morning this line is still there, and deleting it will weigh more than it does today.',
+          'Send it and the impression that sticks is not heartbreak — it’s what is this person.',
+          'This won’t move them. It will only tell them exactly how much you wobbled.',
+          'Send it and it is funny for a minute. Reread it at night and it is sad.',
+          'If they say nothing, that silence will feel like the most serious thing you ever wrote.']
+    },
+    verdicts:{
+      ko:['보내도 상대는 웃고, 안 보내면 너는 한 달 동안 그 문장을 떠올려.',
+          '지금은 보내지 마. 이건 문자보다 네가 스스로 한 번 크게 웃어 주는 게 약이야.',
+          '이 문장의 소비기한은 이미 지났어. 오늘 꺼내면 상대가 아니라 네가 상한다.',
+          '웃음으로 포장된 외침이야. 보내기 전에 진짜 하고 싶은 말로 한 번 번역해 봐.'],
+      en:['Send it and they laugh; don’t, and you will replay the line for a month.',
+          'Don’t send it. This one calls for you laughing at yourself once, loudly.',
+          'This one is past its expiry. Send it today and you get hurt, not them.',
+          'It is a shout in joke wrapping. Translate it to what you really mean before sending.']
+    }
+  },
+
+  gibberish: {
+    hooks:{
+      ko:['“{q}” — 해독하려고 잠깐 멈췄어. 혹시 지금 폰 액정에 이마 대고 쓴 거 아니지?',
+          '“{q}” — 우리말도 외국어도 아니고 그냥 지금의 뇌 상태를 그대로 옮긴 문자열이야.',
+          '“{q}” — 이건 문장이 아니라 타이핑 사고 현장이야.',
+          '“{q}” — 읽는 쪽이 해독기를 돌려야 하는 문장은 좀 곤란해.',
+          '“{q}” — 지금 네 손가락이 뇌보다 먼저 잠들었어.',
+          '“{q}” — 이걸 보내면 상대는 해독을 포기하고 침묵할 확률이 높아.'],
+      en:['“{q}” — I paused to decode this. Be honest: were you typing with your forehead?',
+          '“{q}” — not Korean, not English — just a raw dump of your brain at this hour.',
+          '“{q}” — this is not a sentence. This is a typing accident scene.',
+          '“{q}” — any message that needs a decoder ring is a message to rethink.',
+          '“{q}” — your fingers fell asleep before your brain did.',
+          '“{q}” — send it and they will give up decoding and just go quiet.']
+    },
+    reads:{
+      ko:['지금은 감정이 말이 되기 전에 손가락으로 먼저 새어 나온 상태야.',
+          '내일 아침에 이걸 다시 보면 너도 무슨 뜻인지 모를 거야. 그게 지금의 너야.',
+          '보내고 싶은 말이 너무 많아서 오히려 아무 모양도 안 된 거야.',
+          '지금 필요한 건 답장이 아니라 물 한 잔과 이불이야.',
+          '술이든 잠이든, 뇌가 지금 문장을 만들 능력을 잠시 내려놨어.',
+          '이 상태로 보내면 상대는 네 마음을 읽는 대신 오타를 세게 돼.'],
+      en:['Right now the feeling leaked out through your fingers before it could become words.',
+          'Tomorrow morning you won’t decode this either. That is the honest state of you tonight.',
+          'Too much to say, so nothing took a shape.',
+          'What you need isn’t a reply. It’s a glass of water and a blanket.',
+          'Drunk or sleepless, your brain has clocked out of sentence-making for now.',
+          'Send it now and they will count typos instead of reading your heart.']
+    },
+    cons:{
+      ko:['내일 아침 스크린샷을 다시 열게 될 거야. 그때 부끄러움이 오늘 밤의 열 배로 올 거고.',
+          '상대는 답장 대신 물음표 하나만 보낼 수도 있어. 그게 제일 아플 거야.',
+          '보내면 그날 밤 상대의 단톡방에 얘 뭐래냐는 말이 올라갈 수 있어.',
+          '이 문장은 일주일 뒤에도 네가 떠올릴 때마다 얼굴이 뜨거워지는 종류야.',
+          '휴대폰을 내려놓으면 오늘 밤은 겨우 넘어가. 보내면 내일 아침이 열려.',
+          '지금 누르면 후회가 먼저 도착하고, 대답은 늦게 오거나 아예 안 와.'],
+      en:['Tomorrow you will open the screenshot again, and the cringe will be ten times tonight’s.',
+          'They might answer with a single question mark. That will sting the most.',
+          'Send it and a what-is-this-person thread could be circulating by morning.',
+          'This is the kind that heats your face every time you remember it for a week.',
+          'Put the phone down and the night passes. Send it and the morning opens.',
+          'Press send now and regret arrives first — any answer comes late or never.']
+    },
+    verdicts:{
+      ko:['지금은 보내지 마. 이 문장은 내일의 너도 해독 못 해.',
+          '이 시간에 폰 붙잡고 이런 걸 치고 있다면 미련보다 수면 부족이 더 심각해.',
+          '휴대폰 내려놓고 물 한 컵 마시고 이불 덮어. 그게 이 문장의 정답이야.',
+          '보내면 상대는 읽지도 못하고 뭐라는 거야 하고 넘길 거야.',
+          '이 시간에 전 애인한테 그거 보내면 읽씹이 아니라 112 신고당함.'],
+      en:['Don’t send it. Even tomorrow-you won’t decode it.',
+          'Typing this at this hour means the real issue is sleep, not lingering.',
+          'Phone down, a glass of water, blanket. That is the correct reply to this message.',
+          'Send it and they won’t even read it — they’ll just go what and scroll on.',
+          'Send that to an ex at this hour and it is not a left-on-read — it is a call to 112.']
+    }
+  },
+
+  pleading: {
+    hooks:{
+      ko:['“{q}” — 요구하는 말은 없는데 문장 전체가 간절함으로 울고 있어.',
+          '“{q}” — 이 문장의 끝은 답장이 아니라, 상대가 아직 너를 떠올리는지야.',
+          '“{q}” — 보낼 말을 고르는 동안 이미 상대와의 대화를 열 번쯤 상상했겠구나.',
+          '“{q}” — 지금은 설명보다 그냥 보고 싶다는 말이 먼저 나오는 밤이야.',
+          '“{q}” — 이 문장은 보내는 게 아니라, 품고 있던 걸 꺼내 놓는 것에 가까워.',
+          '“{q}” — 진심은 100점인데, 상대에게 도착할 모양은 아직 정리가 안 됐어.'],
+      en:['“{q}” — no demands in it, yet the whole sentence is crying with longing.',
+          '“{q}” — this line doesn’t end at a reply. It ends at whether they still think of you.',
+          '“{q}” — while picking these words you already imagined ten versions of the conversation.',
+          '“{q}” — tonight the explanation can wait; missing them came first.',
+          '“{q}” — this isn’t sending. It’s taking out something you’ve been holding.',
+          '“{q}” — the sincerity is perfect. The way it lands is what isn’t sorted yet.']
+    },
+    reads:{
+      ko:['지금 느끼는 그리움은 상대가 아니라, 그 사람 옆에서 아무렇지 않았던 네가 그리운 걸 수도 있어.',
+          '상대가 답을 안 해도 버틸 수 있겠어? 그 질문에 아니라고 하면, 이건 아직 보내면 안 돼.',
+          '간절함은 숨길수록 더 새어 나와. 지금 문장이 딱 그 상태야.',
+          '보내고 나서 알림을 몇 번 확인할지 상상해 봐. 그 횟수가 이 문장의 온도야.',
+          '이 말은 상대에게 가는 말이자, 네 안에 있는 그 시절로 돌아가는 말이기도 해.',
+          '네가 원하는 건 답장이 아니라 나도 아직 여기 있다는 한 줄일 거야.'],
+      en:['That longing might not be for them — it might be for the version of you that was okay beside them.',
+          'Could you survive their silence? If the answer is no, this one isn’t ready to send.',
+          'The harder you hide the ache, the more it leaks. That is exactly what this line is doing.',
+          'Picture how many times you’ll check for a notification after sending. That count is this line’s temperature.',
+          'This goes to them, and it also goes back to the version of you that lived in that time.',
+          'What you want isn’t a reply. It’s one line that says: I’m still here too.']
+    },
+    cons:{
+      ko:['보내면 상대는 한참 보다가 짧게 답하거나, 점 세 개만 남기고 사라질 거야.',
+          '지금 보내면 너는 그 답장 하나에 하루를 다 쓰고, 다음 날 또 보내고 싶어질 거야.',
+          '답장이 늦으면 늦을수록 너는 점점 더 작아질 거야. 그게 이 문장의 위험한 점이야.',
+          '보내고 나면 30분 뒤에 지우고 싶은데, 이미 상대 알림에는 떠 있어. 그게 제일 괴로워.',
+          '상대가 괜찮아라고만 답해도 너는 그 한 줄로 일주일을 버틸 거야. 그게 문제야.',
+          '이 문장을 보내면 상대는 미안해지고, 미안해진 사람은 대개 먼저 답장을 미뤄.'],
+      en:['Send it and they will read it a while, then answer short — or leave three dots and vanish.',
+          'Send it now and one reply will eat your whole day, and tomorrow you’ll want to send again.',
+          'The later the reply, the smaller you will feel. That is the danger of this message.',
+          'Thirty minutes after sending you’ll want to delete it — but it’s already on their lock screen.',
+          'Even a plain are you okay will hold you for a week. That is the problem.',
+          'Send it and they feel sorry. Sorry people are the ones who put off replying.']
+    },
+    verdicts:{
+      ko:['지금은 보내지 마. 이 문장은 상대보다 네가 더 오래 들고 있을 문장이야.',
+          '보내기 전에 답장이 안 와도 괜찮은지 한 번만 물어봐. 답이 나올 때까지는 보류야.',
+          '이건 상대에게 가는 문장이 아니라, 네가 그리움을 견디려고 만든 문장이야.',
+          '한 줄만 바꿔. 사정하는 대신 그냥 생각났다고만 보내면 훨씬 가벼워져.'],
+      en:['Don’t send it now. This is a line you will carry longer than they will.',
+          'Before sending, ask once: can I handle no reply? If you hesitate, hold it.',
+          'This isn’t going to them. It’s something you built to survive the missing.',
+          'Change one line. Drop the pleading, keep only I thought of you — it gets much lighter.']
+    }
+  },
+
+  resentment: {
+    hooks:{
+      ko:['“{q}” — 묻는 척하지만 진짜 원하는 건 아니야, 너 아니라는 확인이야.',
+          '“{q}” — 서운함이 그대로 말이 돼서 나왔어. 감정은 진짜인데, 모양이 시험 문제처럼 생겼어.',
+          '“{q}” — 이 질문은 답을 듣기 위한 게 아니라 책임을 묻기 위한 거야.',
+          '“{q}” — {tok}. 이 말이 나오기까지 밤새 혼자 곱씹었겠구나.',
+          '“{q}” — 상처가 말이 됐어. 이 문장은 상대보다 먼저 너를 시험하고 있어.',
+          '“{q}” — 아직 끝나지 않은 대화를 혼자 이어 쓰고 있는 중이야.'],
+      en:['“{q}” — you want one line of reassurance, but it came out shaped like an accusation.',
+          '“{q}” — the hurt is real. The way it is shaped is a pop quiz they did not study for.',
+          '“{q}” — this isn’t a question. It’s asking them to take responsibility.',
+          '“{q}” — {tok} took a whole night of chewing over alone to type.',
+          '“{q}” — the wound became words. This tests you before it tests them.',
+          '“{q}” — you are finishing a conversation with them alone.']
+    },
+    reads:{
+      ko:['당신은 사과가 아니라 왜 그랬는지에 대한 설명을 원해. 근데 설명은 대개 변명처럼 들려.',
+          '상대는 이 문장을 추궁으로 읽어. 너는 확인으로 던졌는데, 받는 쪽은 늘 다르게 읽혀.',
+          '확인받으려고 보낸 말일수록 답장을 받을수록 더 서운해져. 그래서 이 문장은 끝이 없어.',
+          '묻고 싶은 건 내가 뭐였냐가 아니라, 나는 너에게 얼마나 중요했냐야.',
+          '상대를 탓하는 만큼, 사실은 너 자신이 그 관계를 붙잡고 있는 게 부끄러운 거야.',
+          '이 문장에는 답이 있어야 할 곳이 비어 있어. 그래서 상대가 뭘 답해도 부족할 거야.'],
+      en:['You don’t want an apology. You want to hear why — but why always sounds like an excuse.',
+          'They will read it as an interrogation. You threw a test, and the other side always reads it differently.',
+          'The more you send for reassurance, the worse every reply feels. That is why this line has no end.',
+          'The real question isn’t what were we. It’s how much did I matter to you.',
+          'The more you blame them, the more you are embarrassed that you are still holding on.',
+          'There is a blank where the answer should be. Anything they say will feel too small.']
+    },
+    cons:{
+      ko:['보내면 상대는 그런 게 아니야라는 제일 짧은 방어부터 꺼내. 그리고 너는 더 서운해져.',
+          '답장이 와도 시원하지 않아. 너는 그 답장에서 또 다른 문장을 찾게 될 거야.',
+          '지금 보내면 상대는 지친 표정으로 답하고, 너는 그 표정까지 상상하게 돼.',
+          '이 문장은 상대를 멀어지게 하면서, 너는 한 번 더 가까워지고 싶어 하는 모순이야.',
+          '보내고 나면 답장을 기다리는 몇 시간이 오늘 밤 제일 길 거야.',
+          '상대가 미안하다고 하면 그걸로 끝일 거야? 아니라면, 이 문장은 보낼 이유가 없어.'],
+      en:['Send it and they reach for the shortest defense — it’s not like that — and you feel worse.',
+          'Even an answer won’t cool you down. You’ll go looking for another sentence inside it.',
+          'Send it now and they answer with a tired face, and you will picture that face.',
+          'This line pushes them away while you want to be closer. That contradiction is the whole message.',
+          'After you send it, the hours waiting for a reply will be the longest part of tonight.',
+          'If they say sorry, will that end it? If not, there is no reason to send this.']
+    },
+    verdicts:{
+      ko:['지금 보내면 진짜 궁금해서가 아니라, 한 번이라도 더 상대를 신경 쓰게 만들고 싶어서 보내는 거야.',
+          '이 문장은 답을 받으려고 만든 게 아니라, 상대를 한 번 더 움직이게 하려고 만든 것이야.',
+          '보내기 전에 답이 뭐든 나는 괜찮을까를 먼저 물어봐. 답이 아니면 보내지 마.',
+          '서운함은 말로 다 빼앗을 수 없어. 오늘은 그냥 적어 두고 내일 다시 읽어 봐.'],
+      en:['Send it now and it’s not curiosity — it’s making sure they still have to think about you.',
+          'This wasn’t built to get an answer. It was built to make them move one more time.',
+          'Before sending, ask whether any answer will be okay with you. If not, don’t send.',
+          'Hurt can’t be fully taken back with words. Write it down tonight, read it again tomorrow.']
+    }
+  },
+
+  excuse: {
+    hooks:{
+      ko:['“{q}” — 용건인 척하지만, 진짜 용건은 그 뒤에 숨어 있어.',
+          '“{q}” — 아무 일 아닌 척 던졌는데, 준비한 흔적이 너무 선명해.',
+          '“{q}” — 핑계는 그럴듯한데, 그 핑계를 만든 이유가 더 그럴듯해.',
+          '“{q}” — 걱정인 척, 안부인 척, 사과인 척. 시작은 다 달라도 끝은 하나야.',
+          '“{q}” — 이 문장은 대화를 여는 열쇠처럼 생겼지만, 사실은 초인종이야.',
+          '“{q}” — 정상적인 명분 뒤에 비정상적으로 간절한 마음이 숨어 있어.'],
+      en:['“{q}” — it pretends to be about a thing. The real point is hiding right behind it.',
+          '“{q}” — tossed off like nothing, yet the rehearsal marks are unmistakable.',
+          '“{q}” — the excuse is plausible. The reason you built it is even more plausible.',
+          '“{q}” — pretending to worry, to check in, to apologize. Different starts, one ending.',
+          '“{q}” — looks like a key to a conversation. It is really a doorbell.',
+          '“{q}” — a perfectly normal pretext with something desperately unnormal behind it.']
+    },
+    reads:{
+      ko:['상대는 이 핑계를 반쯤은 알아채. 다만 답장을 해 줄지 말지는 다른 문제야.',
+          '명분을 앞세우는 건 거절당해도 덜 아프게 물러나기 위한 안전장치야.',
+          '네가 묻고 싶은 건 그 일이 아니라, 혹시 나 아직 괜찮아?야.',
+          '이 문장을 쓰는 데 걸린 시간보다, 보낼까 말까 고민한 시간이 더 길었을 거야.',
+          '상대가 이 문장을 읽으면 가장 먼저 드는 생각은 아직도?야. 그게 나쁘다는 게 아니라, 그걸 알면서도 보내는 거지.',
+          '핑계는 가벼워야 오래 간다. 무거운 핑계는 들키는 순간 대화가 끝나.'],
+      en:['Half of them already sees through the pretext. Whether they reply is a separate matter.',
+          'Leading with a pretext is a safety net so you can retreat with less pain if refused.',
+          'What you actually want to ask isn’t about that thing. It’s: am I still okay with you?',
+          'You spent longer deciding whether to send this than writing it.',
+          'Their first thought reading this will be: still? That is not a bad thing — and you know it, and send it anyway.',
+          'An excuse has to stay light. A heavy one ends the conversation the second it is spotted.']
+    },
+    cons:{
+      ko:['상대가 답장을 해도 그건 핑계에 대한 답이지, 너에게 하는 답이 아니야.',
+          '보내면 상대는 그 핑계에 맞춰 짧게 답하고 끝낼 거야. 너는 그거 하나로 하루종일 고민하게 돼.',
+          '이 문장을 보낸 뒤 상대가 그거긴 한데라고만 하면, 너는 다음 핑계를 또 찾게 돼.',
+          '명분이 들통나는 순간, 네 미련은 상대에게 확인 사살돼.',
+          '답장이 오면 좋고, 안 오면 너는 그 핑계를 몇 번이나 되짚으며 너무 티 냈나 하게 될 거야.',
+          '보내고 나서 상대가 정중하게만 답하면, 그게 제일 차갑게 느껴질 거야.'],
+      en:['Even if they answer, it will be an answer to the excuse — not to you.',
+          'Send it and they’ll reply short, matching the pretext, and you’ll chew on that one reply all day.',
+          'Send it and if they only say yeah, that thing — you’ll go looking for the next excuse.',
+          'The moment the pretext is spotted, your lingering gets confirmed on the spot.',
+          'If they reply, great. If not, you’ll replay the excuse wondering if it was too obvious.',
+          'If they answer only politely after you send it, that will feel like the coldest thing of all.']
+    },
+    verdicts:{
+      ko:['이 문장은 상대도 알고 너도 아는 핑계야. 그래도 보낼 거면 핑계를 더 가볍게 해.',
+          '보내기 전에 딱 하나만 정해. 답장이 없으면 그 핑계를 스스로 회수할 수 있겠어?',
+          '용건을 빼고 그냥 생각났어 한 줄로 바꾸면, 같은 마음이 훨씬 정직하게 도착해.',
+          '지금 보내면 명분은 통할지 몰라도 마음은 안 통해. 그래도 괜찮다면 보내.'],
+      en:['It’s an excuse they see through and so do you. If you’ll send it anyway, make it lighter.',
+          'Decide one thing before sending: if there’s no reply, can you take the excuse back by yourself?',
+          'Drop the errand and change it to a plain I thought of you — the same feeling lands far more honestly.',
+          'Send it now and the pretext might work, but the heart won’t. If that’s fine, go ahead.']
+    }
+  },
+
+  stalking: {
+    hooks:{
+      ko:['“{q}” — 새 사람이 궁금한 게 아니라, 네 자리가 비었는지 확인하고 싶은 거야.',
+          '“{q}” — 스토리 본 시각과 이 문장의 시각이 너무 가까워. 보내면 그냥 자백이야.',
+          '“{q}” — 물건 얘기인데 끝은 사람 얘기야. 진짜 제목은 아직 버리지 못했다는 거야.',
+          '“{q}” — 보고 있는 게 아니라, 잊혔는지 확인하러 계속 가는 거야.',
+          '“{q}” — 이 질문은 상대의 대답보다, 상대가 아직 너를 기억하는지가 궁금해서 나왔어.',
+          '“{q}” — 손은 이미 상대 계정에 갔다 온 상태야. 문장만 남았지.'],
+      en:['“{q}” — not curious about the new person. Just checking whether your seat is empty.',
+          '“{q}” — your story-view timestamp and this message are way too close together.',
+          '“{q}” — it starts with an object and ends on a person. The real title is: I haven’t thrown it away.',
+          '“{q}” — you’re not watching. You’re going back to check whether you’ve been forgotten.',
+          '“{q}” — this came out not for their answer, but to find out whether they still remember you.',
+          '“{q}” — your thumb already visited their account. Only the sentence is left.']
+    },
+    reads:{
+      ko:['검색 기록이 몇 줄째야? 그게 이 문장의 진짜 배경이야.',
+          '이 문장을 보내는 순간, 그동안 네가 얼마나 자주 상대를 들여다봤는지 다 들켜.',
+          '궁금한 게 아니라 무서운 거야. 내가 잊혔을까 봐, 내 자리에 다른 사람이 앉았을까 봐.',
+          '물건이든 사진이든, 그건 아직 마음이 정리 안 됐다는 증거물이야.',
+          '상대가 잘 지내는 것 같으면 더 아프고, 못 지내는 것 같으면 이상하게 안심돼. 그게 지금의 너야.',
+          '이 문장은 상대에게 질문이 아니라, 너에게 확인증을 발급해 달라는 요청이야.'],
+      en:['How many lines of search history is that now? That is the real background of this message.',
+          'The second you send it, how often you’ve been looking them up is fully exposed.',
+          'You’re not curious. You’re scared — that you’ve been forgotten, that someone else sits in your seat.',
+          'An object, a photo — whatever it is, it’s evidence that your heart isn’t sorted yet.',
+          'If they seem to be doing well it hurts more; if they seem not to be, you feel oddly relieved. That’s where you are.',
+          'This isn’t a question for them. It’s asking them to issue you a confirmation slip.']
+    },
+    cons:{
+      ko:['보내면 상대는 새 사람 이야기를 세 줄로 해 줄 거야. 혹은 그게 왜 궁금해?로 끝낼 거고.',
+          '답을 받고 나면 더 아플 거라는 걸, 너도 이미 알고 있어.',
+          '보내면 상대는 아직 보고 있었네라고 생각할 거야. 그 생각이 제일 싫을 거야.',
+          '이 문장 하나 때문에 지금까지 겨우 참아 온 며칠이 다 무너져.',
+          '상대가 답을 안 하면 너는 그 침묵을 다음 새벽까지 열 번쯤 다시 해석하게 돼.',
+          '보내고 나면 상대 계정을 안 볼 수 없게 돼. 차라리 볼 거면 보고, 보내지는 마.'],
+      en:['Send it and they’ll give you three lines about the new person. Or end with why do you care.',
+          'You already know the answer will hurt more than the silence.',
+          'Send it and they’ll think: still watching. That thought is the one you’ll hate.',
+          'One line like this undoes all the days you barely held it together.',
+          'If they don’t answer, you’ll reinterpret that silence ten times before dawn.',
+          'After sending it you won’t be able to stop checking their account. If you must look, look — just don’t send.']
+    },
+    verdicts:{
+      ko:['지금 보내면 너는 쿨한 척하는데, 질문의 온도는 이미 다 들켰어.',
+          '보내지 마. 오늘 밤은 계정을 닫고 자는 게 이기는 거야.',
+          '이 문장은 상대에게 보내는 것보다, 새벽의 너에게 끄는 쪽이 더 맞아.',
+          '상대의 새 소식을 묻는 대신 네 하루가 어떤지 적어 봐. 그게 더 궁금한 사람이 너잖아.'],
+      en:['Send it now and you play it cool while the question already gives your temperature away.',
+          'Don’t send it. Winning tonight is closing the app and sleeping.',
+          'This line belongs more in your own notes than in their inbox.',
+          'Instead of asking about their news, write about your own day. You’re the one who’s truly curious.']
+    }
+  },
+
+  closure: {
+    hooks:{
+      ko:['“{q}” — 예의는 예의인데 방이 닫히는 소리가 들려. 더 이상 안으로 못 들어오게 만든 거야.',
+          '“{q}” — 짧게 자르는 척하지만, 이 문장을 몇 번이나 다듬었는지가 보여.',
+          '“{q}” — 이건 작별이라기보다 마지막 자존심 방어야. 문은 닫은 척 열어 두고 있어.',
+          '“{q}” — 정리하려는 마음은 진짜야. 다만 그 정리의 방향이 아직 상대에게 향해 있어.',
+          '“{q}” — 상대를 보내는 말인데, 그 문장을 고르느라 잠 못 잔 티가 나.',
+          '“{q}” — 차분해 보이는 문장일수록 쓸 때 손이 많이 떨렸을 거야.'],
+      en:['“{q}” — polite, but you can hear the door close. Nobody gets in past this.',
+          '“{q}” — short and final-looking, yet you polished it like a closing statement.',
+          '“{q}” — this isn’t goodbye so much as a last stand for your pride. The door is closed — with a gap.',
+          '“{q}” — the wish to close this is real. It just still points at them.',
+          '“{q}” — meant to send them off, yet you clearly stayed up picking the wording.',
+          '“{q}” — the calmer it looks, the more your hands must have shaken typing it.']
+    },
+    reads:{
+      ko:['진짜 끝낸 사람은 이 문장을 쓰는 데 밤을 쓰지 않아. 너는 아직 끝을 확인받고 싶은 거야.',
+          '이별을 말로 마무리하려는 건, 상대의 기억 속에서 네가 멋있게 남고 싶다는 뜻이야.',
+          '짧게 쓰는 건 담담해서가 아니라, 길게 쓰면 무너질 것 같아서야.',
+          '상대가 아무 반응이 없을 때 더 아플지, 정중한 인사가 돌아올 때 더 아플지 — 너는 이미 알고 있어.',
+          '이 문장은 상대를 위한 것보다, 몇 달 뒤의 네가 읽고 잘 끝냈다고 느끼기 위한 기록에 가까워.',
+          '정리하는 척하면서, 사실은 상대가 마지막으로 뭐라고 답할지 듣고 있는 거야.'],
+      en:['People who are truly done don’t spend a night on one sentence. You still want the ending confirmed.',
+          'Closing a breakup in words means wanting to stay graceful in their memory.',
+          'Writing it short isn’t calm — it’s because writing it long would break you.',
+          'Which hurts more: their silence, or a polite hello back? You already know.',
+          'This is less for them than a record for the you of a few months from now.',
+          'Pretending to close it, you are actually listening for their very last reply.']
+    },
+    cons:{
+      ko:['보내면 상대는 네, 감사해요 같은 정중한 한 줄로 답하고, 그걸로 모든 문이 닫혀.',
+          '보내고 나면 슬픔보다 뿌듯함이 10분 갈 거고, 그다음 밤이 길어질 거야.',
+          '이 문장을 보내면 끝이 아니라, 끝이라고 말한 사람이 계속 끝을 다시 세게 돼.',
+          '답장이 없으면 너는 전달이 안 됐나 싶어 또 보내게 될 거야. 그게 이 문장의 함정이야.',
+          '보내고 나면 상대는 아무 일 없이 지나가는데, 너만 그 문장을 몇 주 동안 다시 읽어.',
+          '정리된 척한 문장은 결국 상대에게 다시 연락할 이유가 되어 돌아와.'],
+      en:['Send it and they reply with one polite line, and that closes every door at once.',
+          'Send it and you feel smug for ten minutes. Then the night gets long.',
+          'Send it and it’s not the end — the person who announced the end keeps re-counting endings.',
+          'If no reply comes you’ll wonder if it even delivered and send again. That’s the trap.',
+          'After you send it they move on with their day, and only you reread that line for weeks.',
+          'A line that pretends to close things usually gives you a reason to come back.']
+    },
+    verdicts:{
+      ko:['이건 보내도 돼. 다만 상대가 다시 흔들려도 너는 흔들리지 마.',
+          '보내기 전에 정리인지, 마지막 한마디를 듣고 싶은 건지 하나만 골라.',
+          '문장에 미련이 없으면 이건 이별이 아니라 다음 챕터의 첫 줄이야. 아니라면 하룻밤 더 묵혀.',
+          '지금 보내면 끝은 상대가 정하고, 너는 계속 다시 세게 돼.'],
+      en:['You can send this one. Just don’t wobble if they do.',
+          'Before sending, pick one: is this for closure, or to hear one last line?',
+          'If there’s no lingering in it, this is the first line of the next chapter. If there is, keep it one more night.',
+          'Send it now and they decide the ending — and you keep re-counting it.']
+    }
+  },
+
+  neutral: {
+    hooks:{
+      ko:['“{q}” — 짧게 던졌지만, 그 안에 들어 있는 망설임은 길어.',
+          '“{q}” — 아무 일 아닌 척했는데, 고르는 데 오래 걸린 티가 나.',
+          '“{q}” — 문장을 다 지우고 마지막 한 조각만 남긴 거 보면, 지운 쪽이 진짜 내용이야.',
+          '“{q}” — 이 한 마디 뒤에 하고 싶은 말이 아직 열 개 남아 있어.',
+          '“{q}” — 아련한 척, 쿨한 척, 아무렇지 않은 척. 셋 다 무거워 보여.',
+          '“{q}” — 보낼 말이 없어서가 아니라, 너무 많아서 이 모양만 남은 거야.'],
+      en:['“{q}” — thrown out short, but the hesitation inside it is long.',
+          '“{q}” — pretended it was nothing, yet it clearly took a while to pick.',
+          '“{q}” — you deleted the whole sentence and left only the last crumb. The deleted part is the real message.',
+          '“{q}” — there are ten more lines waiting behind this one little piece.',
+          '“{q}” — pretending to be wistful, cool, unbothered. All three look heavy.',
+          '“{q}” — not because there was nothing to say, but too much, and this is all that survived.']
+    },
+    reads:{
+      ko:['짧게 던지는 사람일수록 상대 답장을 오래 기다려. 그게 이 문장의 진짜 무게야.',
+          '아무렇지 않은 척하는 말은 대개 제일 마음이 많이 쓰인 부분이야.',
+          '상대가 이걸 읽고 뭐지 하고 한참 쳐다볼 거야. 그 침묵이 길어지면 너는 더 신경 쓰게 돼.',
+          '너는 대화를 시작하고 싶은 게 아니라, 상대가 먼저 말을 걸어 주길 바라는 거야.',
+          '오랜만이든, 점 하나든, 그건 결국 나 아직 여기 있다는 말의 다른 표현이야.',
+          '이 문장을 보내는 데 걸린 용기는, 보내고 나서 기다리는 데서 다 사라져.'],
+      en:['The shorter the drop, the longer you wait for the reply. That is the true weight of this line.',
+          'The thing you pretend not to care about is usually the part you cared about most.',
+          'They’ll read it and stare for a while, wondering what it is. The longer that silence, the more it owns you.',
+          'You don’t want to start a conversation. You want them to speak first.',
+          'Long time no see, or a single dot — either way it’s just another way of saying I’m still here.',
+          'The courage it takes to send this disappears entirely the moment you start waiting.']
+    },
+    cons:{
+      ko:['보내면 상대는 뭐지 하고 쳐다보다가 한참 뒤에 아무렇지 않은 척 답할 거야.',
+          '답장이 없으면 너는 그 한 조각을 몇 시간째 다시 읽게 돼.',
+          '보내고 나면 네 쪽 대화창에 답장을 또 쓰고 지우고 하다가 밤을 새울 거야.',
+          '상대가 어, 오랜만이라고만 하면, 너는 그 한 마디에서 별 뜻을 다 찾게 될 거야.',
+          '이 문장은 상대를 움직일 힘은 없지만, 너를 몇 시간째 붙잡아 둘 힘은 충분해.',
+          '보내면 잠깐 가벼워지고, 그다음은 답장을 기다리며 무거워져.'],
+      en:['Send it and they’ll stare at it for a moment, then answer later like it was nothing.',
+          'If no reply comes, you’ll reread that one crumb for hours.',
+          'After sending you’ll draft and delete replies in your own chat window until dawn.',
+          'If they just say oh, hey stranger, you will find seven meanings in that one line.',
+          'This line can’t move them, but it has plenty of power to hold you for hours.',
+          'Send it and you feel light for a second, then heavy waiting for the answer.']
+    },
+    verdicts:{
+      ko:['지금 보내면 상대가 아니라 네가 이 한 마디에 오래 끌려다닐 문장이야.',
+          '짧게 던질 거면 답장을 안 기다릴 수 있을 때만 보내. 아니면 한 줄 더 써.',
+          '이 문장은 쿨한 게 아니라, 가장 큰 말을 삼키고 낸 꼬리야.',
+          '보내기 전에 진짜 하고 싶은 말로 바꿔 보면? 한 번만 해 봐.'],
+      en:['Send it now and this short line drags you around longer than it moves them.',
+          'If you’re throwing a short drop, send it only if you can skip waiting for a reply. Otherwise write one more line.',
+          'This isn’t cool — it’s the tail of the biggest sentence you swallowed.',
+          'Before sending, try once: what would it say in your real words?']
+    }
+  },
+
+  booty: {
+    hooks:{
+      ko:['“{q}” — 지금 이건 마음이 아니라 체온이 보내는 문자야.',
+          '“{q}” — 새벽 두 시에 본능이 운전대를 잡으면 목적지는 늘 그쪽이야.',
+          '“{q}” — 이별 얘기를 하려다 갑자기 방 예약 얘기가 나오면 안 되지.',
+          '“{q}” — 이 문장은 상대가 읽기 전에 찬물 한 잔 마시고 다시 봐야 해.',
+          '“{q}” — 미련인 줄 알았는데 그냥 밤이 길어서 그런 거야.',
+          '“{q}” — 이걸 보낼 용기는 있는데, 내일 아침에 그걸 설명할 용기는 있을까?'],
+      en:['“{q}” — right now it’s not your heart texting. It’s your body temperature.',
+          '“{q}” — when instinct grabs the wheel at 2 a.m., the destination is always the same.',
+          '“{q}” — you meant to talk about heartbreak and suddenly you are booking a room.',
+          '“{q}” — read this again after a glass of cold water.',
+          '“{q}” — you thought this was longing. It’s just a long night.',
+          '“{q}” — you have the courage to send it. Will you have the courage to explain it at breakfast?']
+    },
+    reads:{
+      ko:['이별 미련은 새벽에 더 간절해지고, 그 간절함은 가끔 아주 직진하는 착각을 만들어.',
+          '상대가 보고 싶은 게 아니라, 지금 이 외로움을 잠깐 끄고 싶은 거야.',
+          '머리로는 알겠는데 몸이 먼저 나서는 밤이 있어. 오늘이 딱 그런 밤이라는 거, 너도 알아.',
+          '이 문장은 상대에게 보내는 것보다 냉장고 문 열고 물 마시는 데 쓰는 게 나아.',
+          '용기와 본능은 종종 같은 얼굴을 해서, 지금 네가 뭘 원하는지 헷갈리게 만들어.',
+          '하룻밤으로 끝날 관계를 한 줄로 시작하려는 건, 미련한 게 아니라 너무 급한 거야.'],
+      en:['Breakup longing gets sharper late at night, and sometimes it mistakes itself for a straight line.',
+          'You don’t miss them. You just want the loneliness muted for a while.',
+          'Some nights the body moves before the head agrees. Tonight is one of them, and you know it.',
+          'This line belongs more with the fridge door and a glass of water than with their inbox.',
+          'Courage and instinct wear the same face, so it gets hard to tell what you actually want.',
+          'Trying to start a one-night thing in one line isn’t longing — it’s just in a hurry.']
+    },
+    cons:{
+      ko:['보내면 내일 아침에 이 문장이 어디까지 캡처되어 돌아다닐지 감당이 안 돼.',
+          '상대가 술 취했어?로 받으면 아직 다행이고, 받아 주면 그다음부터가 문제야.',
+          '보내는 순간 너는 미련 많은 사람이 아니라 그냥 위험한 사람이 돼.',
+          '읽씹당하면 다행이고, 캡처되면 2027년 내내 안줏거리야.',
+          '보내고 나면 답장을 기다리는 게 아니라, 내일의 나를 어떻게 수습할지부터 걱정하게 돼.',
+          '그 문장 하나가 몇 달 뒤에도 단톡방에서 그 사람으로 회자될 수 있어.'],
+      en:['Send it and you have no control over how far that screenshot travels by breakfast.',
+          'If they answer with were you drunk, that’s the best case. If they say yes — that’s the real trouble.',
+          'The second you send it you stop being a person with lingering and become a person who is a hazard.',
+          'Left on read is the lucky ending. Screenshotted makes you a dinner-party story all year.',
+          'After sending it you won’t be waiting for a reply. You’ll be working out how to face tomorrow-you.',
+          'That one line could still be circulating in group chats months from now.']
+    },
+    verdicts:{
+      ko:['보내는 순간 다음 날 이불킥 정도가 아니라 개명 알아봐야 함.',
+          '읽씹당하면 차라리 다행이고, 캡처되면 2027년 내내 안줏거리야.',
+          '지금 보내면 내일 아침에 이 문장이 네 인생에서 제일 유명해져 있어.',
+          '그건 이별 미련이 아니라 그냥 새벽 본능이 운전대 잡은 거야. 지금 찬물 세수 한 번 하고 다시 읽어 봐.'],
+      en:['Send it and tomorrow you’ll be googling how to change your name.',
+          'Getting left on read is the lucky ending. Getting screenshotted makes you 2027’s dinner-party story.',
+          'Send it now and by morning this line will be the most famous thing you ever wrote.',
+          'That’s not lingering — that’s 4 a.m. instinct driving. Splash cold water on your face and read it again.']
+    }
   }
 };
 
-var ARCH_ORDER = ['rage','petty_curse','blame','cold_cut','fake_blessing','drunk','begging','miss','night_wait','weather','excuse','bait_apology','stalker','holiday','trigger','health','pet','passive','ultimatum','punct','oneword','brag','novel','moved_on','brainrot'];
+var ARCH_ORDER = ['rage','petty_curse','blame','cold_cut','fake_blessing','drunk','horny_booty','begging','miss','night_wait','weather','excuse','bait_apology','stalker','holiday','trigger','health','pet','passive','ultimatum','punct','oneword','brag','novel','moved_on','brainrot','resentment','confession','existential','broken_promise','self_blame','rebound_probe','keepsake','casual_drift','formal_wall','raw_feeling'];
 
 /* =====================================================================
-   ANALYZER — 25 archetypes, deterministic hash + linguistic signals,
+   ANALYZER — 36 archetypes, deterministic hash + modular tone pools,
    100% client-side. No network, no storage.
    ===================================================================== */
 function escapeRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -1617,6 +1641,44 @@ function matchRe(text, re, flags){
   return m ? m : [];
 }
 
+function fnv1a(str){
+  var h = 0x811c9dc5;
+  for (var i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+function murmurMix(x){
+  x = x >>> 0;
+  x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b);
+  x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35);
+  x ^= x >>> 16;
+  return x >>> 0;
+}
+function looksGibberish(text, lang){
+  var t = String(text || '').trim();
+  var hangul = (t.match(/[가-힣]/g) || []).length;
+  var jamo = (t.match(/[ㄱ-ㅎㅏ-ㅣ]/g) || []).length;
+  var latin = (t.match(/[A-Za-z]/g) || []).length;
+  var digits = (t.match(/[0-9]/g) || []).length;
+  if (hangul === 0 && latin === 0) return (jamo > 0 || digits > 0);
+  if (hangul > 0 && latin === 0) {
+    if (/(랴|럇|뤄|쀼|쑈|뀨|훟|쒸)/.test(t)) return true;
+    var normalRe = /(해|해요|야|어|아|나|니|지|요|고|서|다|까|죠|네|도|만|은|는|이|가|을|를|와|과|에|로|게|래|마|자|워|돼|되|겠|잖|는데|거든|면|며|지만|면서|한테|부터|까지|처럼|봐|줘|어요|아요|습니다|니다|이에요|예요|잖아|구나|군|던|었|았|였|할게|할래|할까|하자|했어|했지|하지|어|아|줄게|여|유|오)(?=$|[\s.,!?~…ㅋㅎㅠㅜ])/;
+    return !normalRe.test(t);
+  }
+  var words = t.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  var keyboard = /^(asdf|sdfg|dfgh|fghj|ghjk|qwer|wert|zxcv|xcvb|uiop|hjkl|qwerty|zxcvbnm)/;
+  var real = 0;
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i];
+    if (keyboard.test(w)) continue;
+    if (/[aeiouy]/.test(w) || w === 'hmm' || w === 'hm' || w === 'k' || w === 'kk') real++;
+  }
+  return real === 0;
+}
 function hashString(str){
   var h = 5381;
   for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
@@ -1640,38 +1702,6 @@ function tierOf(total, lang){
   return t.t0;
 }
 
-/* ---------- speech style ---------- */
-function speechStyle(text, lang){
-  if (lang === 'en') {
-    if (!/[a-z]/i.test(text)) return 'none';
-    var politeEn = /\b(please|would you|could you|can you|thank you|excuse me|kindly)\b/i.test(text);
-    var casualEn = /\b(u|ur|r|hey|yo|wanna|gonna|gotta|dude|bro|babe|fuck|shit|yo)\b/i.test(text);
-    if (politeEn && casualEn) return 'mixed';
-    if (politeEn) return 'polite';
-    return 'casual';
-  }
-  if (!/[가-힣A-Za-z0-9]/.test(text)) return 'none';
-  var parts = text.split(/[\s,.!?~…"'“”‘’()·ㅋㅎㅠㅜ]+/).filter(Boolean);
-  var polite = 0, casual = 0;
-  for (var i = 0; i < parts.length; i++) {
-    var p = parts[i];
-    if (/(요|습니다|세요|이에요|예요|해요|어요|아요|니다|까요|나요|는데요|거든요|네요)$/.test(p)) polite++;
-    else if (/(야|어|아|지|냐|니|라|자|마|래|게|잖아|거든|는데|었어|았어|였어|할게|줄게|거야|다|까|함|임|됨)$/.test(p)) casual++;
-  }
-  if (polite && casual) return 'mixed';
-  if (polite) return 'polite';
-  if (casual) return 'casual';
-  if (/[가-힣A-Za-z]/.test(text)) return 'casual';
-  return 'none';
-}
-
-function styleWord(style, lang){
-  if (lang === 'en') {
-    return style === 'polite' ? 'polite register' : style === 'mixed' ? 'mixed register' : style === 'none' ? 'no real syntax' : 'casual tone';
-  }
-  return style === 'polite' ? '존댓말' : style === 'mixed' ? '반말·존댓말 혼용' : style === 'none' ? '말투 없음' : '반말';
-}
-
 function hourLabel(hour, lang){
   if (lang === 'en') {
     if (hour === 0) return 'midnight';
@@ -1687,21 +1717,6 @@ function hourLabel(hour, lang){
   if (hour <= 17) return '오후 ' + (hour - 12) + '시';
   if (hour <= 20) return '저녁 ' + hour + '시';
   return '밤 ' + hour + '시';
-}
-
-function buildPunctWord(s){
-  var ko = s.lang !== 'en';
-  var bits = [];
-  if (s.emojiCount && !s.hasWords) return ko ? '이모지 ' + s.emojiCount + '개' : s.emojiCount + ' emoji' + (s.emojiCount > 1 ? 's' : '');
-  if (s.qCount) bits.push(ko ? '물음표 ' + s.qCount + '개' : s.qCount + ' question mark' + (s.qCount > 1 ? 's' : ''));
-  if (s.exCount) bits.push(ko ? '느낌표 ' + s.exCount + '개' : s.exCount + ' exclamation mark' + (s.exCount > 1 ? 's' : ''));
-  if (s.ellCount) bits.push(ko ? '말줄임표 ' + s.ellCount + '개' : (s.ellCount > 1 ? s.ellCount + ' ellipses' : 'an ellipsis'));
-  if (s.emojiCount && s.hasWords) bits.push(ko ? '이모지 ' + s.emojiCount + '개' : s.emojiCount + ' emoji' + (s.emojiCount > 1 ? 's' : ''));
-  if (!bits.length) {
-    if (s.jamoRuns.length) return ko ? '자음 반복' : 'jamo spam';
-    return ko ? '마침표 없음' : 'no punctuation';
-  }
-  return bits.join(ko ? '·' : ' + ');
 }
 
 /* ---------- detectors (return matched token arrays) ---------- */
@@ -1770,7 +1785,37 @@ var COLD_EN_TOKENS = ['blocked','block you','never again','done','cut off','no c
 var MOVED_KO_TOKENS = ['고마웠','고마워','고맙','감사','수고했','수고하셨','수고','잘 가','잘가','안녕','peace','행복했어','그동안','그만하자','그만해','그만','정리하자','정리됐','잘 지내','연락 안 할게','연락 안할게','미련 없','후회 없','덕분에'];
 var MOVED_EN_TOKENS = ['thank','thanks','grateful','appreciate','take care','good luck','goodbye','bye','peace','farewell','adios','wish you luck','it was nice','we\'re good','were good','all good','no worries','got it','understood','moving on','i\'m fine','im fine','it\'s fine','its fine','no need','don\'t worry about me','dont worry about me','take it easy','enjoy','stay well','be well','have fun'];
 
-var ONEWORD_TOKENS = ['야','어','응','아','음','헐','흠','hey','hi','yo','sup','ok','kay','k','kk','hmm','huh','what','wow','oh','ah'];
+var ONEWORD_TOKENS = ['야','어','응','아','음','헐','흠','ㅇ','ㅎ','ㅋ','네','넹','예','저기','저','누나','형','오빠','자기','hey','hi','yo','sup','ok','kay','k','kk','hmm','huh','wow','oh','ah','ks','k.'];
+
+var HORNY_KO_TOKENS = ['섹스','야스','모텔','호텔','자고 갈','자고갈','자고가','올래','우리집','우리 집','집에 와','집 갈래','몸','키스','뽀뽀','덮치','뜨밤','원나잇','하앙','아앙','흐응','흐으응','응~','앙~','음란','야한','벗어','안고','만져'];
+var HORNY_EN_TOKENS = ['sex','hookup','hook up','come over','my place','tonight','horny','sleep over','fwb','make out','kiss me','moan','naughty','nsfw'];
+var HORNY_BOUNDARY = ['몸','안고'];
+var RESENT_KO_TOKENS = ['싫어','안 좋아','미워','증오','질렸','질려','부담','귀찮','지쳐','지쳤','변했','바뀐','바뀌','식었','달라졌','서운','실망','차가워','차갑','냉정','무관심','잊었','잊어','잖아','자나','겠지','겠냐','나만','너만','혼자','답답','억울','배신','헤어','이별','정떨어'];
+var RESENT_EN_TOKENS = ['hate',"don\'t like","dont like",'dislike','tired of','sick of','changed','you changed','disappointed',"can\'t stand",'cant stand','burden','annoying','ignoring me',"why won\'t you","why don\'t you",'do you even','anymore','so cold',"you\'re cold",'you are cold','cold to me','cold now'];
+var CONFESS_KO_TOKENS = ['사실','아직도 좋아','진심이었','진심이야','사랑했','제일 좋','좋아했','못 잊','잊지 못','계속 좋아','맨날 생각','계속 생각'];
+var CONFESS_EN_TOKENS = ['truth is','to be honest','still love','loved you','meant it','i meant','always liked','still like you','still in love'];
+var EXIST_KO_TOKENS = ['우리가 뭐였','뭐였던','뭐였어','뭐였는지','뭐였냐','왜 나','언제부터','어디서부터','어디부터','무슨 사이','우리 사이'];
+var EXIST_EN_TOKENS = ['what were we','what are we','since when','why me','where did we'];
+var PROMISE_KO_TOKENS = ['약속','평생','거짓말','믿었','믿는','한다며','간다며','해준다며','같이 가자','같이 가기로'];
+var PROMISE_EN_TOKENS = ['promise','promised','forever','lied','you lied','believed you','you said you','we said'];
+var SELFB_KO_TOKENS = ['못나','못난','나 같은','나같은','다 내 탓','내 탓','원래 이래','원래 이런','부족','내가 문제','내가 다 망쳤'];
+var SELFB_EN_TOKENS = ['worthless','not enough','my fault entirely','all my fault','i ruined it','i am the problem','im the problem',"i\'m the problem",'useless','my own fault','i am not enough',"i\'m not enough",'im not enough'];
+var REBOUND_KO_TOKENS = ['소개팅','만나는 사람','새로 만나','새 사람 생','연애해','연애 중','연애중','어장','썸','새 남자친구','새 여자친구','새 남친','새 여친','새로 생긴','새로 사귀'];
+var REBOUND_EN_TOKENS = ['dating someone','seeing someone','you dating','your new','new boyfriend','new girlfriend','moving on already','already moved on','rebound','talking to someone'];
+var KEEP_KO_TOKENS = ['사진','반지','커플링','선물','편지','번호','대화방','지웠','버렸','지우','삭제','돌려받','갖고 있','가지고 있'];
+var KEEP_EN_TOKENS = ['photos','photo','ring','gift','letter','deleted','delete','number','chat room','pictures','pics','keepsake','souvenir'];
+var CASUAL_KO_TOKENS = ['오랜만','잘 지내냐','잘지내냐','길에서','닮은','닮았','지나가다','지나다가','우연히'];
+var CASUAL_EN_TOKENS = ['long time','saw someone','walked past','passed by','reminded me of you','looked like you'];
+var FORMAL_KO_TOKENS = ['잘 지내세요','잘 지내시','안녕히','연락 드렸','연락드렸','건강하세요','건강하시','평안하시','좋은 하루 보내세요','수고하셨습니다','안녕하세요'];
+var FORMAL_EN_TOKENS = ['take care of yourself','best regards','all the best','hope you are well',"hope you\'re well",'kind regards','wishing you well'];
+var RAW_KO_TOKENS = ['힘들','아프','아파','외로','허무','공허','무서','슬퍼','슬프','울었','울고','눈물','우울','고통','버겁','숨이'];
+var RAW_EN_TOKENS = ['empty','lonely','hurts','crying','numb','broken','sad','depressed','hopeless','scared','so alone','exhausted'];
+var GOOFY_KO_TOKENS = ['뀨','뿌우','응애','히잉','에잉','호잉','어흥','우쭈쭈','쭈꾸미'];
+var GOOFY_EN_TOKENS = ['uwu','rawr','mew','nya','nyan','meow','bork','owo','x3'];
+var TEASE_KO_TOKENS = ['바보','멍청이','멍충이','바보야','호구','고집쟁이'];
+var TEASE_EN_TOKENS = ['dummy','silly','you fool','pabo'];
+var LIBERATE_KO_TOKENS = ['해방','자유','탈출','드디어','살았다','만세','속 시원','홀가분'];
+var LIBERATE_EN_TOKENS = ['free at last','finally free','freedom','escaped','liberated','relief'];
 
 /* ---------- rule evaluation ---------- */
 
@@ -1820,18 +1865,34 @@ function evaluateRules(text, low, s){
   if (/잘\s*지내\s*\?|어떻게\s*지내\s*\?|잘\s*지내\?\?/.test(text)) hits.weather.push('잘 지내?');
   hits.moved_on = matchTokens(text, low, MOVED_KO_TOKENS).concat(matchTokens(text, low, MOVED_EN_TOKENS));
   hits.oneword = [];
-  if (s.meaningfulLen > 0 && s.meaningfulLen <= (s.lang === 'en' ? 3 : 2)) hits.oneword = [text];
   var core = text.replace(/[\s.,!?~…'"“”‘’()]+/g, '').toLowerCase();
-  if (ONEWORD_TOKENS.indexOf(core) !== -1 && hits.oneword.length === 0) hits.oneword = [text];
+  if (ONEWORD_TOKENS.indexOf(core) !== -1) hits.oneword = [text];
 
   hits.novel = s.en ? (s.len >= 90 ? ['long'] : []) : (s.len >= 45 ? ['long'] : []);
   hits.punct = (!s.hasWords && s.emojiOnlyOrPunct) ? [text] : [];
+  hits.brag = hits.brag.concat(matchTokens(text, low, LIBERATE_KO_TOKENS)).concat(matchTokens(text, low, LIBERATE_EN_TOKENS));
+
+  hits.horny_booty = matchTokens(text, low, HORNY_KO_TOKENS, HORNY_BOUNDARY).concat(matchTokens(text, low, HORNY_EN_TOKENS));
+  hits.resentment = matchTokens(text, low, RESENT_KO_TOKENS).concat(matchTokens(text, low, RESENT_EN_TOKENS));
+  hits.confession = matchTokens(text, low, CONFESS_KO_TOKENS).concat(matchTokens(text, low, CONFESS_EN_TOKENS));
+  hits.existential = matchTokens(text, low, EXIST_KO_TOKENS).concat(matchTokens(text, low, EXIST_EN_TOKENS));
+  hits.broken_promise = matchTokens(text, low, PROMISE_KO_TOKENS).concat(matchTokens(text, low, PROMISE_EN_TOKENS));
+  hits.self_blame = matchTokens(text, low, SELFB_KO_TOKENS).concat(matchTokens(text, low, SELFB_EN_TOKENS));
+  hits.rebound_probe = matchTokens(text, low, REBOUND_KO_TOKENS).concat(matchTokens(text, low, REBOUND_EN_TOKENS));
+  hits.keepsake = matchTokens(text, low, KEEP_KO_TOKENS).concat(matchTokens(text, low, KEEP_EN_TOKENS));
+  hits.casual_drift = matchTokens(text, low, CASUAL_KO_TOKENS).concat(matchTokens(text, low, CASUAL_EN_TOKENS));
+  hits.formal_wall = matchTokens(text, low, FORMAL_KO_TOKENS).concat(matchTokens(text, low, FORMAL_EN_TOKENS));
+  hits.raw_feeling = matchTokens(text, low, RAW_KO_TOKENS).concat(matchTokens(text, low, RAW_EN_TOKENS));
+
+  hits.goofy = matchTokens(text, low, GOOFY_KO_TOKENS).concat(matchTokens(text, low, GOOFY_EN_TOKENS));
+  hits.tease = matchTokens(text, low, TEASE_KO_TOKENS).concat(matchTokens(text, low, TEASE_EN_TOKENS));
+
   hits.brainrot = [];
 
   return hits;
 }
 
-var ROUTE = ['rage','petty_curse','novel','begging','drunk','pet','trigger','miss','night_wait','excuse','blame','bait_apology','brag','stalker','holiday','health','ultimatum','passive','fake_blessing','cold_cut','weather','punct','moved_on','oneword'];
+var ROUTE = ['rage','petty_curse','novel','begging','drunk','horny_booty','pet','trigger','miss','night_wait','excuse','blame','self_blame','bait_apology','rebound_probe','brag','ultimatum','existential','passive','fake_blessing','broken_promise','resentment','cold_cut','weather','punct','formal_wall','casual_drift','moved_on','confession','keepsake','stalker','holiday','health','raw_feeling','oneword'];
 
 function pickQuote(text, hits, key, len){
   var clean = text.replace(/^[\s"“”'‘’]+|[\s"“”'‘’]+$/g, '').trim();
@@ -1892,7 +1953,6 @@ function analyzeMessage(raw, elapsedKey, lang){
   var letters = text.replace(/[^A-Za-z]/g, '');
   var capsRatio = letters.length >= 4 && (letters.replace(/[^A-Z]/g, '').length / letters.length) >= 0.7;
   var repeated = /\b([가-힣A-Za-z]{2,})\s+\1\b/.test(text) || /([가-힣a-zA-Z])\1{2,}/.test(text) || jamoRuns.length > 0;
-  var style = speechStyle(text, lang);
   var hour = (typeof window !== 'undefined' && window.__lingeringHour != null) ? window.__lingeringHour : new Date().getHours();
 
   var s = {
@@ -1900,19 +1960,23 @@ function analyzeMessage(raw, elapsedKey, lang){
     hasWords: hasWords, emojiCount: emojis.length, hasEmoji: emojis.length > 0,
     emojiOnlyOrPunct: !hasWords,
     qCount: qCount, exCount: exCount, ellCount: ellCount, jamoRuns: jamoRuns,
-    capsRatio: capsRatio, repeated: repeated, style: style, hour: hour
+    capsRatio: capsRatio, repeated: repeated, hour: hour
   };
-  s.punctWord = buildPunctWord(s);
   s.hourWord = hourLabel(hour, lang);
-  s.styleWord = styleWord(style, lang);
 
   var hits = evaluateRules(text, low, s);
 
   /* ---------- route ---------- */
-  var key = 'brainrot';
-  for (var i = 0; i < ROUTE.length; i++) {
-    var k = ROUTE[i];
-    if (hits[k] && hits[k].length) { key = k; break; }
+  var key = '';
+  if (hits.tease && hits.tease.length) {
+    key = 'confession';   // soft teasing = affection, never a curse
+  } else {
+    for (var i = 0; i < ROUTE.length; i++) {
+      var k = ROUTE[i];
+      if (hits[k] && hits[k].length) { key = k; break; }
+    }
+    if (!key && hits.goofy && hits.goofy.length) key = 'brainrot';
+    if (!key) key = looksGibberish(text, lang) ? 'brainrot' : 'resentment';
   }
 
   var A = ARCH[key];
@@ -1967,35 +2031,27 @@ function analyzeMessage(raw, elapsedKey, lang){
   var regretChance = Math.max(5, Math.min(99, Math.round(total * 0.6 + metrics.night * 0.4 + A.rb)));
   var percentile = Math.max(0.1, Math.min(99.9, Math.round((100 - total) * 10) / 10));
 
-  /* ---------- render copy ---------- */
-  var ctx = {
-    q: quote,
-    len: String(len),
-    style: s.styleWord,
-    punct: s.punctWord,
-    hour: s.hourWord,
-    qmark: String(qCount)
-  };
-  var vPool = A.verdicts[lang];
-  var verdict = renderTpl(vPool[(h >>> 2) % vPool.length], ctx);
-  var oPool = A.obs[lang];
-  var obsLine = renderTpl(oPool[(h >>> 5) % oPool.length], ctx);
-  var pPool = A.pool[lang];
-  var p1 = (h >>> 9) % pPool.length;
-  var step = 1 + ((h >>> 13) % Math.max(1, pPool.length - 1));
-  var p2 = (p1 + step) % pPool.length;
-  if (p2 === p1) p2 = (p1 + 1) % pPool.length;
-  var lines = [obsLine, renderTpl(pPool[p1], ctx), renderTpl(pPool[p2], ctx)];
+  /* ---------- render copy — independent slots (FNV-1a + Murmur mix) ---------- */
+  var tokRaw = (hitsForQuote && hitsForQuote[0] != null) ? String(hitsForQuote[0]) : '';
+  if (!tokRaw || tokRaw === 'long') tokRaw = quote;
+  var tok = maskQuote(tokRaw) || quote;
+  var tokShow = (tok === quote) ? (lang === 'en' ? 'That word' : '그 한마디') : ('“' + tok + '”');
+  var ctx = { q: quote, tok: tokShow };
+  var B = TONE[A.bucket] || TONE.neutral;
+  var seedStr = text + '|' + key + '|' + lang;
+  var h1 = fnv1a(seedStr + '#hook');
+  var h2 = murmurMix(fnv1a(seedStr + '#read'));
+  var h3 = murmurMix(fnv1a(seedStr + '#con'));
+  var h4 = murmurMix(fnv1a(seedStr + '#verdict'));
+  function pickSlot(pool, hv){ return pool[hv % pool.length]; }
+  var verdict = renderTpl(pickSlot(B.verdicts[lang], h4), ctx);
+  if (hits.goofy && hits.goofy.length) verdict = lang === 'en' ? 'Sigh... you want to get dumped again?' : '에휴.. 또 차이고싶냐';
+  var lines = [
+    renderTpl(pickSlot(B.hooks[lang], h1), ctx),
+    renderTpl(pickSlot(B.reads[lang], h2), ctx),
+    renderTpl(pickSlot(B.cons[lang], h3), ctx)
+  ];
   if (E) lines[2] = E.line;
-
-  /* ---------- signals strip ---------- */
-  var sig = [];
-  sig.push(lang === 'en' ? len + ' char' + (len > 1 ? 's' : '') : len + '글자');
-  sig.push(s.styleWord);
-  sig.push(s.punctWord);
-  sig.push(s.hourWord);
-  if (repeated) sig.push(lang === 'en' ? 'repetition' : '반복');
-  if (capsRatio) sig.push('ALL CAPS');
 
   return {
     lang: lang,
@@ -2019,7 +2075,8 @@ function analyzeMessage(raw, elapsedKey, lang){
     metrics: metrics,
     lines: lines,
     verdict: verdict,
-    signals: sig,
+    bucket: A.bucket,
+    slots: [h1 % B.hooks[lang].length, h2 % B.reads[lang].length, h3 % B.cons[lang].length, h4 % B.verdicts[lang].length],
     seed: hashString(text + '|' + total + '|' + key),
     hourUsed: hour
   };
@@ -2251,7 +2308,9 @@ function renderReceiptCanvas(r, meta){
   /* ---------- masthead ---------- */
   fitFontSize(ctx, TU.masthead, '900', SANS, 36, 26, IW);
   ctx.fillStyle = C.ink;
-  ctx.fillText(TU.masthead, L, 286);
+  ctx.textAlign = 'center';
+  ctx.fillText(TU.masthead, MID, 286);
+  ctx.textAlign = 'left';
   dashed(314);
 
   /* ---------- score ring ---------- */
@@ -2287,21 +2346,44 @@ function renderReceiptCanvas(r, meta){
   ctx.lineCap = 'round';
   ctx.stroke();
 
-  // center text
+  // center text — grouped by real ink box (actualBoundingBox) so the whole
+  // stack 미련 온도 / 85 / 100 is dead-center on the ring center (cx, cy)
+  var numStr = String(r.total);
   ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+
+  ctx.font = '700 19px ' + MONO;
+  setTracking(ctx, 3);
+  var mCap = ctx.measureText(TU.scoreCap);
+  var capAsc = mCap.actualBoundingBoxAscent || 15, capDesc = mCap.actualBoundingBoxDescent || 2;
+
+  ctx.font = '900 122px ' + SANS;
+  setTracking(ctx, 0);
+  var mNum = ctx.measureText(numStr);
+  var numAsc = mNum.actualBoundingBoxAscent || 89, numDesc = mNum.actualBoundingBoxDescent || 0;
+
+  ctx.font = '600 22px ' + MONO;
+  var mMax = ctx.measureText('/ 100');
+  var maxAsc = mMax.actualBoundingBoxAscent || 17, maxDesc = mMax.actualBoundingBoxDescent || 0;
+
+  var gapA = 18, gapB = 14;
+  var blockH = capAsc + capDesc + gapA + numAsc + numDesc + gapB + maxAsc + maxDesc;
+  var topY = cy - blockH / 2;
+  var capBase = topY + capAsc;
+  var numBase = capBase + capDesc + gapA + numAsc;
+  var maxBase = numBase + numDesc + gapB + maxAsc;
+
   ctx.fillStyle = C.ink3;
   ctx.font = '700 19px ' + MONO;
   setTracking(ctx, 3);
-  ctx.fillText(TU.scoreCap, cx, cy - 62);
+  ctx.fillText(TU.scoreCap, cx + 1.5, capBase);
   setTracking(ctx, 0);
   ctx.fillStyle = C.ink;
-  ctx.textBaseline = 'middle';
   ctx.font = '900 122px ' + SANS;
-  ctx.fillText(String(r.total), cx, cy + 6);
-  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(numStr, cx, numBase);
   ctx.fillStyle = C.ink3;
   ctx.font = '600 22px ' + MONO;
-  ctx.fillText('/ 100', cx, cy + 86);
+  ctx.fillText('/ 100', cx, maxBase);
 
   /* right column */
   var RX = 494;
@@ -2327,11 +2409,11 @@ function renderReceiptCanvas(r, meta){
 
   /* ---------- archetype ---------- */
   var y = 850;
-  ctx.textAlign = 'left';
+  ctx.textAlign = 'center';
   ctx.fillStyle = C.red;
   ctx.font = '700 17px ' + MONO;
   setTracking(ctx, 3);
-  ctx.fillText(TU.archKicker, L, y);
+  ctx.fillText(TU.archKicker, MID + 1.5, y);
   setTracking(ctx, 0);
 
   y += 68;
@@ -2340,7 +2422,7 @@ function renderReceiptCanvas(r, meta){
   var lbl = wrapLines(ctx, r.archetype.label, IW, 2);
   lbl.lines.forEach(function(line, li){
     ctx.font = '900 ' + lblSize + 'px ' + SANS;
-    ctx.fillText(line, L, y + li * (lblSize + 8));
+    ctx.fillText(line, MID, y + li * (lblSize + 8));
   });
   y += (lbl.lines.length - 1) * (lblSize + 8) + 50;
 
@@ -2348,18 +2430,13 @@ function renderReceiptCanvas(r, meta){
   ctx.fillStyle = C.ink2;
   var dw = wrapLines(ctx, r.archetype.desc, IW, 2);
   dw.lines.forEach(function(line, li){
-    ctx.fillText(line, L, y + li * 41);
+    ctx.fillText(line, MID, y + li * 41);
   });
   y += (dw.lines.length - 1) * 41 + 34;
 
-  // signal strip (mono, small)
-  ctx.fillStyle = C.ink3;
-  ctx.font = '600 18px ' + MONO;
-  var sigLine = r.signals.join('  ·  ');
-  fitFontSize(ctx, sigLine, '600', MONO, 18, 13, IW);
-  ctx.fillText(sigLine, L, y);
   y += 30;
   dashed(y);
+  ctx.textAlign = 'left';
 
   /* ---------- quote ---------- */
   y += 56;
@@ -2388,6 +2465,7 @@ function renderReceiptCanvas(r, meta){
 
   /* ---------- metrics: 4 thermometers ---------- */
   y += 34;
+  ctx.textAlign = 'left';
   var colW = IW / 4;
   var labels = TU.metricLabels;
   METRIC_KEYS.forEach(function(key, idx){
@@ -2415,10 +2493,11 @@ function renderReceiptCanvas(r, meta){
 
   /* ---------- verdict ---------- */
   y += 44;
+  ctx.textAlign = 'center';
   ctx.fillStyle = C.ink3;
   ctx.font = '700 17px ' + MONO;
   setTracking(ctx, 3);
-  ctx.fillText(TU.verdictKicker, L, y);
+  ctx.fillText(TU.verdictKicker, MID + 1.5, y);
   setTracking(ctx, 0);
 
   ctx.fillStyle = C.ink;
@@ -2427,11 +2506,8 @@ function renderReceiptCanvas(r, meta){
   var vStart = y + 54;
   vw.lines.forEach(function(line, li){
     var by = vStart + li * 48;
-    var tw = ctx.measureText(line).width;
-    ctx.fillStyle = C.redSoft;
-    ctx.fillRect(L, by - 11, tw, 13);
     ctx.fillStyle = C.ink;
-    ctx.fillText(line, L, by);
+    ctx.fillText(line, MID, by);
   });
   y = vStart + (vw.lines.length - 1) * 48 + 48;
 
@@ -2439,8 +2515,9 @@ function renderReceiptCanvas(r, meta){
   ctx.fillStyle = C.red;
   var regText = TU.regretPlain.replace('{n}', String(r.regretChance));
   fitFontSize(ctx, regText, '700', SANS, 27, 19, IW);
-  ctx.fillText(regText, L, y);
+  ctx.fillText(regText, MID, y);
   y += 16;
+  ctx.textAlign = 'left';
 
   /* ---------- footer ---------- */
   var fy = 1698;
@@ -2471,7 +2548,7 @@ var sampleRow = $('sampleRow'), elapsedRow = $('elapsedRow');
 var errorMsg = $('errorMsg'), analyzeBtn = $('analyzeBtn');
 var backBtn = $('backBtn'), saveBtn = $('saveBtn'), copyBtn = $('copyBtn'), retryBtn = $('retryBtn'), toastEl = $('toast');
 var scoreNum = $('scoreNum'), tierBadge = $('tierBadge'), pctBadge = $('pctBadge');
-var archLabel = $('archLabel'), archDesc = $('archDesc'), quoteBox = $('quoteBox'), signalLine = $('signalLine');
+var archLabel = $('archLabel'), archDesc = $('archDesc'), quoteBox = $('quoteBox');
 var diagLines = $('diagLines'), metricsBox = $('metricsBox'), verdictText = $('verdictText'), regretLine = $('regretLine');
 var receiptNoEl = $('receiptNo'), receiptDateEl = $('receiptDate'), inputNoEl = $('inputNo');
 var ringFill = $('ringFill'), stampBadge = $('stampBadge'), stampText = $('stampText'), barcodeBox = $('barcodeBox');
@@ -2733,13 +2810,6 @@ function showResult(r, instant){
   archLabel.textContent = r.archetype.label;
   archDesc.textContent = r.archetype.desc;
 
-  signalLine.textContent = '';
-  r.signals.forEach(function(s){
-    var sp = document.createElement('span');
-    sp.textContent = s;
-    signalLine.appendChild(sp);
-  });
-
   quoteBox.textContent = r.quote;
   verdictText.textContent = r.verdict;
   regretLine.innerHTML = t.regretHtml.replace('{n}', String(r.regretChance));
@@ -2845,7 +2915,6 @@ function buildSummary(r, meta){
     t.shareScore.replace('{total}', String(r.total)).replace('{tier}', r.tier),
     '   ' + t.percentile.replace('{p}', r.percentile.toFixed(1)),
     t.shareType.replace('{v}', r.archetype.label),
-    '   ' + r.signals.join(' · '),
     '',
     t.shareMetrics.replace('{e}', r.metrics.expect).replace('{r}', r.metrics.regret).replace('{g}', r.metrics.guard).replace('{n}', r.metrics.night),
     '',
@@ -2997,7 +3066,16 @@ window.__lingering = {
   buildSummary: buildSummary,
   LANG_DATA: LANG_DATA,
   ARCH: ARCH,
+  TONE: TONE,
   ARCH_ORDER: ARCH_ORDER,
+  comboCount: function(){
+    var total = 0;
+    ARCH_ORDER.forEach(function(k){
+      var b = TONE[ARCH[k].bucket];
+      total += b.hooks.ko.length * b.reads.ko.length * b.cons.ko.length * b.verdicts.ko.length;
+    });
+    return total;
+  },
   ELAPSED_ORDER: ELAPSED_ORDER,
   getLang: function(){ return currentLang; },
   setLanguage: setLanguage,
