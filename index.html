@@ -1050,6 +1050,42 @@ desc:{ko:'힘들어, 보고 싶어, 아파. 설명은 하나도 없는데 감정
     bucket:'booty',
     m:{expect:40, regret:97, guard:8, night:98}, rb:20
   },
+
+  random_thought: {
+    lo:44, hi:66, stamp:{ko:'맥락 실종', en:'NO CONTEXT FOUND'},
+label:{ko:'무맥락 TMI·언어 중추 마비형', en:'Unprompted TMI, Language Center Offline'},
+desc:{ko:'치킨, 떡볶이, 월세, 배고파. 이별 후에는 하던 말이 다 증발하고 엉뚱한 단어만 튀어나와. 말하려던 문장이 아니라, 언어 중추가 잠깐 마비된 상태의 TMI야.',
+          en:'Chicken. Tteokbokki. Rent. So hungry. After a breakup the real sentence evaporates and random words pop out — not a message, just the language center briefly offline.'},
+    bucket:'random',
+    m:{expect:50, regret:46, guard:58, night:72}, rb:0
+  },
+
+  number_ping: {
+    lo:42, hi:64, stamp:{ko:'계좌 오타 의심', en:'KEYPAD MISDIAL'},
+label:{ko:'숫자만 남긴 비밀번호 오타형', en:'Numbers-Only Pocket Dial'},
+desc:{ko:'1234, 010, 2027. 하고 싶은 말은 하나도 못 나오고 손가락이 키패드만 두드렸다. 비밀번호인지 계좌번호인지 시각인지, 받는 사람이 해석부터 포기하게 되는 타입.',
+          en:'1234. 010. 2027. Not one word made it out — only the keypad. Password, account number, or the time? They give up decoding first.'},
+    bucket:'numberpin',
+    m:{expect:52, regret:42, guard:60, night:66}, rb:0
+  },
+
+  foreign: {
+    lo:50, hi:72, stamp:{ko:'해외발송됨', en:'SENT ABROAD'},
+label:{ko:'번역기 없이 외국어 튀어나온 글로벌 멘붕형', en:'Global Panic, No Translator'},
+desc:{ko:'번역기 돌릴 시간도 없이 외국어가 튀어나왔다. 무슨 말인지는 모르겠는데, 이별 직후라는 건 번역 없이도 느껴지는 타입.',
+          en:'A foreign language fell out before the translator could load. No idea what it says — and yet the post-breakup part needs no subtitles.'},
+    bucket:'foreign',
+    m:{expect:56, regret:52, guard:58, night:68}, rb:2
+  },
+
+  thesis: {
+    lo:88, hi:99, stamp:{ko:'논문 투고', en:'PAPER SUBMITTED'},
+label:{ko:'논문급 장문 폭격형', en:'Thesis-Length Bombardment'},
+desc:{ko:'서론, 본론, 결론, 각주까지 딸린 장문. 상대는 다 읽기 전에 스크롤이 끝난다는 걸 알면서도 덮을 수 없는 타입.',
+          en:'Introduction, body, conclusion, footnotes. You know they scroll off before the end — and you send the whole paper anyway.'},
+    bucket:'essay',
+    m:{expect:84, regret:94, guard:22, night:92}, rb:14
+  },
 };
 
 var TONE = {
@@ -1604,6 +1640,226 @@ var TONE = {
           'Send it now and by morning this line will be the most famous thing you ever wrote.',
           'That’s not lingering — that’s 4 a.m. instinct driving. Splash cold water on your face and read it again.']
     }
+  },
+
+  random: {
+    hooks:{
+      ko:['“{q}” — 이별 얘기도 아닌데 굳이 지금 이걸 보내는 거, 다 이유가 있어 보여.',
+          '“{q}” — 별말 아닌 척하지만, 이걸 보내는 데 꽤 오래 고민한 게 보여.',
+          '“{q}” — {tok}. 이 한 단어 뒤에 숨긴 진짜 문장은 보고 싶다는 말이야.',
+          '“{q}” — 별거 아닌 말로 시작해서 대화를 다시 열어 보려는 수작이야.',
+          '“{q}” — 읽는 사람은 웃고 넘길 수도 있어. 근데 네 손가락은 이걸 몇 번이나 지웠다 썼어.',
+          '“{q}” — 이 한 단어로 상대 반응을 먼저 떠보려는 거지. 대화를 다시 열 명분을 만드는 중이야.'],
+      en:['“{q}” — none of this is about the breakup, which is exactly why it looks like it has a reason.',
+          '“{q}” — you act like it is nothing, but it clearly took a while to pick this word.',
+          '“{q}” — {tok}. Behind this one word is the sentence you actually meant: I miss you.',
+          '“{q}” — it opens like nothing, and it is really a move to reopen the conversation.',
+          '“{q}” — they might laugh and scroll on. But your thumb deleted and retyped this more than once.',
+          '“{q}” — you are testing their reaction with one word, looking for a reason to reopen the chat.']
+    },
+    reads:{
+      ko:['이별 후에 제일 어려운 건 할 말이 없는 게 아니라, 아무 말이나 해도 되는 사이가 아니라는 거야.',
+          '그냥 잡담이야? 잡담을 이 시간에 이 사람에게 고른 순간 이미 잡담이 아니야.',
+          '상대는 이 단어를 읽고 한참 고민할 거야. 무슨 뜻이지 하고. 그 고민이 네가 원한 거야.',
+          '별말 아닌 척하는 말일수록 고르는 데 오래 걸렸다는 게 티 나.',
+          '이 한 단어 말고도 하고 싶은 말이 열 개는 더 있는데, 일단 이걸 먼저 던진 거야.',
+          '답장이 오든 안 오든 이걸 계기로 대화가 다시 시작되길 바라는 거, 너도 알지.'],
+      en:['The hard part after a breakup isn’t having nothing to say — it is no longer being allowed to say anything.',
+          'Just small talk? Small talk aimed at this person at this hour is never just small talk.',
+          'They will stare at this word for a while, wondering what you mean. That wondering is what you wanted.',
+          'The more casual it pretends to be, the more it shows how long you took to pick it.',
+          'There are ten other sentences you want to send. You tossed this one first to test the water.',
+          'Whether they reply or not, you are hoping this word gets the conversation started again. You know it.']
+    },
+    cons:{
+      ko:['보내면 상대는 뭐지 하고 잠깐 웃고 답장은 안 올 수도 있어. 그 침묵이 오히려 오래 남아.',
+          '이 한 마디로 대화가 열리면 좋고, 안 열리면 너는 다음 단어를 또 찾게 될 거야.',
+          '별말 아닌 척했는데 답장이 안 오면, 이 단어 하나가 한참 동안 머릿속을 떠나지 않아.',
+          '보내기 전에 한 번만 물어 봐. 상대가 이 말에 담긴 의미를 맞힐 수 있을까?',
+          '지금 보내면 잠깐은 통쾌하고, 오늘 밤 남는 건 읽씹 알림뿐일 거야.',
+          '이 시간에 보낸 랜덤 잡담은 대개 이별 후 미련의 다른 이름으로 읽혀.'],
+      en:['Send it and they might smile and move on without replying. That silence is what lingers.',
+          'If this opens a chat, great. If it doesn’t, you will just go hunting for the next random word.',
+          'You pretended it was nothing — so if there is no reply, this one word will sit in your head all night.',
+          'Ask yourself once before sending: could they guess what this word really means?',
+          'Send it and you get a second of relief — and tonight you keep only a left-on-read.',
+          'A random word at this hour almost always reads as another name for lingering.']
+    },
+    verdicts:{
+      ko:['아무 말이나 던져서라도 연락 이어 보려는 거 다 들켰어.',
+          '이 시간에 갑자기 그 단어 하나 툭 던지면 상대가 할 말 잃고 읽씹 버튼만 누르게 돼.',
+          '대화를 다시 열고 싶으면 이 단어 말고 그냥 보고 싶다는 한 줄만 보내.',
+          '이별 후 언어 중추가 잠깐 마비됐네. 무맥락 TMI도 결국 연락하고 싶다는 말의 다른 이름이야.'],
+      en:['Caught — you would toss out any word just to keep the line open.',
+          'One random word at this hour and they lose the reply, then hit read and move on.',
+          'If you want the conversation back, skip the word and send one line: I miss you.',
+          'Post-breakup language center offline. Even an unprompted TMI is just another word for wanting to text them.']
+    }
+  },
+
+  numberpin: {
+    hooks:{
+      ko:['“{q}” — 비밀번호인지 계좌번호인지 시각인지, 받는 사람이 해석부터 포기하게 될 숫자야.',
+          '“{q}” — 말할 힘도 없어서 숫자만 쳤네. 그래도 이 숫자를 고른 데는 이유가 있을 거야.',
+          '“{q}” — 아무 숫자나 누른 게 아니라, 손가락이 먼저 기억한 번호를 뱉은 거 아니야?',
+          '“{q}” — 이별 문자에 계좌번호가 오면 상대는 송금 버튼부터 찾게 돼.',
+          '“{q}” — 키패드 위에서 멈춘 시간이 길수록 하고 싶었던 말은 더 많았던 거야.',
+          '“{q}” — 이건 문자라기보다 지문 대신 남은 자국에 가까워.'],
+      en:['“{q}” — a password, an account number, or the time? They will give up decoding first.',
+          '“{q}” — no strength left to type a sentence, so only numbers came out.',
+          '“{q}” — you did not hit random digits. Your fingers typed a number they still remember.',
+          '“{q}” — send an account number with a breakup text and they start looking for the transfer button.',
+          '“{q}” — the longer your thumb hovered over the keypad, the more you had meant to say.',
+          '“{q}” — this is less a text than a fingerprint left on the glass.']
+    },
+    reads:{
+      ko:['숫자만 보내는 건 감정을 지운 게 아니라, 감정을 숫자 뒤에 숨긴 거야.',
+          '상대가 이 숫자를 보고 전화번호인지 생일인지 한참 뒤져 볼 거야. 그 시간만큼 너는 기다리게 돼.',
+          '정말 시각을 말하려던 거라면 그냥 보내도 돼. 그게 아니라면 이 숫자는 질문이고, 상대는 답을 모를 거야.',
+          '말이 안 나와서 손가락이 대신 두드린 숫자일수록, 그 뒤에 있는 마음은 오히려 크다.',
+          '이 숫자가 비밀번호라면 지금 당장 바꿔. 상대가 맞힐 수 있으면 안 되니까.',
+          '숫자만 남긴 문자는 대개 시작도 못 한 문장의 흔적이야.'],
+      en:['Numbers-only isn’t a message with the feeling deleted — it is the feeling hidden behind digits.',
+          'They will spend a while working out whether this is a phone number or a birthday. That wait is yours.',
+          'If you really meant the time, send it. If not, this number is a question they can’t answer.',
+          'The fewer words that came out, the more was sitting behind them.',
+          'If that is a password, change it right now — they must not be able to guess.',
+          'A digits-only text is usually the trace of a sentence that never made it out.']
+    },
+    cons:{
+      ko:['보내면 상대는 장난 문자인지 잘못 보낸 문자인지 몰라서 답장을 미룰 거야.',
+          '이 숫자가 네 생일이나 기념일이면, 상대는 그걸 알아보고 더 곤란해져.',
+          '계좌번호처럼 보이면 정산 문자가 왔다고 착각하게 돼. 오해를 풀다가 진짜 마음이 또 드러나겠지.',
+          '보내기 전에 한 번만 물어 봐. 이 숫자를 상대가 알아봤으면 좋겠어, 아니면 몰랐으면 좋겠어?',
+          '지금 보내면 답장 대신 물음표 하나만 돌아올 확률이 높아.',
+          '숫자 하나 때문에 다시 연락할 명분을 스스로 꼬아 버리지 마.'],
+      en:['Send it and they won’t know if it is a joke or a wrong number, so the reply gets postponed.',
+          'If those are your birthday or anniversary digits, they will recognize them and feel worse.',
+          'It looks like an account number, so they will think you want money back. Untangling that, your real feeling leaks.',
+          'Ask once before sending: do you want them to understand this number, or to not understand it?',
+          'Send it now and the likeliest reply is a single question mark.',
+          'Don’t use one digit to knot up the one excuse you had to text again.']
+    },
+    verdicts:{
+      ko:['비밀번호라면 지금 당장 바꿔. 상대가 맞히면 안 되니까.',
+          '말할 힘도 없어서 숫자만 쳤네. 그 숫자가 무엇이든, 그 앞에는 하고 싶었던 말이 있다는 거야.',
+          '계좌번호처럼 보이는 숫자는 보내지 마. 오해 풀다가 진짜 마음까지 다 들켜.',
+          '시각도 아니고 번호도 아니면 그냥 말로 한 마디 써. 숫자는 상대만 헷갈리게 해.'],
+      en:['If that’s a password, change it right now. They must not guess it.',
+          'No strength left so you typed only numbers. Whatever they are, a sentence was standing right in front of them.',
+          'If it looks like an account number, don’t send it. Untangling the misunderstanding will expose the rest.',
+          'If it is neither a time nor a number they know, type even one real word. Digits only confuse them.']
+    }
+  },
+
+  foreign: {
+    hooks:{
+      ko:['“{q}” — 번역기 돌릴 시간도 없이 외국어가 튀어나왔네. 글로벌 멘붕형이야.',
+          '“{q}” — 이별 감정이 국경을 넘어버렸어. 상대는 번역 버튼부터 찾을 거야.',
+          '“{q}” — 모국어로는 차마 못 하겠어서 다른 나라 말로 도망간 거 아니야?',
+          '“{q}” — 이 문장은 상대에게 도착하자마자 번역기가 먼저 읽게 될 거야.',
+          '“{q}” — 해외여행 가서도 이별 얘기하는 사람이 바로 너야.',
+          '“{q}” — 외국어가 나온다고 마음이 가벼워지지는 않아. 번역하면 결국 같은 문장이거든.'],
+      en:['“{q}” — a foreign language fell out before the translator could load. Global panic type.',
+          '“{q}” — your breakup feelings crossed a border. They will look for the translate button first.',
+          '“{q}” — couldn’t say it in your own language, so you ran to another one?',
+          '“{q}” — the moment this lands, their translator will read it before they do.',
+          '“{q}” — even abroad, you are still the one who talks about the breakup.',
+          '“{q}” — another language doesn’t make the feeling lighter. Translated, it is the same sentence.']
+    },
+    reads:{
+      ko:['번역하면 뭐라고 나올지 모르지만, 이별 직후에 외국어를 고른 이유는 하나야. 진짜 하고 싶은 말이 너무 무거워서.',
+          '상대는 이걸 보고 번역기부터 켤 거야. 그 사이에 너는 이미 답장을 상상하고 있겠지.',
+          '언어를 바꿔도 마음의 무게는 그대로야. 다만 상대가 읽는 속도만 느려질 뿐.',
+          '외국어로 쓴 문장일수록 읽는 사람은 더 조심해서 읽어. 그게 위장이든 진심이든.',
+          '이 문장이 진짜 외국어라면, 지금 네가 그 나라 말로 이별을 겪고 있다는 뜻이야.',
+          '번역기가 매끄럽게 해 줄수록, 그 문장의 진심은 더 선명해질 거야.'],
+      en:['Whatever the translation says, there is one reason you picked a foreign language: the real sentence was too heavy.',
+          'They will open a translator before they finish reading. By then you are already imagining the reply.',
+          'Change the language and the weight stays the same. Only their reading speed gets slower.',
+          'A message in another language is read more carefully. Bait or sincerity — they can’t tell yet.',
+          'If this really is a foreign language, it means you are going through this breakup in another country’s words.',
+          'The smoother the translation comes out, the clearer the real feeling underneath gets.']
+    },
+    cons:{
+      ko:['보내면 상대는 무슨 뜻인지 몰라서 답장을 미룰 거야. 그 시간 동안 너는 더 조급해져.',
+          '기계 번역이 어색하게 나오면, 진심보다 웃긴 문장으로 기억돼.',
+          '외국어로 먼저 보내고 번역문을 다시 보내는 건, 결국 같은 말을 두 번 보내는 거야.',
+          '보내기 전에 번역기로 한 번 돌려 봐. 번역문이 진짜 마음과 다르면 다시 써야 해.',
+          '지금 보내면 상대는 언어 장벽보다 갑작스러움에 더 놀랄 거야.',
+          '같은 말을 둘 다 아는 언어로 만 번 고쳐 써 봐. 더 정확할지도 몰라.'],
+      en:['Send it and they will postpone the reply until they know what it means. Meanwhile you get more restless.',
+          'If the machine translation comes out awkward, you are remembered as funny instead of sincere.',
+          'Sending a foreign line and then the translation is sending the same thing twice.',
+          'Run it through a translator once before sending. If the translation isn’t what you mean, rewrite it.',
+          'Send it now and they will be more startled by the suddenness than by the language.',
+          'Try writing the same thing in a language you both speak, a hundred rewrites in. It might land sharper.']
+    },
+    verdicts:{
+      ko:['번역기 돌릴 시간도 없이 외국어가 튀어나온 거, 글로벌 멘붕형이야. 보내기 전에 번역문부터 확인해.',
+          '상대는 이 문장을 읽기 전에 번역 버튼부터 찾을 거야. 그 마음이 진짜라면 모국어로 다시 써.',
+          '언어가 바뀌어도 이별 감정은 그대로야. 결국 같은 문장이니까.',
+          '외국어로 숨기지 마. 하고 싶은 말이 무거우면 그냥 무겁다고 써.'],
+      en:['A foreign language before the translator loaded — global panic type. Check the translation before you send.',
+          'They will hit translate before they finish reading. If the feeling is real, rewrite it in your own words.',
+          'Change the language and the breakup feeling is unchanged. It is the same sentence.',
+          'Don’t hide behind another language. If the sentence is heavy, just say it is heavy.']
+    }
+  },
+
+  essay: {
+    hooks:{
+      ko:['“{q}” — 논문급 장문 폭격이야. 서론·본론·결론 다 갖췄는데 상대는 초록만 보고 덮을 거야.',
+          '“{q}” — 이건 문자라기보다 투고 논문이야. 심사위원은 딱 한 명, 답장은 리젝트.',
+          '“{q}” — 이 길이를 보면 하고 싶은 말보다 못 한 말이 훨씬 많다는 게 보여.',
+          '“{q}” — 스크롤 세 번 넘기고 상대가 먼저 지칠 분량이야.',
+          '“{q}” — 한 시간 동안 정성껏 쓴 게 보여. 근데 상대는 세 줄 요약을 원할 거야.',
+          '“{q}” — 이 문장 하나에 네가 몇 주 동안 쌓아 둔 말이 다 들어갔어.'],
+      en:['“{q}” — thesis-length bombardment. Introduction, body, conclusion — and they will read the abstract and close it.',
+          '“{q}” — this is less a text than a submitted paper. One reviewer, and the reply is a rejection.',
+          '“{q}” — at this length it is obvious the unsaid outnumbers the said.',
+          '“{q}” — three scrolls in and they are the one who gives up first.',
+          '“{q}” — it clearly took an hour of care. They were hoping for a three-line summary.',
+          '“{q}” — weeks of saved-up words are all packed into this one message.']
+    },
+    reads:{
+      ko:['길게 쓰는 건 정리하고 싶어서가 아니라, 상대가 한 줄도 놓치지 않길 바라서야.',
+          '상대는 첫 문단에서 결론이 뭔지 먼저 찾을 거야. 네가 아무리 정성껏 쓴 서론도 그렇게 읽혀.',
+          '장문은 진심의 증거이자, 진심이 너무 많아 정리되지 않았다는 증거이기도 해.',
+          '이 글의 진짜 결론은 마지막 한 줄이 아니라 첫 번째 줄에 있을 거야. 지워진 그 문장.',
+          '상대가 끝까지 읽어 준다 해도, 답장은 세 줄쯤에서 멈출 거야.',
+          '논문을 쓰기 전에 한 줄 요약부터 정해 봐. 그게 진짜 하고 싶은 말일 거야.'],
+      en:['Writing at length isn’t about getting organized — it is hoping they will not miss one line.',
+          'They will hunt for the conclusion in the first paragraph. No matter how careful the intro, that is how it reads.',
+          'A long message is proof of sincerity, and also proof that there is too much of it to sort.',
+          'The real conclusion is probably in the first line, not the last. The one you deleted.',
+          'Even if they read to the end, the reply will stop after about three lines.',
+          'Before the paper, decide the one-line summary. That is what you actually want to say.']
+    },
+    cons:{
+      ko:['보내면 상대는 일단 밑줄만 긋고, 답장은 내일로 미룰 거야. 그리고 내일도 미룰 거야.',
+          '세 줄만 남기고 잘라 보면, 이상하게 결론은 이미 거기 다 있어.',
+          '장문이 도착하는 순간 상대의 부담이 너무 커져서 오히려 연락할 명분이 사라져.',
+          '지금 보내면 상대는 어디서부터 답해야 할지 몰라 첫 문단만 읽고 멈출 거야.',
+          '이 분량이면 상대의 답장은 십중팔구 한 줄이다. 그 비율을 감당할 수 있어?',
+          '요약해서 세 줄로 보내면 마음이 덜 전달될까 봐 걱정? 진심은 길이보다 반복에서 드러나.'],
+      en:['Send it and they underline a bit, then move the reply to tomorrow. And then to the next day.',
+          'Cut everything but three lines and somehow the conclusion is all still there.',
+          'The moment a wall of text lands, the pressure grows and the reason to reply shrinks.',
+          'Send it now and they will not know where to begin — one paragraph, then stop.',
+          'At this length their answer is nine times out of ten one line. Can you take that ratio?',
+          'Worried three lines underdelivers? Sincerity shows in repetition, not in length.']
+    },
+    verdicts:{
+      ko:['상대는 세 번 스크롤하고 덮을 거야. 맨 앞 한 줄만 남겨서 다시 보내.',
+          '논문 심사는 상대가 안 해. 마지막 문단의 결론을 첫 줄로 올리고 나머지는 지워.',
+          '이 글의 초록을 한 문장으로 뽑아 봐. 그게 네가 진짜 보내고 싶은 말이야.',
+          '보내기 전에 세 번 읽어. 세 번 읽어도 결론이 안 바뀌면 그때 보내.'],
+      en:['They will scroll three times and close it. Keep the first line and send that again.',
+          'They are not peer-reviewing this. Move the last paragraph’s conclusion to the top and delete the rest.',
+          'Pull the abstract out in one sentence. That is the message you actually wanted to send.',
+          'Read it three times before sending. If the conclusion hasn’t changed, then send.']
+    }
   }
 };
 
@@ -1656,6 +1912,9 @@ function murmurMix(x){
   x ^= x >>> 16;
   return x >>> 0;
 }
+function detectForeignScript(t){
+  return /[\u3040-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\u0400-\u04ff\u0600-\u06ff\u0750-\u077f\u0900-\u097f\u0e00-\u0e7f\u0370-\u03ff\u0590-\u05ff\u10a0-\u10ff]/.test(t);
+}
 function looksGibberish(text, lang){
   var t = String(text || '').trim();
   var hangul = (t.match(/[가-힣]/g) || []).length;
@@ -1665,8 +1924,8 @@ function looksGibberish(text, lang){
   if (hangul === 0 && latin === 0) return (jamo > 0 || digits > 0);
   if (hangul > 0 && latin === 0) {
     if (/(랴|럇|뤄|쀼|쑈|뀨|훟|쒸)/.test(t)) return true;
-    var normalRe = /(해|해요|야|어|아|나|니|지|요|고|서|다|까|죠|네|도|만|은|는|이|가|을|를|와|과|에|로|게|래|마|자|워|돼|되|겠|잖|는데|거든|면|며|지만|면서|한테|부터|까지|처럼|봐|줘|어요|아요|습니다|니다|이에요|예요|잖아|구나|군|던|었|았|였|할게|할래|할까|하자|했어|했지|하지|어|아|줄게|여|유|오)(?=$|[\s.,!?~…ㅋㅎㅠㅜ])/;
-    return !normalRe.test(t);
+    /* readable Hangul is never brainrot: unmatched normal words fall to the random-thought reading */
+    return false;
   }
   var words = t.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
   if (!words.length) return true;
@@ -1724,11 +1983,11 @@ function hourLabel(hour, lang){
 var RAGE_KO_RE = /(시+발|씨+발|씨빨|시팔|씨팔|씹+|병신|뻉신|개새끼|개새|개년|개놈|개같|좆+|좆같|꺼져|꺼지|닥쳐|닥치|썅|염병|미친놈|미친년|미친새|빡치|빡쳐|열받|화나|화가 나|짜증|한심|멍청|등신|ㅅㅂ|ㅆㅂ|ㅄ|ㄲㅈ)/g;
 var RAGE_EN_RE = /\b(fuck\w*|shit\w*|bitch\w*|bastard\w*|asshole\w*|stfu|screw you|piss off|dumbass|idiot|moron|jackass|wtf|ffs|die|hate you|i hate you|go to hell)\b/gi;
 
-var PETTY_KO_RE = /(똥|오줌|방귀|코딱지|바퀴벌레|쓰레기|개소리|헛소리|먹어라|먹도록|처먹|마셔라|뒤져|뒈져|지랄|미쳤|미치겠|정신차|정신 차|돌았|재수없|역겨|구질|찌질|한심|멍청|등신|닳아|부레|토나와|극혐|혐오|똥싸|꼴값|꼴같|급식|초딩)/g;
-var PETTY_EN_RE = /\b(eat shit|poop|trash|clown|pathetic|disgusting|gross|loser|weirdo|go eat|rot in|eat dirt|stupid|ugly|lame|smell|braindead|brainrot)\b/gi;
+var PETTY_KO_RE = /(똥|오줌|방귀|방구(?!석)|뿡|설사|콧물|코딱지|겨드랑이|엉덩이|트림|토해|배탈|바퀴벌레|쓰레기|개소리|헛소리|먹어라|먹도록|처먹|마셔라|뒤져|뒈져|지랄|미쳤|미치겠|정신차|정신 차|돌았|재수없|역겨|구질|찌질|한심|멍청|등신|닳아|부레|토나와|극혐|혐오|똥싸|꼴값|꼴같|급식|초딩)/g;
+var PETTY_EN_RE = /\b(eat shit|poop|pee|fart|booger|puke|butt|trash|clown|pathetic|disgusting|gross|loser|weirdo|go eat|rot in|eat dirt|stupid|ugly|lame|smell|braindead|brainrot)\b/gi;
 
 var DRUNK_KO_TOKENS = ['술','취했','취해','취한','한잔','맥주','소주','와인','양주','폭탄주','필름','만취','자냐','ㅁ해','ㅁㅊ','ㅇㅇ','ㅇㅅㅇ','머해','뭐하냐','어디냐','잠깐만'];
-var DRUNK_EN_TOKENS = ['drunk','wasted','tipsy','hammered','beer','vodka','whiskey','soju','drank','drinking','booze','alcohol','hjg','asdf','sdfg','qwer','zxcv','lololol','lmao','lmfao'];
+var DRUNK_EN_TOKENS = ['drunk','wasted','tipsy','hammered','beer','vodka','whiskey','soju','drank','drinking','booze','alcohol','lololol','lmao','lmfao'];
 
 var BEGGING_KO_TOKENS = ['돌아와','돌아와줘','돌아와 줘','제발','사랑해','다시 만나','다시 만나줘','다시 시작','재회','만나줘','안아줘','한 번만','한번만','기회를','놓지 마','놓지마','가지 마','가지마','떠나지 마','떠나지마','미칠 것 같','너 없이','너없이','한 번 더','다시 한번','다시 한 번','보내지 마','취소해','용서해 줘','용서해줘'];
 var BEGGING_EN_TOKENS = ['come back','please','love you','i love you','take me back','try again','want you back','one more chance','give me one more','need you','don\'t leave','dont leave','stay with me','can we try','without you','beg'];
@@ -1792,8 +2051,8 @@ var HORNY_EN_TOKENS = ['sex','hookup','hook up','come over','my place','tonight'
 var HORNY_BOUNDARY = ['몸','안고'];
 var RESENT_KO_TOKENS = ['싫어','안 좋아','미워','증오','질렸','질려','부담','귀찮','지쳐','지쳤','변했','바뀐','바뀌','식었','달라졌','서운','실망','차가워','차갑','냉정','무관심','잊었','잊어','잖아','자나','겠지','겠냐','나만','너만','혼자','답답','억울','배신','헤어','이별','정떨어'];
 var RESENT_EN_TOKENS = ['hate',"don\'t like","dont like",'dislike','tired of','sick of','changed','you changed','disappointed',"can\'t stand",'cant stand','burden','annoying','ignoring me',"why won\'t you","why don\'t you",'do you even','anymore','so cold',"you\'re cold",'you are cold','cold to me','cold now'];
-var CONFESS_KO_TOKENS = ['사실','아직도 좋아','진심이었','진심이야','사랑했','제일 좋','좋아했','못 잊','잊지 못','계속 좋아','맨날 생각','계속 생각'];
-var CONFESS_EN_TOKENS = ['truth is','to be honest','still love','loved you','meant it','i meant','always liked','still like you','still in love'];
+var CONFESS_KO_TOKENS = ['사실','아직도 좋아','진심이었','진심이야','사랑했','제일 좋','좋아했','못 잊','잊지 못','계속 좋아','맨날 생각','계속 생각','기요미','귀요미','귀여워','귀여운','귀엽','이쁘니','예쁘니','예뻐','이뻐','예쁜','이쁜','잘생겼','잘생긴','사랑스러','애기','아기','쪼꼬미','꼬맹이','공주','왕자','천사','내꺼','내 거'];
+var CONFESS_EN_TOKENS = ['truth is','to be honest','still love','loved you','meant it','i meant','always liked','still like you','still in love','cutie','cute','pretty','handsome','adorable','sweetheart','angel','babe','baby','my love','gorgeous'];
 var EXIST_KO_TOKENS = ['우리가 뭐였','뭐였던','뭐였어','뭐였는지','뭐였냐','왜 나','언제부터','어디서부터','어디부터','무슨 사이','우리 사이'];
 var EXIST_EN_TOKENS = ['what were we','what are we','since when','why me','where did we'];
 var PROMISE_KO_TOKENS = ['약속','평생','거짓말','믿었','믿는','한다며','간다며','해준다며','같이 가자','같이 가기로'];
@@ -1808,8 +2067,8 @@ var CASUAL_KO_TOKENS = ['오랜만','잘 지내냐','잘지내냐','길에서','
 var CASUAL_EN_TOKENS = ['long time','saw someone','walked past','passed by','reminded me of you','looked like you'];
 var FORMAL_KO_TOKENS = ['잘 지내세요','잘 지내시','안녕히','연락 드렸','연락드렸','건강하세요','건강하시','평안하시','좋은 하루 보내세요','수고하셨습니다','안녕하세요'];
 var FORMAL_EN_TOKENS = ['take care of yourself','best regards','all the best','hope you are well',"hope you\'re well",'kind regards','wishing you well'];
-var RAW_KO_TOKENS = ['힘들','아프','아파','외로','허무','공허','무서','슬퍼','슬프','울었','울고','눈물','우울','고통','버겁','숨이'];
-var RAW_EN_TOKENS = ['empty','lonely','hurts','crying','numb','broken','sad','depressed','hopeless','scared','so alone','exhausted'];
+var RAW_KO_TOKENS = ['힘들','아프','아파','외로','허무','공허','무서','슬퍼','슬프','울었','울고','눈물','우울','고통','버겁','숨이','ㅠ','ㅜ','ㅠㅠ','ㅜㅜ','ㅠㅜ','ㅠㅠㅠ','ㅜㅜㅜ','흑','흑흑','엉엉','힝','😭','😢','🥺','💔'];
+var RAW_EN_TOKENS = ['empty','lonely','hurts','crying','numb','broken','sad','depressed','hopeless','scared','so alone','exhausted','sob','😭','😢','🥺','💔'];
 var GOOFY_KO_TOKENS = ['뀨','뿌우','응애','히잉','에잉','호잉','어흥','우쭈쭈','쭈꾸미'];
 var GOOFY_EN_TOKENS = ['uwu','rawr','mew','nya','nyan','meow','bork','owo','x3'];
 var TEASE_KO_TOKENS = ['바보','멍청이','멍충이','바보야','호구','고집쟁이'];
@@ -1835,11 +2094,10 @@ function evaluateRules(text, low, s){
 
   /* drunk */
   hits.drunk = [];
-  var jrs = matchRe(text, /[ㅋㅎㅠㅜ]{2,}/g, 'g');
+  var jrs = matchRe(text, /[ㅋㅎ]{2,}/g, 'g');
   hits.drunk = hits.drunk.concat(jrs);
   hits.drunk = hits.drunk.concat(matchTokens(text, low, DRUNK_KO_TOKENS));
   hits.drunk = hits.drunk.concat(matchTokens(text, low, DRUNK_EN_TOKENS));
-  hits.drunk = hits.drunk.concat(matchRe(text, /\b(hjg|asdf|sdfg|dfgh|qwer|zxcv|uiop|asdfg|hjkl)\w*/gi, 'gi'));
   hits.drunk = hits.drunk.concat(matchRe(text, /([a-zA-Z])\1{3,}/g, 'g'));
   hits.drunk = hits.drunk.concat(matchRe(text, /([가-힣])\1{2,}/g, 'g'));
 
@@ -1897,7 +2155,7 @@ var ROUTE = ['rage','petty_curse','novel','begging','drunk','horny_booty','pet',
 function pickQuote(text, hits, key, len){
   var clean = text.replace(/^[\s"“”'‘’]+|[\s"“”'‘’]+$/g, '').trim();
   var clen = Array.from(clean.replace(/\s+/g, '')).length;
-  if (key === 'novel') {
+  if (key === 'novel' || key === 'thesis') {
     var arr = Array.from(clean.replace(/\s+/g, ' '));
     return arr.length > 18 ? arr.slice(0, 18).join('').trim() + '…' : clean;
   }
@@ -1966,17 +2224,28 @@ function analyzeMessage(raw, elapsedKey, lang){
 
   var hits = evaluateRules(text, low, s);
 
-  /* ---------- route ---------- */
+  /* ---------- route: Layer 1 keywords → Layer 2 structural → Layer 3 fallback ---------- */
   var key = '';
+  var foreignScript = detectForeignScript(text);
+  var digitsOnly = !foreignScript && /^[0-9+\-().:/\s!?~]+$/.test(text) && /[0-9]/.test(text);
   if (hits.tease && hits.tease.length) {
     key = 'confession';   // soft teasing = affection, never a curse
+  } else if (len >= 120) {
+    key = 'thesis';       // Layer 2: essay-length bombardment
+  } else if (digitsOnly) {
+    key = 'number_ping';  // Layer 2: digits / phone / time only
+  } else if (foreignScript && !/[가-힣A-Za-z]/.test(text)) {
+    key = 'foreign';      // Layer 2: non-Korean, non-Latin script
   } else {
     for (var i = 0; i < ROUTE.length; i++) {
       var k = ROUTE[i];
-      if (hits[k] && hits[k].length) { key = k; break; }
+      if (hits[k] && hits[k].length) {
+        if (k === 'punct' && hits.raw_feeling && hits.raw_feeling.length) { key = 'raw_feeling'; break; }
+        key = k; break;
+      }
     }
     if (!key && hits.goofy && hits.goofy.length) key = 'brainrot';
-    if (!key) key = looksGibberish(text, lang) ? 'brainrot' : 'resentment';
+    if (!key) key = looksGibberish(text, lang) ? 'brainrot' : 'random_thought';
   }
 
   var A = ARCH[key];
