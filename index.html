@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027년에 보내면 안 되는 그 말 · 이별 미련 수치 판독기</title>
+<meta name="description" content="2027년에 보내면 안 되는 그 말. 결국 못 보낸 한 줄을 숫자로 읽어 주는 오프라인 판독기. 미련 지수, 미련 상위 %, 내일 아침 후회 확률을 영수증처럼 뽑아 드려요.">
+<meta name="theme-color" content="#0B0D10">
+<link rel="canonical" href="https://qkrgusdn1.github.io/lingering-score/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Crect x='18' y='18' width='28' height='28' rx='6' fill='%23A8D1FF'/%3E%3C/svg%3E">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lingering Score">
+<meta property="og:title" content="2027년에 보내면 안 되는 그 말 | Lingering Score">
+<meta property="og:description" content="결국 못 보낸 그 말, 보내기 전에 미련 수치부터 확인하세요. (KR/EN · 서버 저장 0%)">
+<meta property="og:url" content="https://qkrgusdn1.github.io/lingering-score/">
+<meta property="og:image" content="https://qkrgusdn1.github.io/lingering-score/og_image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027년에 보내면 안 되는 그 말 — MOKIV · 잘 가 (Feat. Yyul)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027년에 보내면 안 되는 그 말 | Lingering Score">
+<meta name="twitter:description" content="결국 못 보낸 그 말, 보내기 전에 미련 수치부터 확인하세요. (KR/EN · 서버 저장 0%)">
+<meta name="twitter:image" content="https://qkrgusdn1.github.io/lingering-score/og_image.png">
+<meta name="twitter:image:alt" content="2027년에 보내면 안 되는 그 말 — MOKIV · 잘 가 (Feat. Yyul)">
+<style>
+:root{
+  --bg:#0B0D10;
+  --surface:#13161B;
+  --surface-2:#101317;
+  --field:#0E1115;
+  --line:#232830;
+  --line-soft:#1C2129;
+  --ink:#ECEEF2;
+  --muted:#8D96A5;
+  --dim:#5E6775;
+  --accent:#A8D1FF;
+  --accent-soft:rgba(168,209,255,.07);
+  --accent-border:rgba(168,209,255,.34);
+  --font-sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","SF Mono","IBM Plex Mono","Noto Sans Mono CJK KR",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(236,238,242,.05) 1px, transparent 1.2px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:var(--font-sans);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+.shell{
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  padding:18px 16px 44px;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:4px 2px 22px;
+}
+.brand{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;letter-spacing:-.02em;min-width:0}
+.brand-mark{width:10px;height:10px;border-radius:2px;background:var(--accent);flex:none}
+.lang-toggle{
+  display:inline-flex;align-items:center;gap:2px;padding:2px;flex:none;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface);
+}
+.lang-btn{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;
+  color:var(--dim);font-family:var(--font-mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.08em;line-height:1.4;padding:6px 11px;border-radius:999px;cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.lang-btn:hover{color:var(--muted)}
+.lang-btn.active{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-border)}
+.lang-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- intro ---------- */
+.intro{padding:2px 2px 20px}
+.eyebrow{
+  margin:0 0 12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;color:var(--accent);
+}
+.intro h1{
+  margin:0 0 12px;
+  font-size:clamp(27px, 8.2vw, 35px);
+  line-height:1.22;letter-spacing:-.035em;font-weight:800;
+  word-break:keep-all;
+}
+.intro h1 .hl{color:var(--accent)}
+.lede{margin:0;color:var(--muted);font-size:14px;line-height:1.62;letter-spacing:-.01em;word-break:keep-all}
+html[lang="en"] .intro h1{letter-spacing:-.03em}
+html[lang="en"] .lede{word-break:normal}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+.input-card{padding:18px 16px 16px}
+.field-label{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:-.01em;color:#C9D0DB;
+}
+.field-label .idx{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent);font-weight:600}
+.idx-inline{color:var(--accent);font-size:10.5px;margin-right:7px}
+textarea{
+  display:block;width:100%;min-height:92px;margin-top:10px;padding:12px 13px;
+  background:var(--field);border:1px solid var(--line);border-radius:12px;
+  font-size:16px;line-height:1.56;letter-spacing:-.01em;color:var(--ink);
+  resize:none;outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+textarea::placeholder{color:#566070}
+textarea:focus{border-color:rgba(168,209,255,.55);box-shadow:0 0 0 3px rgba(168,209,255,.10)}
+.field-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:11px;color:var(--dim);line-height:1.45}
+.field-meta .mono{font-size:11px;color:var(--muted);flex:none}
+
+.mini-cap{
+  margin:12px 0 0;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--dim);
+}
+.sample-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{
+  appearance:none;-webkit-appearance:none;
+  max-width:100%;padding:7px 11px;border-radius:999px;
+  background:transparent;border:1px solid var(--line);color:#B3BCC9;
+  font-size:12px;line-height:1.35;letter-spacing:-.01em;text-align:left;cursor:pointer;
+  transition:border-color .15s, color .15s, background .15s;
+}
+.chip:hover{border-color:#323A47;color:var(--ink)}
+.chip.active{
+  border-color:rgba(168,209,255,.55);color:var(--accent);background:var(--accent-soft);
+}
+.chip:focus-visible, .btn:focus-visible, .text-btn:focus-visible, .play-btn:focus-visible, .mini-link:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+
+.dashed{border:0;border-top:1px dashed var(--line);margin:16px 0 14px;height:0}
+.elapsed-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.elapsed-head .label{font-size:13px;font-weight:700;letter-spacing:-.01em;color:#C9D0DB}
+.elapsed-head .hint{font-size:11px;color:var(--dim);white-space:nowrap}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:50px;padding:0 16px;border-radius:12px;
+  border:1px solid transparent;background:none;cursor:pointer;
+  font-size:15px;font-weight:700;letter-spacing:-.01em;text-decoration:none;
+  transition:background .15s, border-color .15s, color .15s, transform .08s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:#0B0D10;margin-top:16px}
+.btn.primary:hover{background:#FFFFFF}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:#38404D;background:#151920}
+.btn.small{width:auto;min-height:38px;padding:0 13px;border-radius:10px;font-size:12.5px;font-weight:600}
+.btn.accent-outline{
+  border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft);
+}
+.btn.accent-outline:hover{background:rgba(168,209,255,.13)}
+.error{margin:10px 2px 0;font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:-.01em}
+
+/* ---------- trust badge ---------- */
+.trust-badge{
+  display:flex;align-items:center;gap:8px;
+  margin:14px 2px 0;padding:10px 12px;
+  border:1px solid var(--line);border-radius:12px;background:rgba(19,22,27,.72);
+  font-size:11.5px;line-height:1.45;letter-spacing:-.01em;color:var(--muted);
+}
+.trust-badge .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;
+  box-shadow:0 0 0 3px rgba(168,209,255,.14);
+}
+.trust-badge strong{color:var(--accent);font-weight:700;white-space:nowrap;flex:none}
+.trust-badge span.t{min-width:0}
+.footnote{margin:16px 4px 0;font-size:11px;line-height:1.65;color:var(--dim);text-align:center;word-break:keep-all}
+html[lang="en"] .footnote{word-break:normal}
+
+/* ---------- result ---------- */
+.result-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 12px}
+.text-btn{
+  appearance:none;background:none;border:0;padding:8px 2px;cursor:pointer;
+  font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;
+}
+.text-btn:hover{color:var(--ink)}
+.receipt-no{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim)}
+
+.receipt{padding:16px 16px 18px;border-radius:18px}
+.receipt-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--dim);
+}
+.receipt-head .r{white-space:nowrap}
+.score-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px}
+.score-cap{
+  margin:0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted);
+}
+.pct{font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--accent);white-space:nowrap}
+.score-line{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.score-num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:72px;font-weight:700;line-height:1.08;letter-spacing:-.05em}
+.score-max{font-family:var(--font-mono);font-size:13px;color:var(--dim);letter-spacing:.02em}
+.tier{
+  margin-left:auto;align-self:center;
+  padding:4px 10px;border-radius:999px;border:1px solid var(--accent-border);
+  background:var(--accent-soft);color:var(--accent);
+  font-size:11.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+}
+.meter{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:12px;margin-top:10px}
+.meter .cell{background:#20252D;border-radius:2px;transition:background .25s}
+.meter .cell.on{background:var(--accent)}
+.meter-scale{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;color:var(--dim)}
+
+.archetype{
+  margin-top:16px;padding:13px 13px 12px;border-radius:12px;
+  border:1px solid rgba(168,209,255,.22);background:rgba(168,209,255,.045);
+}
+.arch-kicker{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;color:var(--accent)}
+.archetype strong{display:block;margin-top:5px;font-size:19px;font-weight:800;letter-spacing:-.025em;line-height:1.3;word-break:keep-all}
+html[lang="en"] .archetype strong{letter-spacing:-.02em;word-break:normal}
+.archetype p{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
+html[lang="en"] .archetype p{word-break:normal;letter-spacing:0}
+
+.quote-cap{margin:16px 0 0;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--dim)}
+.quote{
+  margin:7px 0 0;padding:0;
+  font-size:15px;line-height:1.62;font-weight:500;letter-spacing:-.015em;color:#D8DDE6;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.diag{list-style:none;margin:14px 0 0;padding:0}
+.diag li{
+  position:relative;padding-left:15px;margin-top:9px;
+  font-size:13.5px;line-height:1.6;letter-spacing:-.012em;color:#DCE1E8;word-break:keep-all;
+}
+html[lang="en"] .diag li{word-break:normal;letter-spacing:0}
+.diag li:first-child{margin-top:0}
+.diag li::before{content:"";position:absolute;left:0;top:.78em;width:7px;height:1px;background:var(--accent)}
+
+.metrics{margin-top:14px}
+.metric + .metric{margin-top:12px}
+.metric-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.metric-label{font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#AEB7C4}
+.metric-val{font-family:var(--font-mono);font-size:14px;font-weight:700;letter-spacing:-.02em}
+.metric-track{height:6px;margin-top:6px;border-radius:3px;background:#1E232B;overflow:hidden}
+.metric-fill{display:block;height:100%;width:0;border-radius:3px;background:var(--accent);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+
+.verdict{
+  margin-top:16px;padding:12px 13px 13px 15px;
+  border-left:2px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+}
+.verdict .kicker{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;color:var(--accent)}
+.verdict p{margin:5px 0 0;font-size:15px;font-weight:700;line-height:1.52;letter-spacing:-.015em;word-break:keep-all}
+html[lang="en"] .verdict p{word-break:normal;letter-spacing:-.01em}
+.regret-line{
+  margin:12px 2px 0;font-size:13px;font-weight:600;line-height:1.5;
+  letter-spacing:-.01em;color:#C3CBD6;
+}
+.regret-line b{font-family:var(--font-mono);font-weight:700;font-size:15px;color:var(--accent);letter-spacing:-.02em}
+
+.actions{display:grid;gap:8px;margin-top:14px}
+.actions .btn.primary{margin-top:0;min-height:52px}
+.toast{min-height:18px;margin:9px 0 0;text-align:center;font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--accent);opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* ---------- track bar (result only) ---------- */
+.track-bar{
+  margin-top:18px;padding:14px 14px 12px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);
+}
+.track-main{display:flex;align-items:center;gap:11px;min-width:0}
+.play-btn{
+  appearance:none;flex:none;width:42px;height:42px;border-radius:50%;padding:0;
+  display:grid;place-items:center;cursor:pointer;
+  border:1px solid rgba(168,209,255,.45);background:var(--accent-soft);color:var(--accent);
+  transition:background .15s, transform .08s;
+  -webkit-tap-highlight-color:transparent;
+}
+.play-btn:hover{background:rgba(168,209,255,.14)}
+.play-btn:active{transform:scale(.96)}
+.play-btn svg{width:15px;height:15px;fill:currentColor;display:block}
+.play-btn .ic-pause{display:none}
+.play-btn.is-playing .ic-play{display:none}
+.play-btn.is-playing .ic-pause{display:block}
+.track-info{display:flex;flex-direction:column;min-width:0;flex:1}
+.track-kicker{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim)}
+.track-title{margin-top:3px;font-size:13.5px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-time{flex:none;font-family:var(--font-mono);font-size:10px;color:var(--dim);letter-spacing:.02em}
+.track-progress-hit{padding:9px 0 3px;cursor:pointer}
+.track-progress{height:3px;border-radius:2px;background:#1E232B;overflow:hidden}
+.track-fill{display:block;height:100%;width:0;background:var(--accent);border-radius:2px}
+.track-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
+.mini-link{font-size:11.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#3A424F}
+.mini-link:hover{color:var(--ink)}
+
+/* ---------- plug-and-play ad slot (very bottom, hidden by default) ---------- */
+.ad-slot{display:none;margin:26px auto 0;padding:0 2px;text-align:center}
+.ad-slot.is-on{display:block}
+.ad-slot .ad-label{font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;color:var(--dim);margin-bottom:7px}
+.ad-slot ins{display:block;margin:0 auto}
+
+@media (max-width:340px){
+  .shell{padding-left:12px;padding-right:12px}
+  .input-card,.receipt{padding-left:13px;padding-right:13px}
+  .score-num{font-size:64px}
+  .archetype strong{font-size:17.5px}
+  .brand{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="brand">이별 미련 수치 판독기</span></div>
+    <div class="lang-toggle" role="group" aria-label="Language" id="langToggle">
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KR</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <!-- ================= INPUT VIEW ================= -->
+  <section id="viewInput" class="view" aria-labelledby="heroTitle">
+    <div class="intro">
+      <p class="eyebrow" data-i18n="eyebrow">SEND-LATER RECEIPT · 2027</p>
+      <h1 id="heroTitle" data-i18n-html="h1">2027년에 보내면<br>안 되는 <span class="hl">그 말</span></h1>
+      <p class="lede" data-i18n="lede">내년까지 끌고 가면 안 되는 마지막 한마디. 한 줄만 붙여넣으면 미련 지수와 지금 보내면 안 되는 이유를 영수증처럼 뽑아 드려요.</p>
+    </div>
+
+    <div class="card input-card">
+      <label class="field-label" for="msg"><span class="idx">01</span><span data-i18n="inputLabel">결국 못 보낸 그 말</span></label>
+      <textarea id="msg" maxlength="280" rows="3" data-i18n-placeholder="placeholder" placeholder="예: 자? 오늘 갑자기 네 생각 나서" autocomplete="off" spellcheck="false"></textarea>
+      <div class="field-meta">
+        <span data-i18n="fieldHint">한 줄이면 충분해요</span>
+        <span class="mono"><span id="charCount">0</span>/280</span>
+      </div>
+
+      <p class="mini-cap" data-i18n="sampleCap">예시로 바로 채워 보기</p>
+      <div class="sample-row" id="sampleRow" role="group" aria-label="예시 문장"></div>
+
+      <hr class="dashed">
+
+      <div class="elapsed-head">
+        <span class="label"><span class="mono idx-inline">02</span><span data-i18n="elapsedHead">헤어진 지 얼마나 됐어요?</span></span>
+        <span class="hint" data-i18n="elapsedHint">선택 사항</span>
+      </div>
+      <div class="chip-row" id="elapsedRow" role="group" aria-label="헤어진 지난 시간"></div>
+
+      <button id="analyzeBtn" class="btn primary" type="button" data-i18n="analyzeBtn">미련 수치 판독하기</button>
+      <p id="errorMsg" class="error" role="alert" hidden></p>
+    </div>
+
+    <div class="trust-badge" role="note">
+      <span class="dot" aria-hidden="true"></span>
+      <strong data-i18n="trustStrong">서버 저장 0%</strong>
+      <span class="t" data-i18n="trustText">입력한 내용은 서버에 저장되지 않습니다 (브라우저 로컬 처리)</span>
+    </div>
+    <p class="footnote" data-i18n="footnote">재미와 정리용 판독이에요. 실제 관계 결정은 차분한 낮에 하세요.</p>
+  </section>
+
+  <!-- ================= RESULT VIEW ================= -->
+  <section id="viewResult" class="view" hidden aria-labelledby="heroTitle">
+    <div class="result-top">
+      <button id="backBtn" class="text-btn" type="button" data-i18n="backBtn">← 다시 쓰기</button>
+      <span class="receipt-no">RECEIPT NO. <span id="receiptNo">0000</span></span>
+    </div>
+
+    <article class="card receipt" id="receiptCard" aria-live="polite">
+      <div class="receipt-head">
+        <span>MOKIV · LINGERING SCORE</span>
+        <span class="r" id="receiptDate">—</span>
+      </div>
+
+      <div class="score-head">
+        <p class="score-cap" data-i18n="scoreCap">미련 지수</p>
+        <span class="pct" id="pctBadge">—</span>
+      </div>
+      <div class="score-line">
+        <span class="score-num" id="scoreNum">0</span>
+        <span class="score-max">/ 100</span>
+        <span class="tier" id="tierBadge">—</span>
+      </div>
+      <div class="meter" id="scoreMeter" aria-hidden="true"></div>
+      <div class="meter-scale" aria-hidden="true">
+        <span data-i18n="scale0">0 · 냉정</span><span data-i18n="scale50">50</span><span data-i18n="scale100">100 · 집착</span>
+      </div>
+
+      <div class="archetype">
+        <span class="arch-kicker" data-i18n="archKicker">오늘의 유형</span>
+        <strong id="archLabel">—</strong>
+        <p id="archDesc">—</p>
+      </div>
+
+      <p class="quote-cap" data-i18n="quoteCap">결국 못 보낸 그 말</p>
+      <blockquote class="quote" id="quoteBox">—</blockquote>
+
+      <ul class="diag" id="diagLines"></ul>
+
+      <div class="metrics" id="metricsBox"></div>
+
+      <div class="verdict">
+        <span class="kicker" data-i18n="verdictKicker">한 줄 판정</span>
+        <p id="verdictText">—</p>
+      </div>
+      <p class="regret-line" id="regretLine"></p>
+    </article>
+
+    <div class="actions">
+      <button id="saveBtn" class="btn primary" type="button" data-i18n="saveBtn">결과 카드 이미지 저장 (PNG)</button>
+      <button id="copyBtn" class="btn ghost" type="button" data-i18n="copyBtn">텍스트 요약 복사</button>
+      <button id="retryBtn" class="btn ghost" type="button" data-i18n="retryBtn">다른 말도 판독해 보기</button>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+    <section class="track-bar" aria-label="Today's track">
+      <div class="track-main">
+        <button id="playBtn" class="play-btn" type="button" aria-label="미리듣기 재생" aria-pressed="false">
+          <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+        </button>
+        <div class="track-info">
+          <span class="track-kicker" data-i18n="trackKicker">오늘 상태 추천 트랙</span>
+          <span class="track-title" data-i18n="trackTitle">MOKIV — 잘 가 (Feat. Yyul)</span>
+        </div>
+        <span class="track-time" id="trackTime">0:00 / 0:10</span>
+      </div>
+      <div class="track-progress-hit" id="trackProgressHit" aria-hidden="true">
+        <div class="track-progress"><span class="track-fill" id="trackFill"></span></div>
+      </div>
+      <div class="track-links">
+        <a class="btn small accent-outline" href="https://open.spotify.com/track/5c3n27oRpoJnlCScvHHCHu" target="_blank" rel="noopener noreferrer" data-i18n="spotifyBtn">Spotify에서 듣기 ↗</a>
+        <a class="mini-link" href="https://music.youtube.com/watch?v=XVTSJY_4B-0" target="_blank" rel="noopener noreferrer">YouTube Music</a>
+        <a class="mini-link" href="https://www.melon.com/album/detail.htm?albumId=15250106" target="_blank" rel="noopener noreferrer">Melon</a>
+      </div>
+      <audio id="previewAudio" src="assets/jalga_preview_10s.m4a" preload="metadata"></audio>
+    </section>
+
+    <div class="trust-badge" role="note">
+      <span class="dot" aria-hidden="true"></span>
+      <strong data-i18n="trustStrong">서버 저장 0%</strong>
+      <span class="t" data-i18n="trustText">입력한 내용은 서버에 저장되지 않습니다 (브라우저 로컬 처리)</span>
+    </div>
+    <p class="footnote" data-i18n="footnote">재미와 정리용 판독이에요. 실제 관계 결정은 차분한 낮에 하세요.</p>
+  </section>
+
+  <!-- Ad slot: very bottom of the page only. Hidden unless AD_CONFIG.provider is set. -->
+  <aside id="adSlot" class="ad-slot" hidden aria-label="Advertisement"></aside>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   AD CONFIG — plug-and-play, OFF by default (provider: null → nothing rendered)
+   - Google AdSense : provider:'adsense', clientId:'ca-pub-XXXXXXXXXXXXXXXX', slotId:'1234567890'
+   - Kakao AdFit    : provider:'adfit',   clientId:'DAN-xxxxxxxxxxxxxxxx' (slotId unused)
+   ===================================================================== */
+var AD_CONFIG = {
+  provider: null,
+  clientId: '',
+  slotId: ''
+};
+
+/* =====================================================================
+   STATIC UI STRINGS (ko / en)
+   ===================================================================== */
+var UI = {
+  ko: {
+    docTitle: '2027년에 보내면 안 되는 그 말 · 이별 미련 수치 판독기',
+    brand: '이별 미련 수치 판독기',
+    eyebrow: 'SEND-LATER RECEIPT · 2027',
+    h1: '2027년에 보내면<br>안 되는 <span class="hl">그 말</span>',
+    lede: '내년까지 끌고 가면 안 되는 마지막 한마디. 한 줄만 붙여넣으면 미련 지수와 지금 보내면 안 되는 이유를 영수증처럼 뽑아 드려요.',
+    inputLabel: '결국 못 보낸 그 말',
+    placeholder: '예: 자? 오늘 갑자기 네 생각 나서',
+    fieldHint: '한 줄이면 충분해요',
+    sampleCap: '예시로 바로 채워 보기',
+    elapsedHead: '헤어진 지 얼마나 됐어요?',
+    elapsedHint: '선택 사항',
+    analyzeBtn: '미련 수치 판독하기',
+    errorEmpty: '결국 못 보낸 그 말을 먼저 적어 주세요.',
+    errorPunct: '한 글자 이상 적어 주세요. 기호만으로는 판독이 안 돼요.',
+    footnote: '재미와 정리용 판독이에요. 실제 관계 결정은 차분한 낮에 하세요.',
+    trustStrong: '서버 저장 0%',
+    trustText: '입력한 내용은 서버에 저장되지 않습니다 (브라우저 로컬 처리)',
+    backBtn: '← 다시 쓰기',
+    scoreCap: '미련 지수',
+    percentile: '미련 상위 {p}%',
+    scale0: '0 · 냉정', scale50: '50', scale100: '100 · 집착',
+    archKicker: '오늘의 유형',
+    quoteCap: '결국 못 보낸 그 말',
+    verdictKicker: '한 줄 판정',
+    regretHtml: '지금 보내면 내일 아침 후회할 확률 <b>{n}%</b>',
+    regretPlain: '지금 보내면 내일 아침 후회할 확률 {n}%',
+    saveBtn: '결과 카드 이미지 저장 (PNG)',
+    copyBtn: '텍스트 요약 복사',
+    retryBtn: '다른 말도 판독해 보기',
+    trackKicker: '오늘 상태 추천 트랙',
+    trackTitle: 'MOKIV — 잘 가 (Feat. Yyul)',
+    spotifyBtn: 'Spotify에서 듣기 ↗',
+    playLabel: '미리듣기 재생', pauseLabel: '미리듣기 일시정지',
+    toastSaved: '영수증 이미지를 저장했어요. (1080×1920 PNG)',
+    toastSaveFail: '이미지를 만들지 못했어요. 다시 한 번 눌러 주세요.',
+    toastCopied: '텍스트 요약을 복사했어요. 커뮤니티에 붙여 넣어 보세요.',
+    toastCopyFail: '복사가 막혀 있어요. 문장을 길게 눌러 직접 복사해 주세요.',
+    toastAudioFail: '미리듣기를 재생할 수 없어요. Spotify 링크로 들어 보세요.',
+    ariaSamples: '예시 문장', ariaElapsed: '헤어진 지난 시간', ariaLang: '언어 선택', ariaTrack: '오늘 상태 추천 트랙',
+    metricLabels: ['답장 기대치', '후회 농도', '회피·자존심 방어', '밤 11시 위험도'],
+    shareHead: '이별 미련 수치 판독기 — 영수증 NO. {no}',
+    shareScore: '미련 지수 {total} / 100 · {tier}',
+    shareType: '유형 · {v}',
+    shareMetrics: '답장 기대치 {e} · 후회 농도 {r} · 회피·자존심 방어 {g} · 밤 11시 위험도 {n}',
+    shareVerdict: '한 줄 판정 · {v}',
+    shareTrack: '오늘 상태 추천 트랙 · MOKIV — 잘 가 (Feat. Yyul)',
+    cardTitle: '2027년에 보내면 안 되는 그 말',
+    footerCredit: 'MOKIV · 잘 가 (Feat. Yyul)'
+  },
+  en: {
+    docTitle: "The Words You Shouldn't Send in 2027 · Lingering Score Reader",
+    brand: 'Lingering Score Reader',
+    eyebrow: 'SEND-LATER RECEIPT · 2027',
+    h1: 'The Words You<br>Shouldn\'t Send<br>in <span class="hl">2027</span>',
+    lede: 'The last thing you shouldn\'t drag into the new year. Paste one line and get a receipt: your lingering score, and why it\'s better left unsent.',
+    inputLabel: 'The text you never sent.',
+    placeholder: 'e.g. u up? just thought of you',
+    fieldHint: 'One line is plenty',
+    sampleCap: 'Browse samples · tap to fill',
+    elapsedHead: 'How long has it been?',
+    elapsedHint: 'Optional',
+    analyzeBtn: 'Read the Lingering Score',
+    errorEmpty: 'Write the text you never sent first.',
+    errorPunct: 'Add at least one word — punctuation alone isn\'t enough to read.',
+    footnote: 'Just for fun and a little closure. Make the real call in daylight.',
+    trustStrong: 'Processed locally.',
+    trustText: 'Nothing leaves your browser.',
+    backBtn: '← Edit',
+    scoreCap: 'Lingering score',
+    percentile: 'Top {p}% lingering',
+    scale0: '0 · chill', scale50: '50', scale100: '100 · obsessed',
+    archKicker: "Today's type",
+    quoteCap: 'The words you never sent',
+    verdictKicker: 'The verdict',
+    regretHtml: '<b>{n}%</b> chance you\'ll regret this tomorrow morning',
+    regretPlain: '{n}% chance you\'ll regret this tomorrow morning',
+    saveBtn: 'Save Result Card (PNG)',
+    copyBtn: 'Copy Text Summary',
+    retryBtn: 'Read another one',
+    trackKicker: "Tonight's Track",
+    trackTitle: 'MOKIV — Jal Ga (Feat. Yyul)',
+    spotifyBtn: 'Listen on Spotify ↗',
+    playLabel: 'Play preview', pauseLabel: 'Pause preview',
+    toastSaved: 'Receipt saved. (1080×1920 PNG)',
+    toastSaveFail: 'Couldn\'t render the image. Try that button once more.',
+    toastCopied: 'Summary copied — paste it anywhere.',
+    toastCopyFail: 'Copy was blocked. Long-press the text and copy it manually.',
+    toastAudioFail: 'Couldn\'t play the preview. Try the Spotify link.',
+    ariaSamples: 'Sample lines', ariaElapsed: 'Time since the breakup', ariaLang: 'Language', ariaTrack: "Tonight's track",
+    metricLabels: ['Reply expectancy', 'Regret', 'Guarded pride', '11 p.m. risk'],
+    shareHead: 'Lingering Score Reader — Receipt No. {no}',
+    shareScore: 'Lingering score {total} / 100 · {tier}',
+    shareType: 'Type · {v}',
+    shareMetrics: 'Reply expectancy {e} · Regret {r} · Guarded pride {g} · 11 p.m. risk {n}',
+    shareVerdict: 'Verdict · {v}',
+    shareTrack: "Tonight's Track · MOKIV — Jal Ga (Feat. Yyul)",
+    cardTitle: "The Words You Shouldn't Send in 2027",
+    footerCredit: 'MOKIV · Jal Ga (Feat. Yyul)'
+  }
+};
+
+/* =====================================================================
+   LANGUAGE DATA: samples, elapsed, keyword tokens, archetypes, tiers
+   ===================================================================== */
+var LANG_DATA = {
+  ko: {
+    samples: [
+      '자? 오늘 갑자기 네 생각 나서',
+      '잘 지내? 밥은 잘 챙겨 먹고',
+      '짐 돌려줄 거 있어서 주말에 시간 돼',
+      '미안해, 그때 내가 너무 서툴렀어'
+    ],
+    elapsed: {
+      week:    { label:'1주 미만', total:+5, expect:+6,  regret:+3, guard:-3, night:+9,
+                 line:'헤어진 지 한 주도 안 된 지금, 이 말은 응급실 의자에 앉아 있는 문장이야.' },
+      month:   { label:'1개월',    total:0,  expect:0,   regret:0,  guard:0,  night:0,
+                 line:'한 달쯤 됐어. 이 시기엔 재회보다 “잘 지내는지”를 확인하려는 쪽에 가까워.' },
+      months3: { label:'3개월+',   total:-4, expect:-6,  regret:+2, guard:+5, night:-4,
+                 line:'세 달이 넘었으면 이 말은 “보고 싶어서”보다 “아직 정리 못 했다”는 고백에 가까워.' },
+      year1:   { label:'1년+',     total:-7, expect:-11, regret:+3, guard:+8, night:-6,
+                 line:'1년이 넘었으면 이 말은 상대보다 너 자신에게 보내는 편지에 가까워.' }
+    },
+    tokens: {
+      question:  ['?','？','뭐해','뭐 해','잘 지내','어디','언제','시간 돼','시간되','시간 있어','할래','볼래','만날','가능해','되냐','어때','괜찮아?','자?'],
+      apology:   ['미안','잘못','후회','서툴','철들','바보 같','내가 너무','그때','용서'],
+      care:      ['밥','먹어','챙겨','추워','추우','감기','일교차','따뜻하게','잘 자','잘자','물 마셔','비 와','우산 챙'],
+      excuse:    ['짐','돌려줄','돌려 주','물건','빌린','빌려준','이어폰','충전기','책','우산','옷','과제','파일','송금'],
+      timeCue:   ['갑자기','문득','오늘','어제','새벽','밤에','지금','방금','한참','이 시간','잠이 안','잠 안','늦게'],
+      thinking:  ['생각','떠올','그리','보고 싶','보고싶','잊지','아직도','여전히'],
+      direct:    ['보고 싶','보고싶','사랑','그립','아직 너','아직도 너','다시 만나','돌아와','재회','다시 시작','놓지 못','못 보내'],
+      reconnect: ['시간 돼','시간되','주말','만나','한잔','커피','잠깐','얼굴','약속','보자','볼 수'],
+      closure:   ['그래','됐어','알겠어','그만','연락하지','신경 쓰지','신경쓰지','괜찮아','아니야','필요 없','필요없','ㅇㅇ','넘어가','수고','잘 살아'],
+      greeting:  ['안녕','하이']
+    },
+    exact: { '그래':1, '됐어':1, '알겠어':1, '그만':1, '안녕':1, '하이':1, '수고':1 },
+    thresholds: { tiny:5, short:12, long:48, vlong:100 },
+    archetypes: {
+      night_wait: {
+        label:'새벽 2시 읽씹 대기형',
+        desc:'묻는 척하지만 사실은 기다리는 중. 답장이 오는 시간만큼 밤이 길어지는 타입.',
+        verdict:'지금 누르면 상대는 낮에 읽고, 너는 밤새 그 알림을 기다리게 돼.'
+      },
+      apologetic: {
+        label:'사과인 척 재접속 시도형',
+        desc:'용건이나 사과를 들고 문을 두드리는 중. 문이 열리면 하고 싶은 말은 따로 있는 타입.',
+        verdict:'사과와 재회는 따로 사야 해. 한 묶음으로 보내면 상대가 환불부터 찾아.'
+      },
+      cool: {
+        label:'쿨한 척 영수증 보관형',
+        desc:'담백한 용건과 가벼운 말투 뒤에 관심을 숨겨 두는 타입. 영수증처럼 증거만 남기고 마음은 안 보여 줌.',
+        verdict:'쿨한 척은 포장지야. 그 안에 아직 온기가 남은 건 상대도 느낄 수 있어.'
+      },
+      closure: {
+        label:'완전 종결 직전 관찰형',
+        desc:'문은 닫아 둔 척하는데 문틈으로 알림을 보는 타입. 상대가 한 번만 떠올리면 3초 만에 흔들려.',
+        verdict:'관전은 여기까지. 그 알림창을 끄는 쪽이 이기는 밤이야.'
+      },
+      overheated: {
+        label:'감정 과열 즉시 전송 금지형',
+        desc:'감정이 문장을 가득 채운 타입. 누르기 전보다 누른 뒤에 읽는 사람이 먼저 지쳐.',
+        verdict:'지금 이 문장은 초안이야. 세 번 읽고, 물 한 잔 마시고, 낮에 다시 결정해.'
+      }
+    },
+    tiers: { t80:'집착 직전', t60:'미련 과다', t40:'애매한 미련', t20:'정리 진행 중', t0:'냉정 유지' }
+  },
+
+  en: {
+    samples: [
+      'u up? just thought of you',
+      'hope you\'re eating well',
+      'i still have your hoodie, free this weekend?',
+      'sorry i wasn\'t better back then'
+    ],
+    elapsed: {
+      week:    { label:'< 1 week',  total:+5, expect:+6,  regret:+3, guard:-3, night:+9,
+                 line:'It hasn\'t even been a week. Right now this reads like a sentence sitting outside the ER.' },
+      month:   { label:'1 month',   total:0,  expect:0,   regret:0,  guard:0,  night:0,
+                 line:'About a month in. At this stage it\'s less “I miss you” and more “just checking you\'re okay.”' },
+      months3: { label:'3+ months', total:-4, expect:-6,  regret:+2, guard:+5, night:-4,
+                 line:'Past three months, this reads less like “I miss you” and more like a confession that you never let go.' },
+      year1:   { label:'1 year+',   total:-7, expect:-11, regret:+3, guard:+8, night:-6,
+                 line:'More than a year on, this reads less like a message to them and more like a letter to yourself.' }
+    },
+    tokens: {
+      question:  ['?','how are you','how have you been','you up','u up','what are you','are you','do you','did you','can we','could we','wanna','want to','would you','are we','where are you','when are you','free this','are you free','maybe we','any chance','is it okay','is it ok'],
+      apology:   ['sorry','my bad','apologize','apologise','regret','shouldn\'t have','should have been','wasn\'t good','wasn\'t enough','wasn\'t better','back then','forgive','messed up','my fault','immature','too young','not good enough','i wasn\'t','i was wrong'],
+      care:      ['eating','ate yet','eat well','have you eaten','did you eat','stay warm','getting cold','catch a cold','sleep well','get some rest','drink water','take care','wear a coat','umbrella','don\'t skip meals','have you had'],
+      excuse:    ['hoodie','hoody','stuff','your things','your book','book','charger','earbuds','jacket','sweater','clothes','return','give back','drop off','left at my','left something','borrowed','package','your keys','keys'],
+      timeCue:   ['tonight','last night','late','2am','3am','midnight','just now','suddenly','out of nowhere','today','yesterday','this late','can\'t sleep','cant sleep','insomnia','still awake','awake','up late'],
+      thinking:  ['miss','missed','thinking of you','thinking about you','thought of you','can\'t stop','cant stop','still','can\'t forget','cant forget','remember','memory','memories','on my mind','keeps popping','popped up','crossed my mind','thought of'],
+      direct:    ['i miss you','miss you','still love','love you','i love','want you back','come back','take me back','get back together','start over','try again','not over you','can\'t get over','cant get over','still into you','need you'],
+      reconnect: ['free this weekend','this weekend','weekend','meet up','meet','grab coffee','coffee','see you','see each other','talk again','catch up','one drink','drinks','dinner','lunch','hang out','in person','quick question'],
+      closure:   ['fine','okay then','ok','whatever','never mind','nevermind','forget it','leave me alone','don\'t text','dont text','stop texting','goodbye','bye','done','moving on','no need','it\'s fine','its fine','k','kk','take care of yourself'],
+      greeting:  ['hey','hi','hello','yo','sup']
+    },
+    exact: {},
+    thresholds: { tiny:10, short:26, long:90, vlong:170 },
+    archetypes: {
+      night_wait: {
+        label:'2 A.M. Left-on-Read Standby',
+        desc:'Asking, but really waiting. The longer the reply takes, the longer the night.',
+        verdict:'They\'ll read it at noon. You\'ll wait all night.'
+      },
+      apologetic: {
+        label:'Apology Disguised as a Comeback',
+        desc:'Knocking with a reason or an apology. Once the door opens, you\'ve got more to say.',
+        verdict:'Apology and reconciliation are sold separately. Bundle them and they\'ll ask for a refund.'
+      },
+      cool: {
+        label:'Too Cool, Receipts Kept',
+        desc:'Light words, flat errand, buried care. Shows the receipt, never the heart.',
+        verdict:'Playing cool is just the wrapping. They can still feel the warmth inside.'
+      },
+      closure: {
+        label:'Almost Over, Still Watching',
+        desc:'Door shut, one eye on the notification. One thought from them and you fold.',
+        verdict:'That\'s enough watching. Tonight goes to whoever turns off the notification first.'
+      },
+      overheated: {
+        label:'Emotionally Overheated — Do Not Send',
+        desc:'Feeling fills every line. Whoever reads it gets tired before you hit send.',
+        verdict:'This one\'s a draft. Read it three times, drink some water, decide in daylight.'
+      }
+    },
+    tiers: { t80:'Borderline obsessed', t60:'Lingering overload', t40:'It\'s complicated', t20:'Moving on, mostly', t0:'Cold and clear' }
+  }
+};
+var ELAPSED_ORDER = ['week', 'month', 'months3', 'year1'];
+var ARCH_ORDER = ['night_wait', 'apologetic', 'cool', 'closure', 'overheated'];
+var METRIC_KEYS = ['expect', 'regret', 'guard', 'night'];
+var REGRET_BONUS = { night_wait: 4, apologetic: 2, cool: -4, closure: -2, overheated: 10 };
+var SPOTIFY_URL = 'https://open.spotify.com/track/5c3n27oRpoJnlCScvHHCHu';
+
+/* =====================================================================
+   ANALYZER (deterministic heuristics, 100% client-side, ko + en)
+   ===================================================================== */
+function escapeRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+function hitToken(textRaw, textLower, tok, lang, exact){
+  if (tok === '?' || tok === '？') return /[?？]/.test(textRaw);
+  if (lang === 'en') {
+    var re = new RegExp('\\b' + escapeRe(tok.toLowerCase()) + '\\b', 'i');
+    return re.test(textLower);
+  }
+  if (exact && exact[tok]) {
+    var re2 = new RegExp('(^|[^가-힣])' + escapeRe(tok) + '($|[^가-힣])');
+    return re2.test(textRaw);
+  }
+  return textRaw.indexOf(tok) !== -1;
+}
+
+function hasFinalConsonant(word){
+  if (!word) return false;
+  var ch = word.charCodeAt(word.length - 1);
+  if (ch < 0xAC00 || ch > 0xD7A3) return false;
+  return (ch - 0xAC00) % 28 !== 0;
+}
+function josa(word, withB, withoutB){
+  return word + (hasFinalConsonant(word) ? withB : withoutB);
+}
+
+function politeEnding(text){
+  var parts = text.split(/[\s,.!?~…\"'“”‘’()]+/).filter(Boolean);
+  var count = 0, sample = '';
+  for (var i = 0; i < parts.length; i++) {
+    if (/(요|습니다|세요|이에요|예요|해요|어요|아요)$/.test(parts[i])) {
+      count++;
+      if (!sample) sample = parts[i];
+    }
+  }
+  return { count: count, sample: sample };
+}
+
+function clampScore(v, lo, hi){
+  if (lo == null) lo = 8;
+  if (hi == null) hi = 98;
+  return Math.max(lo, Math.min(hi, Math.round(v)));
+}
+
+function hashString(str){
+  var h = 5381;
+  for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+  return h >>> 0;
+}
+
+function maskQuote(t){
+  return String(t)
+    .replace(/\b(01[016789])[-.\s]?(\d{3,4})[-.\s]?(\d{4})\b/g, '$1-****-****')
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '•••@•••')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function tierOf(total, lang){
+  var t = LANG_DATA[lang].tiers;
+  if (total >= 80) return t.t80;
+  if (total >= 60) return t.t60;
+  if (total >= 40) return t.t40;
+  if (total >= 20) return t.t20;
+  return t.t0;
+}
+
+/* ---------- diagnostic lines: Korean ---------- */
+function linesKo(f){
+  var lines = [];
+  function add(p, s){ lines.push({ p: p, s: s }); }
+  var found = f.found, text = f.text;
+
+  if (f.elapsedLine) add(95, f.elapsedLine);
+
+  if (f.hasApology) {
+    if (text.indexOf('그때') !== -1) add(90, '“그때”라는 말이 붙은 순간, 사과는 변명 쪽으로 반 발짝 넘어갔어.');
+    else add(88, '“미안”이라는 세 글자를 꺼냈다면, 그 말은 이미 머릿속에서 열 번쯤 다시 쓴 문장이야.');
+  }
+  if (f.hasExcuse) {
+    var exTok = found.excuse[0];
+    add(92, '“' + josa(exTok, '을', '를') + '” 앞세운 건 만날 명분을 공식 발급한 거야. 진짜 용건은 그 뒤에 숨어 있어.');
+  }
+  if (f.hasCare) {
+    var careTok = found.care[0];
+    if (['밥', '먹어', '챙겨'].indexOf(careTok) !== -1)
+      add(87, '“' + careTok + '” 챙기라는 말 밑에 “그거 말고는 할 말이 없어서 미안”이 깔려 있어.');
+    else
+      add(86, '“' + josa(careTok, '을', '를') + '” 걱정하는 척했지만, 사실은 네가 먼저 안부를 묻고 싶었던 거야.');
+  }
+  if (f.hasDirect) {
+    add(85, '“' + found.direct[0] + '” — 가볍게 나온 말이 아니라 참다가 지쳐서 나온 말이야. 그 무게는 보내는 너와 읽는 상대가 나눠 들어야 해.');
+  }
+  if (f.hasReconnect) {
+    var rcTok = found.reconnect[0];
+    add(82, '“' + josa(rcTok, '은', '는') + '” 질문이 아니라 캘린더에 네 이름을 다시 넣고 싶다는 신청서야.');
+  }
+  if (f.hasQ) {
+    if (f.qCount >= 2) add(80, '물음표가 ' + f.qCount + '개. 질문을 이어 붙이면 상대는 답장을 쓸 자리를 찾기 더 어려워져.');
+    else add(79, '물음표로 끝냈지만 진짜 묻는 건 하나야. “나 아직 거기 있어?”');
+  }
+  if (f.hasThinking) {
+    if (text.indexOf('갑자기') !== -1) add(78, '“갑자기 생각나서”는 거짓말이야. 그 생각은 최소 몇 시간째 네 머릿속에 상주 중이었어.');
+    else add(77, '“생각”이라는 단어를 꺼냈다면, 오늘 하루 중 그 생각이 안 난 시간을 세는 게 더 빠를 거야.');
+  }
+  if (f.hasClosure) {
+    var clTok = found.closure[0];
+    add(84, '“' + josa(clTok, '은', '는') + '” 한 마디. 쿨한 척이지만, 그 한 마디를 고르는 데 몇 분이 걸렸는지는 상대가 몰라.');
+  }
+  if (f.hasTime) {
+    var tmTok = found.timeCue[0];
+    add(75, '“' + tmTok + '”' + (hasFinalConsonant(tmTok) ? '이라는' : '라는') + ' 말은 문장을 부드럽게 들리게 하지만, 실제로는 그 시간 동안 네가 혼자였다는 뜻이야.');
+  }
+  if (f.hasMask) {
+    if (f.maxLaugh >= 4) add(74, '“' + f.longLaugh + '” 길이만큼 여유롭다는 건 이미 다 보여. 웃음이 길수록 문장은 더 조심스러워 보여.');
+    else add(73, '“ㅋ”을 붙인다고 쿨해 보이지는 않아. 덜 긁힐까 싶어서 두른 붕대처럼 보여.');
+  }
+  if (f.ellCount) {
+    if (f.ellCount >= 2) add(72, '말줄임표가 ' + f.ellCount + '군데. 고민한 흔적이 문장보다 길어.');
+    else add(71, '말줄임표는 말을 아낀 게 아니라 “누르지 마”라는 빨간불이야.');
+  }
+  if (f.polite.count) {
+    add(70, '갑자기 “' + f.polite.sample + '”처럼 존댓말이 섞였어. 둘 사이에 누가 먼저 세운 거리감인지 애매해졌어.');
+  }
+  if (f.exCount) add(69, '느낌표가 ' + f.exCount + '개. 감정이 문장보다 먼저 달려 나갔어.');
+  if (f.isVeryLong) add(76, f.len + '자 장문. 상대는 끝까지 읽기 전에 이미 마음의 문을 닫았을 확률이 높아.');
+  else if (f.isLong) add(68, f.len + '자. 장문은 감정의 양이 아니라 상대가 도망가지 못하게 문을 잠근 거야.');
+  if (f.isShort) add(67, f.len + '자 안에 다 담았네. 길이를 줄인 만큼 후회는 길어졌겠다.');
+  if (f.hasGreeting) add(66, '“안녕” 한 마디로 문을 두드렸어. 문이 열릴지 닫힐지는 상대가 정하는 거야.');
+  if (f.night >= 72) add(64, '밤 11시가 넘으면 이 문장의 온도는 두 배로 읽혀. 보낼 거면 오전 열한 시에 다시 읽어 보고.');
+
+  if (!lines.length) {
+    add(52, '딱히 튀는 키워드는 없는데, 그게 오히려 밤새 지우고 다시 쓰고 있다는 증거일 수 있어.');
+    add(50, '문장은 깔끔한데 마음은 그렇지 않은 타입. 덜 보낸 만큼 더 남아 있을 수도 있어.');
+  }
+  return lines;
+}
+
+/* ---------- diagnostic lines: English ---------- */
+function linesEn(f){
+  var lines = [];
+  function add(p, s){ lines.push({ p: p, s: s }); }
+  var found = f.found, text = f.text, low = f.textLower;
+
+  if (f.elapsedLine) add(95, f.elapsedLine);
+
+  if (f.hasApology) {
+    if (low.indexOf('back then') !== -1) add(90, '“Back then” is the exact moment an apology quietly turns into an explanation.');
+    else add(88, 'If “sorry” made the cut, this is a line you\'ve already rewritten ten times in your head.');
+  }
+  if (f.hasExcuse) {
+    var exTok = found.excuse[0];
+    add(92, 'Leading with “' + exTok + '” is an officially issued excuse to see them. The real reason is hiding right behind it.');
+  }
+  if (f.hasCare) {
+    var careTok = found.care[0];
+    if (['eating', 'ate yet', 'eat well', 'have you eaten', 'did you eat', 'have you had'].indexOf(careTok) !== -1)
+      add(87, '“' + careTok + '” is a care package with a note tucked underneath: “I didn\'t know what else to say.”');
+    else
+      add(86, '“' + careTok + '” sounds like concern, but really you just wanted to be the one who asks first.');
+  }
+  if (f.hasDirect) {
+    add(85, '“' + found.direct[0] + '” didn\'t come from nowhere — it came from holding it in too long. That weight gets split between you and whoever reads it.');
+  }
+  if (f.hasReconnect) {
+    var rcTok = found.reconnect[0];
+    add(82, '“' + rcTok + '” isn\'t a question. It\'s an application to put your name back on their calendar.');
+  }
+  if (f.hasQ) {
+    if (f.qCount >= 2) add(80, f.qCount + ' question marks. Stacked like that, it leaves them nowhere easy to stand and answer.');
+    else add(79, 'It ends on a question mark, but the only real question is: “Are you still there?”');
+  }
+  if (f.hasThinking) {
+    if (low.indexOf('out of nowhere') !== -1 || low.indexOf('suddenly') !== -1)
+      add(78, '“Out of nowhere” is a lie. That thought has been living in your head for hours.');
+    else
+      add(77, 'You said “' + found.thinking[0] + '” — count how many minutes today it didn\'t cross your mind. That number is smaller than you think.');
+  }
+  if (f.hasClosure) {
+    var clTok = found.closure[0];
+    add(84, '“' + clTok + '” — one word. Effortlessly cool, except only you know how long it took to pick it.');
+  }
+  if (f.hasTime) {
+    var tmTok = found.timeCue[0];
+    add(75, '“' + tmTok + '” softens the wording, but it also tells on you: that\'s another stretch of the night you spent alone.');
+  }
+  if (f.hasMask) {
+    if (f.maxLaugh >= 4) add(74, 'That much “' + f.longLaugh + '” isn\'t chill — the longer the laugh, the more careful the sentence.');
+    else add(73, '“' + (f.longLaugh || 'lol') + '” doesn\'t make it look casual. It reads like a bandage wrapped around something still stinging.');
+  }
+  if (f.ellCount) {
+    if (f.ellCount >= 2) add(72, f.ellCount + ' sets of dots. The hesitating took longer than the sentence.');
+    else add(71, 'The ellipsis isn\'t holding back — it\'s a red light that says “don\'t press it.”');
+  }
+  if (f.exCount) add(69, f.exCount + ' exclamation mark' + (f.exCount > 1 ? 's' : '') + '. The feeling got out ahead of the words.');
+  if (f.isVeryLong) add(76, f.len + ' characters. They\'ll decide how they feel long before they reach the end of it.');
+  else if (f.isLong) add(68, f.len + ' characters. A long message isn\'t more feeling — it\'s locking the door so they can\'t walk out mid-read.');
+  if (f.isShort) add(67, f.len + ' characters, all of it. Shortened the length, didn\'t shorten the regret.');
+  if (f.hasGreeting) add(66, 'One “' + found.greeting[0] + '” to knock on the door. Whether it opens is their call now.');
+  if (f.night >= 72) add(64, 'After 11 p.m., every line reads twice as heavy. If you\'re sending it at all, re-read it at eleven in the morning.');
+
+  if (!lines.length) {
+    add(52, 'No obvious keywords — which is its own tell. You\'ve been deleting and retyping this all night.');
+    add(50, 'Clean sentence, not-so-clean heart. What you left unsaid may still be in there.');
+  }
+  return lines;
+}
+
+function analyzeMessage(raw, elapsedKey, lang){
+  if (lang !== 'en') lang = 'ko';
+  var D = LANG_DATA[lang];
+  var source = raw == null ? '' : String(raw);
+  var text = source.replace(/\s+/g, ' ').trim();
+  if (!text) return null;
+  var textLower = text.toLowerCase();
+  var compact = text.replace(/\s+/g, '');
+  var len = Array.from(compact).length;
+  var meaningful = compact.replace(/[^\p{L}\p{N}]/gu, '');
+  if (meaningful.length < 1) return null;
+
+  var found = {};
+  Object.keys(D.tokens).forEach(function(k){
+    found[k] = D.tokens[k].filter(function(t){ return hitToken(text, textLower, t, lang, D.exact); });
+  });
+
+  var qCount = (text.match(/[?？]/g) || []).length;
+  var exCount = (text.match(/[!！]/g) || []).length;
+  var ellCount = (text.match(/\.{2,}|…+/g) || []).length;
+
+  var maxLaugh = 0, longLaugh = '', laughs = [];
+  if (lang === 'en') {
+    laughs = textLower.match(/\b(?:lo+l|lmao+|ha(?:ha)+|he(?:he)+|hah)\b/g) || [];
+  } else {
+    laughs = text.match(/[ㅋㅎ]+/g) || [];
+  }
+  laughs.forEach(function(s){ if (s.length > maxLaugh) { maxLaugh = s.length; longLaugh = s; } });
+
+  var polite = (lang === 'ko') ? politeEnding(text) : { count: 0, sample: '' };
+
+  var th = D.thresholds;
+  var isTiny = len <= th.tiny;
+  var isShort = len <= th.short;
+  var isLong = len >= th.long;
+  var isVeryLong = len >= th.vlong;
+
+  var hasQ = qCount > 0 || found.question.length > 0;
+  var hasApology = found.apology.length > 0;
+  var hasClosure = found.closure.length > 0;
+  var hasMask = maxLaugh >= 1;
+  var hasCare = found.care.length > 0;
+  var hasExcuse = found.excuse.length > 0;
+  var hasTime = found.timeCue.length > 0;
+  var hasThinking = found.thinking.length > 0;
+  var hasDirect = found.direct.length > 0;
+  var hasReconnect = found.reconnect.length > 0;
+  var hasGreeting = found.greeting.length > 0;
+
+  var E = (elapsedKey && D.elapsed[elapsedKey]) ? D.elapsed[elapsedKey] : null;
+  var dE = E ? E.expect : 0, dR = E ? E.regret : 0, dG = E ? E.guard : 0, dN = E ? E.night : 0;
+
+  /* ---------- sub-scores ---------- */
+  var expect = 38;
+  if (hasQ) expect += 14 + Math.min(qCount, 3) * 3;
+  if (hasReconnect) expect += 16;
+  if (hasThinking) expect += 8;
+  if (hasDirect) expect += 10;
+  if (hasCare) expect += 8;
+  if (hasApology) expect += 4;
+  if (hasExcuse) expect += 10;
+  if (hasGreeting) expect += 9;
+  if (hasClosure) expect -= 14;
+  if (isLong) expect -= 8;
+  if (isVeryLong) expect -= 10;
+  if (hasMask) expect -= 4;
+  expect += dE;
+
+  var regret = 26;
+  if (hasApology) regret += 22 + (found.apology.length >= 2 ? 4 : 0);
+  if (hasDirect) regret += 20;
+  if (hasThinking) regret += 12;
+  if (ellCount) regret += Math.min(ellCount, 2) * 5;
+  if (hasTime) regret += 6;
+  if (exCount) regret += Math.min(exCount, 3) * 3;
+  if (isLong) regret += 10;
+  if (isVeryLong) regret += 10;
+  if (polite.count) regret += 5;
+  if (isShort) regret -= 6;
+  if (isTiny) regret -= 6;
+  if (hasMask) regret -= 8;
+  if (hasClosure) regret -= 10;
+  regret += dR;
+
+  var guard = 40;
+  if (hasExcuse) guard += 22;
+  if (hasClosure) guard += 24;
+  if (hasMask) guard += 12 + (maxLaugh >= 4 ? 6 : 0);
+  if (isShort) guard += 12;
+  if (isTiny) guard += 8;
+  if (hasApology) guard -= 14;
+  if (hasDirect) guard -= 18;
+  if (isLong) guard -= 12;
+  if (isVeryLong) guard -= 10;
+  if (hasCare) guard += 8;
+  if (polite.count) guard += 6;
+  if (hasQ) guard -= 4;
+  if (hasReconnect) guard -= 6;
+  guard += dG;
+
+  var night = 24;
+  if (ellCount) night += 12;
+  if (hasDirect) night += 18;
+  if (hasThinking) night += 10;
+  if (hasTime) night += 12;
+  if (exCount) night += Math.min(exCount, 3) * 3;
+  if (isLong) night += 8;
+  if (isVeryLong) night += 10;
+  if (qCount >= 2) night += 6;
+  if (hasQ && qCount >= 1) night += 4;
+  if (hasApology) night += 4;
+  if (maxLaugh >= 4) night += 6;
+  if (hasClosure) night -= 12;
+  if (hasExcuse) night -= 8;
+  if (isShort) night -= 6;
+  night += dN;
+
+  expect = clampScore(expect, 8, 98);
+  regret = clampScore(regret, 8, 98);
+  guard  = clampScore(guard, 8, 98);
+  night  = clampScore(night, 8, 98);
+
+  var total = 0.28 * expect + 0.27 * regret + 0.17 * guard + 0.28 * night;
+  if (isVeryLong) total += 4;
+  if (isShort) total -= 2;
+  if (isTiny) total -= 2;
+  if (hasClosure) total -= 4;
+  if (hasDirect) total += 4;
+  total += E ? E.total : 0;
+  total = clampScore(total, 12, 97);
+
+  /* ---------- archetype ---------- */
+  var archScores = {
+    night_wait: expect * 0.45 + night * 0.55 + (hasTime ? 6 : 0) + (qCount >= 2 ? 4 : 0),
+    apologetic: regret * 0.45 + expect * 0.25 + guard * 0.10
+                + (hasApology ? 12 : 0) + (hasExcuse ? 6 : 0) + (hasReconnect ? 8 : 0) + (hasDirect ? 4 : 0),
+    cool:       guard * 0.50 + (isShort ? 12 : 0) + (hasExcuse ? 10 : 0) + (hasCare ? 12 : 0)
+                + (hasMask ? 8 : 0) + (hasClosure ? 8 : 0) - regret * 0.15,
+    closure:    (100 - expect) * 0.35 + guard * 0.35 + (isShort ? 8 : 0) + (hasClosure ? 15 : 0)
+                + (elapsedKey === 'months3' ? 5 : 0) + (elapsedKey === 'year1' ? 9 : 0) - regret * 0.20,
+    overheated: regret * 0.45 + night * 0.40 + (isLong ? 16 : 0) + (isVeryLong ? 10 : 0)
+                + (hasDirect ? 14 : 0) + (exCount >= 2 ? 8 : 0) + (ellCount >= 2 ? 6 : 0)
+  };
+  var archKey = ARCH_ORDER[0], best = -Infinity;
+  ARCH_ORDER.forEach(function(k){
+    if (archScores[k] > best + 1e-9) { best = archScores[k]; archKey = k; }
+  });
+  var arch = D.archetypes[archKey];
+
+  /* ---------- diagnostic lines ---------- */
+  var f = {
+    text: text, textLower: textLower, len: len, found: found,
+    qCount: qCount, exCount: exCount, ellCount: ellCount,
+    maxLaugh: maxLaugh, longLaugh: longLaugh, polite: polite,
+    isTiny: isTiny, isShort: isShort, isLong: isLong, isVeryLong: isVeryLong,
+    hasQ: hasQ, hasApology: hasApology, hasClosure: hasClosure, hasMask: hasMask,
+    hasCare: hasCare, hasExcuse: hasExcuse, hasTime: hasTime, hasThinking: hasThinking,
+    hasDirect: hasDirect, hasReconnect: hasReconnect, hasGreeting: hasGreeting,
+    night: night, elapsedLine: E ? E.line : null
+  };
+  var raw = (lang === 'en') ? linesEn(f) : linesKo(f);
+  raw.sort(function(a, b){ return b.p - a.p; });
+  var picked = raw.slice(0, 3).map(function(x){ return x.s; });
+  if (picked.length < 2) {
+    picked.push(lang === 'en'
+      ? 'Clean sentence, not-so-clean heart. What you left unsaid may still be in there.'
+      : '문장은 깔끔한데 마음은 그렇지 않은 타입. 덜 보낸 만큼 더 남아 있을 수도 있어.');
+  }
+
+  /* ---------- derived viral numbers ---------- */
+  var percentile = Math.max(0.1, Math.min(99.9, Math.round((100 - total) * 10) / 10));
+  var regretChance = clampScore(total * 0.55 + night * 0.45 + REGRET_BONUS[archKey], 5, 99);
+
+  return {
+    lang: lang,
+    text: text,
+    quote: maskQuote(text),
+    len: len,
+    elapsedKey: E ? elapsedKey : null,
+    elapsedLabel: E ? E.label : null,
+    metrics: { expect: expect, regret: regret, guard: guard, night: night },
+    total: total,
+    tier: tierOf(total, lang),
+    percentile: percentile,
+    regretChance: regretChance,
+    archetypeKey: archKey,
+    archetype: { label: arch.label, desc: arch.desc, verdict: arch.verdict },
+    lines: picked,
+    verdict: arch.verdict,
+    seed: hashString(text + '|' + total + '|' + archKey)
+  };
+}
+
+/* =====================================================================
+   CANVAS RECEIPT (1080×1920, zero external libs, ko + en)
+   ===================================================================== */
+var C = {
+  bg:'#0B0D10', surface:'#13161B', ink:'#ECEEF2', muted:'#8D96A5', dim:'#5E6775',
+  line:'#232830', accent:'#A8D1FF'
+};
+var SANS = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+var MONO = '"JetBrains Mono","SF Mono","IBM Plex Mono","Noto Sans Mono CJK KR","Menlo","Consolas",monospace';
+
+function rr(ctx, x, y, w, h, r){
+  var rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
+function setTracking(ctx, px){
+  try { ctx.letterSpacing = px + 'px'; } catch (e) {}
+}
+
+function fitFontSize(ctx, text, weight, family, startSize, minSize, maxWidth){
+  var size = startSize;
+  while (size > minSize) {
+    ctx.font = weight + ' ' + size + 'px ' + family;
+    if (ctx.measureText(text).width <= maxWidth) break;
+    size -= 2;
+  }
+  ctx.font = weight + ' ' + size + 'px ' + family;
+  return size;
+}
+
+function wrapLines(ctx, text, maxWidth, maxLines){
+  var chars = Array.from(String(text));
+  var lines = [];
+  var line = '';
+  for (var i = 0; i < chars.length; i++) {
+    var ch = chars[i];
+    if (ch === '\n') { lines.push(line); line = ''; continue; }
+    var test = line + ch;
+    if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+      var lastSpace = line.lastIndexOf(' ');
+      if (lastSpace > 0 && ch !== ' ' && lastSpace < line.length - 1) {
+        var carry = line.slice(lastSpace + 1);
+        lines.push(line.slice(0, lastSpace));
+        line = carry + ch;
+      } else {
+        lines.push(line);
+        line = (ch === ' ') ? '' : ch;
+      }
+      if (lines.length === maxLines) {
+        var last = lines[maxLines - 1];
+        while (last.length > 0 && ctx.measureText(last + '…').width > maxWidth) last = last.slice(0, -1);
+        lines[maxLines - 1] = last.replace(/[\s,]+$/, '') + '…';
+        return { lines: lines, truncated: true };
+      }
+    } else {
+      line = test;
+    }
+  }
+  if (line || lines.length === 0) lines.push(line);
+  if (lines.length > maxLines) {
+    var cut = lines.slice(0, maxLines);
+    var lastL = cut[maxLines - 1];
+    while (lastL.length > 0 && ctx.measureText(lastL + '…').width > maxWidth) lastL = lastL.slice(0, -1);
+    cut[maxLines - 1] = lastL + '…';
+    return { lines: cut, truncated: true };
+  }
+  return { lines: lines, truncated: false };
+}
+
+function drawBarcode(ctx, x, y, w, h, seed){
+  var s = (seed >>> 0) || 1;
+  function rnd(){
+    s ^= s << 13; s >>>= 0;
+    s ^= s >>> 17;
+    s ^= s << 5; s >>>= 0;
+    return s / 4294967296;
+  }
+  var cx = x;
+  ctx.fillStyle = '#3B4452';
+  while (cx < x + w - 2) {
+    var bw = 2 + Math.floor(rnd() * 4);
+    var gap = 2 + Math.floor(rnd() * 3);
+    if (cx + bw > x + w) break;
+    var bh = h * (0.72 + rnd() * 0.28);
+    ctx.fillRect(cx, y + (h - bh), bw, bh);
+    cx += bw + gap;
+  }
+}
+
+function renderReceiptCanvas(r, meta){
+  var W = 1080, H = 1920;
+  var lang = r.lang === 'en' ? 'en' : 'ko';
+  var TU = UI[lang];
+  var canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext('2d');
+  var PAD = 96, RIGHT = W - PAD, MID = W / 2;
+
+  /* backdrop: matte obsidian + faint dot grid */
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(236,238,242,0.05)';
+  for (var gy = 16; gy < H; gy += 28) {
+    for (var gx = 16; gx < W; gx += 28) {
+      ctx.beginPath(); ctx.arc(gx, gy, 1.2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  /* card surface */
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18;
+  ctx.fillStyle = C.surface; rr(ctx, 44, 44, W - 88, H - 88, 40); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = C.line; ctx.lineWidth = 2; rr(ctx, 44, 44, W - 88, H - 88, 40); ctx.stroke();
+
+  function hairline(y){
+    ctx.save(); ctx.strokeStyle = C.line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(PAD, y); ctx.lineTo(RIGHT, y); ctx.stroke(); ctx.restore();
+  }
+  function dashed(y){
+    ctx.save(); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.setLineDash([9, 9]);
+    ctx.beginPath(); ctx.moveTo(PAD, y); ctx.lineTo(RIGHT, y); ctx.stroke(); ctx.restore();
+  }
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+
+  /* header */
+  ctx.fillStyle = C.muted; ctx.font = '500 26px ' + MONO; setTracking(ctx, 3);
+  ctx.fillText('MOKIV · LINGERING SCORE', PAD, 122);
+  setTracking(ctx, 0);
+  ctx.textAlign = 'right'; ctx.fillStyle = C.dim; ctx.font = '500 24px ' + MONO;
+  ctx.fillText(meta.dateStr, RIGHT, 122);
+  ctx.textAlign = 'left';
+  hairline(146);
+
+  /* title + subtitle */
+  fitFontSize(ctx, TU.cardTitle, '800', SANS, 48, 30, RIGHT - PAD);
+  ctx.fillStyle = C.ink;
+  ctx.fillText(TU.cardTitle, PAD, 216);
+  ctx.fillStyle = C.dim; ctx.font = '500 24px ' + MONO; setTracking(ctx, 1.5);
+  ctx.fillText('SEND-LATER RECEIPT · NO. ' + meta.receiptNo, PAD, 258);
+  setTracking(ctx, 0);
+
+  /* score label + percentile */
+  ctx.fillStyle = C.muted; ctx.font = '500 27px ' + MONO; setTracking(ctx, 3);
+  ctx.fillText(TU.scoreCap, PAD, 336);
+  setTracking(ctx, 0);
+  ctx.textAlign = 'right'; ctx.fillStyle = C.accent; ctx.font = '700 28px ' + SANS;
+  ctx.fillText(TU.percentile.replace('{p}', r.percentile.toFixed(1)), RIGHT, 336);
+  ctx.fillStyle = C.accent; ctx.font = '700 32px ' + SANS;
+  ctx.fillText(r.tier, RIGHT, 482);
+  ctx.textAlign = 'left';
+
+  /* big number */
+  ctx.fillStyle = C.ink; ctx.font = '700 168px ' + MONO;
+  var numStr = String(r.total);
+  var nw = ctx.measureText(numStr).width;
+  ctx.fillText(numStr, PAD, 506);
+  ctx.fillStyle = C.dim; ctx.font = '500 38px ' + MONO;
+  ctx.fillText('/ 100', PAD + nw + 16, 506);
+
+  /* meter */
+  var cells = 24, gap = 6, cw = (RIGHT - PAD - gap * (cells - 1)) / cells, cy = 540, chh = 18;
+  var filled = Math.max(1, Math.round(r.total / 100 * cells));
+  for (var i = 0; i < cells; i++) {
+    ctx.fillStyle = i < filled ? C.accent : '#20252D';
+    rr(ctx, PAD + i * (cw + gap), cy, cw, chh, 4); ctx.fill();
+  }
+  ctx.font = '500 21px ' + MONO; ctx.fillStyle = C.dim;
+  ctx.textAlign = 'left'; ctx.fillText(TU.scale0, PAD, 600);
+  ctx.textAlign = 'center'; ctx.fillText(TU.scale50, MID, 600);
+  ctx.textAlign = 'right'; ctx.fillText(TU.scale100, RIGHT, 600);
+  ctx.textAlign = 'left';
+
+  /* archetype pill */
+  var arch = r.archetype;
+  fitFontSize(ctx, arch.label, '800', SANS, 42, 28, RIGHT - PAD - 60);
+  var aw = ctx.measureText(arch.label).width;
+  var pillY = 632, pillH = 76, pillW = Math.min(RIGHT - PAD, aw + 64);
+  rr(ctx, PAD, pillY, pillW, pillH, 38);
+  ctx.fillStyle = 'rgba(168,209,255,0.08)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(168,209,255,0.34)'; ctx.lineWidth = 2;
+  rr(ctx, PAD, pillY, pillW, pillH, 38); ctx.stroke();
+  ctx.fillStyle = C.accent; ctx.textBaseline = 'middle';
+  ctx.fillText(arch.label, PAD + 32, pillY + pillH / 2 + 2);
+  ctx.textBaseline = 'alphabetic';
+
+  /* archetype desc */
+  ctx.font = '400 30px ' + SANS; ctx.fillStyle = C.muted;
+  var dw = wrapLines(ctx, arch.desc, RIGHT - PAD, 2);
+  var y = 766;
+  dw.lines.forEach(function(l){ ctx.fillText(l, PAD, y); y += 40; });
+  var dy1 = y + 14; dashed(dy1);
+
+  /* quote */
+  y = dy1 + 52;
+  ctx.font = '500 24px ' + MONO; ctx.fillStyle = C.dim; setTracking(ctx, 2);
+  ctx.fillText(TU.quoteCap, PAD, y);
+  setTracking(ctx, 0);
+
+  ctx.font = '600 40px ' + SANS; ctx.fillStyle = C.ink;
+  var qw = wrapLines(ctx, '“' + r.quote, RIGHT - PAD, 3);
+  var qLines = qw.lines.slice();
+  if (qLines.length) qLines[qLines.length - 1] = qLines[qLines.length - 1] + '”';
+  var qy = y + 60;
+  qLines.forEach(function(l){ ctx.fillText(l, PAD, qy); qy += 54; });
+  var dy2 = qy + 12; dashed(dy2);
+
+  /* 4 sub-metrics */
+  var labels = TU.metricLabels;
+  var mTop = dy2 + 36;
+  METRIC_KEYS.forEach(function(key, idx){
+    var v = r.metrics[key];
+    var ry = mTop + idx * 70;
+    ctx.textAlign = 'left'; ctx.font = '500 30px ' + SANS; ctx.fillStyle = '#B9C2CF';
+    ctx.fillText(labels[idx], PAD, ry + 28);
+    ctx.textAlign = 'right'; ctx.font = '700 36px ' + MONO; ctx.fillStyle = C.ink;
+    ctx.fillText(String(v), RIGHT, ry + 28);
+    ctx.textAlign = 'left';
+    rr(ctx, PAD, ry + 40, RIGHT - PAD, 12, 6); ctx.fillStyle = '#1E232B'; ctx.fill();
+    var wv = Math.max(10, (RIGHT - PAD) * v / 100);
+    rr(ctx, PAD, ry + 40, wv, 12, 6); ctx.fillStyle = C.accent; ctx.fill();
+  });
+  var mBottom = mTop + 3 * 70 + 40 + 12;
+  var dy3 = mBottom + 38; dashed(dy3);
+
+  /* regret forecast (emphasized single line) */
+  var regretText = TU.regretPlain.replace('{n}', String(r.regretChance));
+  fitFontSize(ctx, regretText, '600', SANS, 30, 22, RIGHT - PAD);
+  ctx.fillStyle = C.accent;
+  ctx.fillText(regretText, PAD, dy3 + 46);
+
+  /* one-line verdict */
+  ctx.font = '500 22px ' + MONO; ctx.fillStyle = C.accent; setTracking(ctx, 3);
+  ctx.fillText(TU.verdictKicker, PAD, dy3 + 92);
+  setTracking(ctx, 0);
+  ctx.font = '700 36px ' + SANS;
+  var vw = wrapLines(ctx, r.verdict, RIGHT - PAD - 34, 2);
+  var vTop = dy3 + 112;
+  var vH = vw.lines.length * 50;
+  rr(ctx, PAD, vTop, 6, vH, 3); ctx.fillStyle = C.accent; ctx.fill();
+  ctx.fillStyle = C.ink;
+  vw.lines.forEach(function(l, li){ ctx.fillText(l, PAD + 32, dy3 + 148 + li * 50); });
+
+  /* footer */
+  dashed(1736);
+  drawBarcode(ctx, PAD, 1768, 250, 44, r.seed);
+  ctx.textAlign = 'right';
+  ctx.font = '500 24px ' + MONO; ctx.fillStyle = C.muted;
+  ctx.fillText(TU.trackKicker, RIGHT, 1788);
+  ctx.font = '700 30px ' + SANS; ctx.fillStyle = C.accent;
+  ctx.fillText(TU.footerCredit, RIGHT, 1830);
+  ctx.textAlign = 'left';
+
+  return canvas;
+}
+
+/* =====================================================================
+   UI CONTROLLER
+   ===================================================================== */
+var $ = function(id){ return document.getElementById(id); };
+
+var viewInput = $('viewInput'), viewResult = $('viewResult');
+var msgEl = $('msg'), charCountEl = $('charCount');
+var sampleRow = $('sampleRow'), elapsedRow = $('elapsedRow');
+var errorMsg = $('errorMsg'), analyzeBtn = $('analyzeBtn');
+var backBtn = $('backBtn'), saveBtn = $('saveBtn'), copyBtn = $('copyBtn'), retryBtn = $('retryBtn'), toastEl = $('toast');
+var scoreNum = $('scoreNum'), scoreMeter = $('scoreMeter'), tierBadge = $('tierBadge'), pctBadge = $('pctBadge');
+var archLabel = $('archLabel'), archDesc = $('archDesc'), quoteBox = $('quoteBox');
+var diagLines = $('diagLines'), metricsBox = $('metricsBox'), verdictText = $('verdictText'), regretLine = $('regretLine');
+var receiptNoEl = $('receiptNo'), receiptDateEl = $('receiptDate');
+var audio = $('previewAudio'), playBtn = $('playBtn'), trackFill = $('trackFill'), trackTime = $('trackTime');
+var langToggle = $('langToggle');
+
+var currentLang = 'ko';
+var elapsedKey = null;
+var currentResult = null, currentMeta = null;
+var toastTimer = null;
+
+function detectLang(){
+  var nav = '';
+  try {
+    nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  } catch (e) { nav = ''; }
+  return /^ko\b/i.test(nav) || /^ko[-_]/i.test(nav) ? 'ko' : 'en';
+}
+function T(){ return UI[currentLang]; }
+
+function pad2(n){ return String(n).padStart(2, '0'); }
+function fmtDate(d){
+  return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+
+/* --- static scaffolding --- */
+(function initStatic(){
+  for (var i = 0; i < 24; i++) {
+    var cell = document.createElement('span');
+    cell.className = 'cell';
+    scoreMeter.appendChild(cell);
+  }
+})();
+
+function buildSampleChips(){
+  sampleRow.textContent = '';
+  LANG_DATA[currentLang].samples.forEach(function(s){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip sample-chip'; b.dataset.text = s; b.textContent = s;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function(){
+      msgEl.value = s;
+      syncCharCount();
+      syncSampleActive();
+      hideError();
+      msgEl.focus({ preventScroll: true });
+    });
+    sampleRow.appendChild(b);
+  });
+  sampleRow.setAttribute('aria-label', T().ariaSamples);
+  syncSampleActive();
+}
+
+function buildElapsedChips(){
+  elapsedRow.textContent = '';
+  ELAPSED_ORDER.forEach(function(key){
+    var e = LANG_DATA[currentLang].elapsed[key];
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip elapsed-chip'; b.dataset.key = key; b.textContent = e.label;
+    b.setAttribute('aria-pressed', String(elapsedKey === key));
+    b.addEventListener('click', function(){
+      elapsedKey = (elapsedKey === key) ? null : key;
+      Array.prototype.forEach.call(elapsedRow.children, function(c){
+        c.setAttribute('aria-pressed', String(c.dataset.key === elapsedKey));
+      });
+    });
+    elapsedRow.appendChild(b);
+  });
+  elapsedRow.setAttribute('aria-label', T().ariaElapsed);
+}
+
+function syncCharCount(){ charCountEl.textContent = String(msgEl.value.length); }
+function syncSampleActive(){
+  Array.prototype.forEach.call(sampleRow.children, function(c){
+    var on = (c.dataset.text === msgEl.value.trim());
+    c.classList.toggle('active', on);
+    c.setAttribute('aria-pressed', String(on));
+  });
+}
+function hideError(){ errorMsg.hidden = true; errorMsg.textContent = ''; }
+function showError(s){ errorMsg.textContent = s; errorMsg.hidden = false; }
+
+function applyStaticLang(){
+  var t = T();
+  document.documentElement.lang = currentLang;
+  document.title = t.docTitle;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
+    var key = el.getAttribute('data-i18n');
+    if (t[key] != null) el.textContent = t[key];
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function(el){
+    var key = el.getAttribute('data-i18n-html');
+    if (t[key] != null) el.innerHTML = t[key];
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-placeholder]'), function(el){
+    var key = el.getAttribute('data-i18n-placeholder');
+    if (t[key] != null) el.setAttribute('placeholder', t[key]);
+  });
+  langToggle.setAttribute('aria-label', t.ariaLang);
+  var trackBar = document.querySelector('.track-bar');
+  if (trackBar) trackBar.setAttribute('aria-label', t.ariaTrack);
+  playBtn.setAttribute('aria-label', audio.paused ? t.playLabel : t.pauseLabel);
+  Array.prototype.forEach.call(langToggle.children, function(b){
+    var on = b.dataset.lang === currentLang;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+
+function setLanguage(lang){
+  if (lang !== 'ko' && lang !== 'en') lang = 'ko';
+  if (lang === currentLang && sampleRow.children.length) return;
+  currentLang = lang;
+  clearTimeout(toastTimer);
+  toastEl.classList.remove('show');
+  toastEl.textContent = '';
+  applyStaticLang();
+  buildSampleChips();
+  buildElapsedChips();
+  hideError();
+  if (currentResult && !viewResult.hidden) {
+    var r = analyzeMessage(msgEl.value, elapsedKey, currentLang);
+    if (r) showResult(r, true);
+  }
+}
+
+langToggle.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('.lang-btn') : null;
+  if (!btn) return;
+  setLanguage(btn.dataset.lang);
+});
+
+msgEl.addEventListener('input', function(){ syncCharCount(); syncSampleActive(); hideError(); });
+msgEl.addEventListener('keydown', function(e){
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runAnalyze(); }
+});
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3400);
+}
+
+/* --- analyze + render --- */
+function paintMeterCells(val){
+  var cells = scoreMeter.children;
+  var filled = Math.round(val / 100 * cells.length);
+  for (var i = 0; i < cells.length; i++) cells[i].classList.toggle('on', i < filled);
+}
+
+function animateScore(target){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { scoreNum.textContent = String(target); paintMeterCells(target); return; }
+  var t0 = performance.now(), dur = 760;
+  function frame(now){
+    var p = Math.min(1, (now - t0) / dur);
+    var e = 1 - Math.pow(1 - p, 3);
+    var cur = Math.round(target * e);
+    scoreNum.textContent = String(cur);
+    paintMeterCells(cur);
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function renderMetricRows(){
+  var labels = T().metricLabels;
+  metricsBox.textContent = '';
+  METRIC_KEYS.forEach(function(key, i){
+    var row = document.createElement('div');
+    row.className = 'metric';
+    var head = document.createElement('div');
+    head.className = 'metric-head';
+    var lab = document.createElement('span');
+    lab.className = 'metric-label'; lab.textContent = labels[i];
+    var val = document.createElement('span');
+    val.className = 'metric-val'; val.id = 'val_' + key; val.textContent = '0';
+    head.appendChild(lab); head.appendChild(val);
+    var track = document.createElement('div');
+    track.className = 'metric-track';
+    var fill = document.createElement('span');
+    fill.className = 'metric-fill'; fill.id = 'fill_' + key;
+    track.appendChild(fill);
+    row.appendChild(head); row.appendChild(track);
+    metricsBox.appendChild(row);
+  });
+}
+
+function runAnalyze(){
+  var r = analyzeMessage(msgEl.value, elapsedKey, currentLang);
+  if (!r) {
+    showError(msgEl.value.trim() ? T().errorPunct : T().errorEmpty);
+    msgEl.focus();
+    return;
+  }
+  hideError();
+  showResult(r, false);
+}
+
+function showResult(r, instant){
+  var t = T();
+  currentResult = r;
+  currentMeta = {
+    receiptNo: String((r.seed % 9000) + 1000),
+    dateStr: fmtDate(new Date())
+  };
+
+  receiptNoEl.textContent = currentMeta.receiptNo;
+  receiptDateEl.textContent = currentMeta.dateStr;
+  tierBadge.textContent = r.tier;
+  pctBadge.textContent = t.percentile.replace('{p}', r.percentile.toFixed(1));
+  archLabel.textContent = r.archetype.label;
+  archDesc.textContent = r.archetype.desc;
+  quoteBox.textContent = '“' + r.quote + '”';
+  verdictText.textContent = r.verdict;
+  regretLine.innerHTML = t.regretHtml.replace('{n}', String(r.regretChance));
+
+  diagLines.textContent = '';
+  r.lines.forEach(function(s){
+    var li = document.createElement('li');
+    li.textContent = s;
+    diagLines.appendChild(li);
+  });
+
+  renderMetricRows();
+  scoreNum.textContent = '0';
+  paintMeterCells(0);
+  METRIC_KEYS.forEach(function(k){
+    $('val_' + k).textContent = String(r.metrics[k]);
+    $('fill_' + k).style.width = '0%';
+  });
+
+  viewInput.hidden = true;
+  viewResult.hidden = false;
+  window.scrollTo(0, 0);
+
+  if (instant) {
+    scoreNum.textContent = String(r.total);
+    paintMeterCells(r.total);
+    METRIC_KEYS.forEach(function(k){ $('fill_' + k).style.width = r.metrics[k] + '%'; });
+  } else {
+    requestAnimationFrame(function(){
+      METRIC_KEYS.forEach(function(k){ $('fill_' + k).style.width = r.metrics[k] + '%'; });
+      animateScore(r.total);
+    });
+  }
+}
+
+analyzeBtn.addEventListener('click', runAnalyze);
+backBtn.addEventListener('click', function(){
+  viewResult.hidden = true;
+  viewInput.hidden = false;
+  window.scrollTo(0, 0);
+  msgEl.focus({ preventScroll: true });
+});
+retryBtn.addEventListener('click', function(){
+  msgEl.value = '';
+  elapsedKey = null;
+  syncCharCount();
+  syncSampleActive();
+  Array.prototype.forEach.call(elapsedRow.children, function(c){ c.setAttribute('aria-pressed', 'false'); });
+  hideError();
+  viewResult.hidden = true;
+  viewInput.hidden = false;
+  window.scrollTo(0, 0);
+  msgEl.focus({ preventScroll: true });
+});
+
+/* --- PNG export --- */
+function exportReceipt(){
+  if (!currentResult) return;
+  var canvas = renderReceiptCanvas(currentResult, currentMeta);
+  var name = (currentResult.lang === 'en' ? 'lingering_receipt_' : '이별미련_') + currentResult.total + '_' + currentResult.archetypeKey + '.png';
+  function trigger(blob){
+    if (!blob) { showToast(T().toastSaveFail); return; }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    showToast(T().toastSaved);
+  }
+  if (canvas.toBlob) {
+    canvas.toBlob(function(blob){ trigger(blob); }, 'image/png');
+  } else {
+    trigger(null);
+  }
+}
+saveBtn.addEventListener('click', exportReceipt);
+
+/* --- text summary copy --- */
+function buildSummary(r, meta){
+  var t = T();
+  var dash = '─'.repeat(18);
+  return [
+    t.shareHead.replace('{no}', meta.receiptNo),
+    dash,
+    '“' + r.quote + '”',
+    '',
+    t.shareScore.replace('{total}', String(r.total)).replace('{tier}', r.tier),
+    '   ' + t.percentile.replace('{p}', r.percentile.toFixed(1)),
+    t.shareType.replace('{v}', r.archetype.label),
+    '',
+    t.shareMetrics.replace('{e}', r.metrics.expect).replace('{r}', r.metrics.regret).replace('{g}', r.metrics.guard).replace('{n}', r.metrics.night),
+    '',
+    t.shareVerdict.replace('{v}', r.verdict),
+    t.regretPlain.replace('{n}', String(r.regretChance)),
+    '',
+    t.shareTrack,
+    SPOTIFY_URL
+  ].join('\n');
+}
+
+function copySummary(){
+  if (!currentResult) return;
+  var text = buildSummary(currentResult, currentMeta);
+  function fallbackCopy(){
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch (e) { ok = false; }
+    showToast(ok ? T().toastCopied : T().toastCopyFail);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function(){
+      showToast(T().toastCopied);
+    }).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+}
+copyBtn.addEventListener('click', copySummary);
+
+/* --- audio preview --- */
+function fmtTime(t){
+  if (!isFinite(t) || t < 0) t = 0;
+  var m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return m + ':' + pad2(s);
+}
+function audioDuration(){
+  return (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : 10;
+}
+function syncAudioTime(){
+  var d = audioDuration();
+  trackTime.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(d);
+  trackFill.style.width = Math.min(100, (audio.currentTime / d) * 100) + '%';
+}
+playBtn.addEventListener('click', function(){
+  if (audio.paused) {
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){ showToast(T().toastAudioFail); });
+  } else {
+    audio.pause();
+  }
+});
+audio.addEventListener('play', function(){
+  playBtn.classList.add('is-playing');
+  playBtn.setAttribute('aria-pressed', 'true');
+  playBtn.setAttribute('aria-label', T().pauseLabel);
+});
+audio.addEventListener('pause', function(){
+  playBtn.classList.remove('is-playing');
+  playBtn.setAttribute('aria-pressed', 'false');
+  playBtn.setAttribute('aria-label', T().playLabel);
+});
+audio.addEventListener('timeupdate', syncAudioTime);
+audio.addEventListener('loadedmetadata', syncAudioTime);
+audio.addEventListener('durationchange', syncAudioTime);
+audio.addEventListener('ended', function(){ try { audio.currentTime = 0; } catch (e) {} syncAudioTime(); });
+$('trackProgressHit').addEventListener('click', function(e){
+  var rect = e.currentTarget.getBoundingClientRect();
+  var ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+  try { audio.currentTime = ratio * audioDuration(); } catch (err) {}
+  syncAudioTime();
+});
+
+/* --- ad slot (bottom of page only, never inside the receipt PNG) --- */
+function initAdSlot(){
+  var slot = document.getElementById('adSlot');
+  if (!slot) return;
+  var provider = String(AD_CONFIG.provider || '').toLowerCase();
+  if ((provider !== 'adsense' && provider !== 'adfit') || !AD_CONFIG.clientId) {
+    slot.hidden = true;
+    slot.classList.remove('is-on');
+    slot.textContent = '';
+    return;
+  }
+  slot.hidden = false;
+  slot.classList.add('is-on');
+  slot.textContent = '';
+  var label = document.createElement('div');
+  label.className = 'ad-label';
+  label.textContent = 'AD';
+  slot.appendChild(label);
+
+  if (provider === 'adsense') {
+    var ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.style.display = 'block';
+    ins.setAttribute('data-ad-client', AD_CONFIG.clientId);
+    ins.setAttribute('data-ad-slot', String(AD_CONFIG.slotId || ''));
+    ins.setAttribute('data-ad-format', 'auto');
+    ins.setAttribute('data-full-width-responsive', 'true');
+    slot.appendChild(ins);
+    if (!document.querySelector('script[data-adsense-loader]')) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.setAttribute('data-adsense-loader', '1');
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(AD_CONFIG.clientId);
+      document.head.appendChild(s);
+    }
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  } else if (provider === 'adfit') {
+    var ins2 = document.createElement('ins');
+    ins2.className = 'kakao_ad_area';
+    ins2.style.display = 'none';
+    ins2.setAttribute('data-ad-unit', AD_CONFIG.clientId);
+    ins2.setAttribute('data-ad-width', '320');
+    ins2.setAttribute('data-ad-height', '50');
+    slot.appendChild(ins2);
+    if (!document.querySelector('script[data-adfit-loader]')) {
+      var s2 = document.createElement('script');
+      s2.async = true;
+      s2.setAttribute('data-adfit-loader', '1');
+      s2.src = 'https://t1.kakaocdn.net/kas/static/ba.min.js';
+      document.head.appendChild(s2);
+    }
+  }
+}
+
+/* --- boot --- */
+currentLang = detectLang();
+applyStaticLang();
+buildSampleChips();
+buildElapsedChips();
+syncCharCount();
+syncAudioTime();
+initAdSlot();
+
+/* QA / debug hook */
+window.__lingering = {
+  analyzeMessage: analyzeMessage,
+  renderReceiptCanvas: renderReceiptCanvas,
+  buildSummary: buildSummary,
+  LANG_DATA: LANG_DATA,
+  ELAPSED_ORDER: ELAPSED_ORDER,
+  getLang: function(){ return currentLang; },
+  setLanguage: setLanguage,
+  getResult: function(){ return currentResult; },
+  getMeta: function(){ return currentMeta; },
+  AD_CONFIG: AD_CONFIG,
+  initAdSlot: initAdSlot
+};
+
+})();
+</script>
+</body>
+</html>
