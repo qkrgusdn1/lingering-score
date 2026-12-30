@@ -2,8 +2,9 @@
 
 **2027년에 보내면 안 되는 그 말** — 결국 못 보낸 한 줄을 영수증처럼 숫자로 읽어 주는 정적 웹툴.
 
-- 라이브: https://qkrgusdn1.github.io/lingering-score/
+- 라이브: https://lingering-score.netlify.app/
 - 100% 브라우저 로컬 처리 · 서버 0 · API 키 0 · 추적 0
+- `main` 브랜치에 푸시하면 Netlify가 자동으로 다시 배포합니다.
 - 한국어(KR) / English(EN) — 브라우저 언어 자동 감지 + 헤더 토글
 
 ## 무엇을 해 주나요
