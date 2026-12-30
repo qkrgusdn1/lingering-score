@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027년에 보내면 안 되는 그 말 · 이별 미련 수치 판독기</title>
-<meta name="description" content="2027년에 보내면 안 되는 그 말. 결국 못 보낸 한 줄을 숫자로 읽어 주는 오프라인 판독기. 미련 지수, 미련 상위 %, 내일 아침 후회 확률을 영수증처럼 뽑아 드려요.">
-<meta name="theme-color" content="#0B0D10">
+<meta name="description" content="2027년에 보내면 안 되는 그 말. 결국 못 보낸 한 줄을 숫자로 읽어 주는 오프라인 판독기. 미련 온도, 미련 상위 %, 내일 아침 후회 확률을 영수증처럼 뽑아 드려요.">
+<meta name="theme-color" content="#141413">
 <link rel="canonical" href="https://lingering-score.netlify.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Crect x='18' y='18' width='28' height='28' rx='6' fill='%23A8D1FF'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Crect x='16' y='13' width='32' height='34' fill='%23F7F4EE'/%3E%3Crect x='16' y='45' width='32' height='6' fill='%23C82820'/%3E%3C/svg%3E">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lingering Score">
 <meta property="og:title" content="2027년에 보내면 안 되는 그 말 | Lingering Score">
-<meta property="og:description" content="결국 못 보낸 그 말, 보내기 전에 미련 수치부터 확인하세요. (KR/EN · 서버 저장 0%)">
+<meta property="og:description" content="결국 못 보낸 그 말, 보내기 전에 미련 온도부터 확인하세요. (KR/EN · 서버 저장 0%)">
 <meta property="og:url" content="https://lingering-score.netlify.app/">
 <meta property="og:image" content="https://lingering-score.netlify.app/og_image.png">
 <meta property="og:image:type" content="image/png">
@@ -24,23 +24,26 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027년에 보내면 안 되는 그 말 | Lingering Score">
-<meta name="twitter:description" content="결국 못 보낸 그 말, 보내기 전에 미련 수치부터 확인하세요. (KR/EN · 서버 저장 0%)">
+<meta name="twitter:description" content="결국 못 보낸 그 말, 보내기 전에 미련 온도부터 확인하세요. (KR/EN · 서버 저장 0%)">
 <meta name="twitter:image" content="https://lingering-score.netlify.app/og_image.png">
 <meta name="twitter:image:alt" content="2027년에 보내면 안 되는 그 말 — MOKIV · 잘 가 (Feat. Yyul)">
 <style>
 :root{
-  --bg:#0B0D10;
-  --surface:#13161B;
-  --surface-2:#101317;
-  --field:#0E1115;
-  --line:#232830;
-  --line-soft:#1C2129;
-  --ink:#ECEEF2;
-  --muted:#8D96A5;
-  --dim:#5E6775;
-  --accent:#A8D1FF;
-  --accent-soft:rgba(168,209,255,.07);
-  --accent-border:rgba(168,209,255,.34);
+  --bg:#141413;
+  --paper:#F7F4EE;
+  --paper-2:#EFEAE0;
+  --paper-3:#E7E1D5;
+  --ink:#111110;
+  --ink-2:#4A463F;
+  --ink-3:#7C766B;
+  --ink-4:#A29B8E;
+  --line:rgba(17,17,16,.17);
+  --line-2:rgba(17,17,16,.09);
+  --red:#C82820;
+  --red-hi:#E03A2E;
+  --cream:#F4EFE4;
+  --cream-2:rgba(244,239,228,.7);
+  --cream-3:rgba(244,239,228,.42);
   --font-sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
   --font-mono:"JetBrains Mono","SF Mono","IBM Plex Mono","Noto Sans Mono CJK KR",ui-monospace,Menlo,Consolas,monospace;
 }
@@ -50,10 +53,8 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
   min-height:100vh;
-  background-color:var(--bg);
-  background-image:radial-gradient(rgba(236,238,242,.05) 1px, transparent 1.2px);
-  background-size:22px 22px;
-  color:var(--ink);
+  background:var(--bg);
+  color:var(--cream);
   font-family:var(--font-sans);
   line-height:1.5;
   -webkit-font-smoothing:antialiased;
@@ -64,263 +65,309 @@ a{color:inherit}
 .mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 
 .shell{
+  position:relative;
   width:100%;
   max-width:480px;
   margin:0 auto;
-  padding:18px 16px 96px;
+  padding:16px 16px 170px;
 }
 
 /* ---------- top bar ---------- */
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:4px 2px 22px;
-}
-.brand{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;letter-spacing:-.02em;min-width:0}
-.brand-mark{width:10px;height:10px;border-radius:2px;background:var(--accent);flex:none}
-.lang-toggle{
-  display:inline-flex;align-items:center;gap:2px;padding:2px;flex:none;
-  border:1px solid var(--line);border-radius:999px;background:var(--surface);
-}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 26px}
+.brand{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--cream);min-width:0}
+.brand-mark{width:9px;height:9px;background:var(--red-hi);flex:none}
+.lang-toggle{display:inline-flex;flex:none;border:1px solid rgba(244,239,228,.34)}
 .lang-btn{
   appearance:none;-webkit-appearance:none;border:0;background:transparent;
-  color:var(--dim);font-family:var(--font-mono);font-size:10.5px;font-weight:600;
-  letter-spacing:.08em;line-height:1.4;padding:6px 11px;border-radius:999px;cursor:pointer;
-  transition:color .15s, background .15s;
+  color:rgba(244,239,228,.55);font-family:var(--font-mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;line-height:1.4;padding:6px 11px;cursor:pointer;
 }
-.lang-btn:hover{color:var(--muted)}
-.lang-btn.active{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-border)}
-.lang-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lang-btn + .lang-btn{border-left:1px solid rgba(244,239,228,.34)}
+.lang-btn:hover{color:var(--cream)}
+.lang-btn.active{background:var(--cream);color:var(--ink)}
+.lang-btn:focus-visible{outline:2px solid var(--red-hi);outline-offset:2px}
 
 /* ---------- intro ---------- */
-.intro{padding:2px 2px 20px}
-.eyebrow{
-  margin:0 0 12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;color:var(--accent);
-}
+.intro{padding:2px 2px 22px}
+.eyebrow{margin:0 0 14px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.22em;color:var(--cream-2)}
 .intro h1{
-  margin:0 0 12px;
-  font-size:clamp(27px, 8.2vw, 35px);
-  line-height:1.22;letter-spacing:-.035em;font-weight:800;
-  word-break:keep-all;
+  margin:0 0 14px;
+  font-size:clamp(31px, 9.2vw, 41px);
+  line-height:1.13;letter-spacing:-.045em;font-weight:900;
+  color:var(--cream);word-break:keep-all;
 }
-.intro h1 .hl{color:var(--accent)}
-.lede{margin:0;color:var(--muted);font-size:14px;line-height:1.62;letter-spacing:-.01em;word-break:keep-all}
-html[lang="en"] .intro h1{letter-spacing:-.03em}
-html[lang="en"] .lede{word-break:normal}
+.intro h1 .hl{color:var(--red-hi)}
+.lede{margin:0;color:var(--cream-2);font-size:13.5px;line-height:1.65;letter-spacing:-.012em;word-break:keep-all}
+html[lang="en"] .lede{word-break:normal;letter-spacing:-.005em}
 
-/* ---------- cards ---------- */
-.card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:18px;
+/* ---------- paper receipt ---------- */
+.ticket{position:relative;filter:drop-shadow(0 18px 24px rgba(0,0,0,.36))}
+.paper{
+  position:relative;
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:2px 2px 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
 }
-.input-card{padding:18px 16px 16px}
-.field-label{
-  display:flex;align-items:center;gap:8px;
-  font-size:13px;font-weight:700;letter-spacing:-.01em;color:#C9D0DB;
+.tear{
+  height:13px;margin-top:-1px;background:var(--paper);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100% repeat-x;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100% repeat-x;
 }
-.field-label .idx{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent);font-weight:600}
-.idx-inline{color:var(--accent);font-size:10.5px;margin-right:7px}
+.paper-pad{padding:18px 18px 22px}
+
+.rc-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding-bottom:11px;border-bottom:1px solid var(--line);
+  font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--ink-3);
+}
+.rc-head .r{white-space:nowrap;text-align:right}
+
+/* ---------- input card ---------- */
+.input-card{padding:16px 18px 22px}
+.field-label{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.field-label .idx{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--red)}
 textarea{
-  display:block;width:100%;min-height:92px;margin-top:10px;padding:12px 13px;
-  background:var(--field);border:1px solid var(--line);border-radius:12px;
-  font-size:16px;line-height:1.56;letter-spacing:-.01em;color:var(--ink);
+  display:block;width:100%;min-height:96px;margin-top:9px;padding:12px 13px;
+  background:#FCFAF5;border:1px solid rgba(17,17,16,.3);border-radius:2px;
+  font-size:16.5px;font-weight:600;line-height:1.56;letter-spacing:-.012em;color:var(--ink);
   resize:none;outline:none;
-  transition:border-color .15s, box-shadow .15s;
+  transition:border-color .12s, box-shadow .12s;
 }
-textarea::placeholder{color:#566070}
-textarea:focus{border-color:rgba(168,209,255,.55);box-shadow:0 0 0 3px rgba(168,209,255,.10)}
-.field-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:11px;color:var(--dim);line-height:1.45}
-.field-meta .mono{font-size:11px;color:var(--muted);flex:none}
+textarea::placeholder{color:var(--ink-4);font-weight:500}
+textarea:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.field-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:11px;color:var(--ink-3);line-height:1.45}
+.field-meta .mono{font-size:11px;color:var(--ink-3);flex:none}
 
-.mini-cap{
-  margin:12px 0 0;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--dim);
-}
+.mini-cap{margin:14px 0 0;font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--ink-3)}
 .sample-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{
   appearance:none;-webkit-appearance:none;
-  max-width:100%;padding:7px 11px;border-radius:999px;
-  background:transparent;border:1px solid var(--line);color:#B3BCC9;
-  font-size:12px;line-height:1.35;letter-spacing:-.01em;text-align:left;cursor:pointer;
-  transition:border-color .15s, color .15s, background .15s;
+  max-width:100%;padding:6px 10px;border-radius:2px;
+  background:transparent;border:1px solid rgba(17,17,16,.28);color:var(--ink-2);
+  font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:-.01em;text-align:left;cursor:pointer;
+  transition:background .12s, color .12s, border-color .12s;
+  -webkit-tap-highlight-color:transparent;
 }
-.chip:hover{border-color:#323A47;color:var(--ink)}
-.chip.active{
-  border-color:rgba(168,209,255,.55);color:var(--accent);background:var(--accent-soft);
-}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip.elapsed-chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--paper)}
 .chip:focus-visible, .btn:focus-visible, .text-btn:focus-visible, .play-btn:focus-visible, .mini-link:focus-visible{
-  outline:2px solid var(--accent);outline-offset:2px;
+  outline:2px solid var(--red);outline-offset:2px;
 }
+html[lang="en"] .chip{letter-spacing:0}
 
-.dashed{border:0;border-top:1px dashed var(--line);margin:16px 0 14px;height:0}
+.dashed{border:0;border-top:1px dashed rgba(17,17,16,.26);margin:16px 0 14px;height:0}
 .elapsed-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.elapsed-head .label{font-size:13px;font-weight:700;letter-spacing:-.01em;color:#C9D0DB}
-.elapsed-head .hint{font-size:11px;color:var(--dim);white-space:nowrap}
+.elapsed-head .label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.idx-inline{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.elapsed-head .hint{font-size:11px;color:var(--ink-3);white-space:nowrap}
 .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 
 .btn{
   display:flex;align-items:center;justify-content:center;gap:8px;
-  width:100%;min-height:50px;padding:0 16px;border-radius:12px;
+  width:100%;min-height:52px;padding:0 16px;border-radius:2px;
   border:1px solid transparent;background:none;cursor:pointer;
-  font-size:15px;font-weight:700;letter-spacing:-.01em;text-decoration:none;
-  transition:background .15s, border-color .15s, color .15s, transform .08s;
+  font-size:15.5px;font-weight:800;letter-spacing:-.015em;text-decoration:none;
+  transition:background .12s, border-color .12s, color .12s, transform .06s;
   -webkit-tap-highlight-color:transparent;
 }
 .btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--ink);color:#0B0D10;margin-top:16px}
-.btn.primary:hover{background:#FFFFFF}
-.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:#38404D;background:#151920}
-.btn.small{width:auto;min-height:38px;padding:0 13px;border-radius:10px;font-size:12.5px;font-weight:600}
-.btn.accent-outline{
-  border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft);
-}
-.btn.accent-outline:hover{background:rgba(168,209,255,.13)}
-.error{margin:10px 2px 0;font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:-.01em}
+.btn.primary{background:var(--red);border-color:var(--red);color:#FFF9F2;margin-top:18px}
+.btn.primary:hover{background:#B3221B}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.ink:hover{background:#000}
+.btn.ghost{background:transparent;border:1px solid rgba(244,239,228,.36);color:var(--cream)}
+.btn.ghost:hover{border-color:var(--cream);background:rgba(244,239,228,.06)}
+.btn.small{width:auto;min-height:36px;padding:0 12px;font-size:12px;font-weight:700}
+.btn.accent-outline{border:1px solid var(--ink);color:var(--ink);background:transparent}
+.btn.accent-outline:hover{background:var(--ink);color:var(--paper)}
+.error{margin:10px 2px 0;font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:-.01em}
 
 /* ---------- trust badge ---------- */
 .trust-badge{
-  display:flex;align-items:center;gap:8px;
-  margin:14px 2px 0;padding:10px 12px;
-  border:1px solid var(--line);border-radius:12px;background:rgba(19,22,27,.72);
-  font-size:11.5px;line-height:1.45;letter-spacing:-.01em;color:var(--muted);
+  display:flex;align-items:center;gap:9px;
+  margin:16px 2px 0;padding:11px 12px;
+  border:1px solid rgba(244,239,228,.24);border-radius:2px;background:transparent;
+  font-size:11.5px;line-height:1.45;letter-spacing:-.01em;color:var(--cream-2);
 }
-.trust-badge .dot{
-  width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;
-  box-shadow:0 0 0 3px rgba(168,209,255,.14);
-}
-.trust-badge strong{color:var(--accent);font-weight:700;white-space:nowrap;flex:none}
+html[lang="en"] .trust-badge{letter-spacing:0}
+.trust-badge .dot{width:6px;height:6px;background:var(--red-hi);flex:none}
+.trust-badge strong{color:var(--cream);font-weight:800;white-space:nowrap;flex:none}
 .trust-badge span.t{min-width:0}
-.footnote{margin:16px 4px 0;font-size:11px;line-height:1.65;color:var(--dim);text-align:center;word-break:keep-all}
+.footnote{margin:16px 4px 0;font-size:11px;line-height:1.65;color:var(--cream-3);text-align:center;word-break:keep-all}
 html[lang="en"] .footnote{word-break:normal}
 
-/* ---------- result ---------- */
-.result-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 12px}
+/* ---------- result view ---------- */
+.result-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 14px}
 .text-btn{
-  appearance:none;background:none;border:0;padding:8px 2px;cursor:pointer;
-  font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;
+  appearance:none;background:none;border:0;padding:6px 0;cursor:pointer;
+  font-size:12.5px;font-weight:700;color:var(--cream-2);letter-spacing:-.01em;
 }
-.text-btn:hover{color:var(--ink)}
-.receipt-no{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim)}
+.text-btn:hover{color:var(--cream)}
+.receipt-no{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--cream-3)}
 
-.receipt{padding:16px 16px 18px;border-radius:18px}
-.receipt-head{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding-bottom:12px;border-bottom:1px solid var(--line);
-  font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--dim);
-}
-.receipt-head .r{white-space:nowrap}
-.score-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px}
-.score-cap{
-  margin:0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted);
-}
-.pct{font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--accent);white-space:nowrap}
-.score-line{display:flex;align-items:baseline;gap:8px;margin-top:2px}
-.score-num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:72px;font-weight:700;line-height:1.08;letter-spacing:-.05em}
-.score-max{font-family:var(--font-mono);font-size:13px;color:var(--dim);letter-spacing:.02em}
-.tier{
-  margin-left:auto;align-self:center;
-  padding:4px 10px;border-radius:999px;border:1px solid var(--accent-border);
-  background:var(--accent-soft);color:var(--accent);
-  font-size:11.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
-}
-.meter{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:12px;margin-top:10px}
-.meter .cell{background:#20252D;border-radius:2px;transition:background .25s}
-.meter .cell.on{background:var(--accent)}
-.meter-scale{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;color:var(--dim)}
+.receipt{padding:18px 18px 22px}
 
-.archetype{
-  margin-top:16px;padding:13px 13px 12px;border-radius:12px;
-  border:1px solid rgba(168,209,255,.22);background:rgba(168,209,255,.045);
-}
-.arch-kicker{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;color:var(--accent)}
-.archetype strong{display:block;margin-top:5px;font-size:19px;font-weight:800;letter-spacing:-.025em;line-height:1.3;word-break:keep-all}
-html[lang="en"] .archetype strong{letter-spacing:-.02em;word-break:normal}
-.archetype p{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
-html[lang="en"] .archetype p{word-break:normal;letter-spacing:0}
+.rc-mast{margin:13px 0 0;font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
 
-.quote-cap{margin:16px 0 0;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--dim)}
-.quote{
-  margin:7px 0 0;padding:0;
-  font-size:15px;line-height:1.62;font-weight:500;letter-spacing:-.015em;color:#D8DDE6;
-  overflow-wrap:anywhere;word-break:break-word;
+/* score ring block */
+.score-wrap{position:relative;display:flex;align-items:center;gap:12px;margin-top:14px;padding-bottom:10px}
+.ring-box{position:relative;width:168px;height:168px;flex:none}
+.ring{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-ticks{fill:none;stroke:rgba(17,17,16,.28);stroke-width:5;stroke-dasharray:1.2 6.6}
+.ring-track{fill:none;stroke:rgba(17,17,16,.13);stroke-width:15}
+.ring-fill{fill:none;stroke:var(--red);stroke-width:15;stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;pointer-events:none}
+.ring-cap{font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.14em;color:var(--ink-3)}
+.ring-num{font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:62px;font-weight:900;line-height:1;letter-spacing:-.06em;color:var(--ink);margin-top:2px}
+.ring-max{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);letter-spacing:.06em;margin-top:1px}
+.score-side{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1;padding-bottom:48px}
+.side-kicker{font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.16em;color:var(--ink-3)}
+.pct{margin-top:6px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--red);line-height:1.3}
+.tier{margin-top:5px;font-size:22px;font-weight:900;letter-spacing:-.035em;line-height:1.16;color:var(--ink);word-break:keep-all}
+html[lang="en"] .tier{letter-spacing:-.03em;word-break:normal}
+
+.stamp{
+  position:absolute;right:8px;bottom:-10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:7px 13px 6px;border:2.5px solid currentColor;border-radius:4px;
+  color:var(--red);background:rgba(247,244,238,.78);
+  box-shadow:inset 0 0 0 2px var(--paper), inset 0 0 0 3.5px currentColor;
+  transform:rotate(-8deg);opacity:.9;pointer-events:none;
+  animation:stampIn .26s cubic-bezier(.2,1.45,.4,1) both;
 }
-.diag{list-style:none;margin:14px 0 0;padding:0}
+.stamp.cobalt{color:var(--ink)}
+.stamp-main{font-size:18px;font-weight:900;letter-spacing:.09em;line-height:1.05;white-space:nowrap}
+.stamp-sub{font-family:var(--font-mono);font-size:7px;font-weight:700;letter-spacing:.2em;line-height:1.1}
+html[lang="en"] .stamp-main{letter-spacing:.06em;font-size:15.5px}
+@keyframes stampIn{
+  0%{opacity:0;transform:rotate(-8deg) scale(1.5)}
+  60%{opacity:.95;transform:rotate(-8deg) scale(.96)}
+  100%{opacity:.9;transform:rotate(-8deg) scale(1)}
+}
+
+.rc-rule{border:0;border-top:1px solid var(--line);margin:14px 0 0;height:0}
+.rc-rule.dashed{border-top:1px dashed rgba(17,17,16,.28);margin:16px 0 0}
+
+.arch{margin-top:14px}
+.arch-kicker{display:block;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--red)}
+.arch strong{display:block;margin-top:6px;font-size:25px;font-weight:900;letter-spacing:-.04em;line-height:1.16;color:var(--ink);word-break:keep-all}
+html[lang="en"] .arch strong{letter-spacing:-.03em;word-break:normal;font-size:23px}
+.arch p{margin:8px 0 0;font-size:13.5px;font-weight:500;line-height:1.62;color:var(--ink-2);letter-spacing:-.012em;word-break:keep-all}
+html[lang="en"] .arch p{word-break:normal;letter-spacing:-.005em}
+
+.signals{
+  display:flex;flex-wrap:wrap;gap:4px 0;margin:11px 0 0;
+  font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.02em;line-height:1.5;color:var(--ink-3);
+}
+.signals span{white-space:nowrap}
+.signals span + span::before{content:"·";margin:0 6px;color:var(--ink-4)}
+
+.quote-box{margin-top:14px;padding:11px 12px 12px 13px;background:var(--paper-2);border-left:3px solid var(--red);border-radius:0 2px 2px 0}
+.quote-cap{display:block;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--ink-3)}
+.quote{margin:5px 0 0;padding:0;font-size:16px;font-weight:800;line-height:1.5;letter-spacing:-.022em;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+html[lang="en"] .quote{letter-spacing:-.015em}
+
+.diag{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line-2)}
 .diag li{
-  position:relative;padding-left:15px;margin-top:9px;
-  font-size:13.5px;line-height:1.6;letter-spacing:-.012em;color:#DCE1E8;word-break:keep-all;
+  position:relative;padding:10px 0 10px 21px;border-bottom:1px solid var(--line-2);
+  font-size:13.5px;font-weight:600;line-height:1.62;letter-spacing:-.014em;color:var(--ink-2);word-break:keep-all;
 }
-html[lang="en"] .diag li{word-break:normal;letter-spacing:0}
-.diag li:first-child{margin-top:0}
-.diag li::before{content:"";position:absolute;left:0;top:.78em;width:7px;height:1px;background:var(--accent)}
+html[lang="en"] .diag li{word-break:normal;letter-spacing:-.005em}
+.diag li::before{content:"→";position:absolute;left:0;top:10px;font-family:var(--font-mono);font-weight:700;color:var(--red);font-size:12.5px}
 
-.metrics{margin-top:14px}
-.metric + .metric{margin-top:12px}
-.metric-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.metric-label{font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#AEB7C4}
-.metric-val{font-family:var(--font-mono);font-size:14px;font-weight:700;letter-spacing:-.02em}
-.metric-track{height:6px;margin-top:6px;border-radius:3px;background:#1E232B;overflow:hidden}
-.metric-fill{display:block;height:100%;width:0;border-radius:3px;background:var(--accent);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:14px}
+.metric{display:flex;align-items:flex-end;gap:10px;padding:9px 10px 9px 10px;border:1px solid var(--line);border-radius:2px;background:#FBF8F2;min-width:0}
+.thermo{position:relative;width:11px;height:60px;border:1px solid rgba(17,17,16,.42);border-radius:1px;background:transparent;overflow:hidden;flex:none}
+.thermo-fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:var(--red);transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.metric-body{display:flex;flex-direction:column;min-width:0;flex:1}
+.metric-label{font-size:10.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink-3)}
+.metric-val{font-family:var(--font-mono);font-size:22px;font-weight:700;line-height:1.1;letter-spacing:-.04em;color:var(--ink);margin-top:3px}
 
-.verdict{
-  margin-top:16px;padding:12px 13px 13px 15px;
-  border-left:2px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+.verdict{margin-top:18px;padding-top:12px;border-top:2px solid var(--ink)}
+.verdict .kicker{display:block;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--ink-3)}
+.verdict p{
+  display:block;margin:6px 0 0;padding:0;
+  font-size:17px;font-weight:900;line-height:1.5;letter-spacing:-.028em;color:var(--ink);word-break:keep-all;
 }
-.verdict .kicker{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;color:var(--accent)}
-.verdict p{margin:5px 0 0;font-size:15px;font-weight:700;line-height:1.52;letter-spacing:-.015em;word-break:keep-all}
-html[lang="en"] .verdict p{word-break:normal;letter-spacing:-.01em}
-.regret-line{
-  margin:12px 2px 0;font-size:13px;font-weight:600;line-height:1.5;
-  letter-spacing:-.01em;color:#C3CBD6;
-}
-.regret-line b{font-family:var(--font-mono);font-weight:700;font-size:15px;color:var(--accent);letter-spacing:-.02em}
+html[lang="en"] .verdict p{letter-spacing:-.02em;word-break:normal;font-size:16px}
 
-.actions{display:grid;gap:8px;margin-top:14px}
-.actions .btn.primary{margin-top:0;min-height:52px}
-.toast{min-height:18px;margin:9px 0 0;text-align:center;font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--accent);opacity:0;transition:opacity .2s}
+.regret-line{margin:12px 0 0;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink-2);line-height:1.5}
+.regret-line b{font-family:var(--font-mono);font-size:20px;font-weight:800;color:var(--red);letter-spacing:-.04em;margin:0 2px}
+
+.rc-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(17,17,16,.28)}
+.barcode{display:flex;align-items:flex-end;gap:0;height:38px;flex:none;max-width:46%}
+.barcode i{display:block;height:100%;background:var(--ink);flex:none}
+.credit{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0}
+.credit-kicker{font-family:var(--font-mono);font-size:8px;font-weight:700;letter-spacing:.16em;color:var(--ink-3)}
+.credit-name{margin-top:3px;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+
+/* scanning overlay inside receipt */
+.scan{
+  position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:var(--paper);padding:24px;text-align:center;
+}
+.scan-tag{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--red)}
+.scan-step{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);min-height:24px}
+.scan-bar{width:150px;height:1px;background:rgba(17,17,16,.18);overflow:hidden}
+.scan-bar span{display:block;height:100%;width:0;background:var(--ink);transition:width .34s linear}
+
+.actions{display:grid;gap:8px;margin-top:16px}
+.actions .btn.primary{margin-top:0;min-height:54px}
+.actions .btn.primary{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.actions .btn.primary:hover{background:#fff}
+.toast{min-height:18px;margin:9px 0 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:-.01em;color:var(--cream-2);opacity:0;transition:opacity .2s}
 .toast.show{opacity:1}
 
-/* ---------- track bar (result only) ---------- */
+/* ---------- track bar ---------- */
 .track-bar{
-  margin-top:18px;padding:14px 14px 12px;border-radius:16px;
-  background:var(--surface);border:1px solid var(--line);
+  margin-top:20px;padding:14px 14px 13px;border-radius:2px;
+  background:var(--paper);color:var(--ink);
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.28));
 }
 .track-main{display:flex;align-items:center;gap:11px;min-width:0}
 .play-btn{
   appearance:none;flex:none;width:42px;height:42px;border-radius:50%;padding:0;
   display:grid;place-items:center;cursor:pointer;
-  border:1px solid rgba(168,209,255,.45);background:var(--accent-soft);color:var(--accent);
-  transition:background .15s, transform .08s;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+  transition:background .12s;
   -webkit-tap-highlight-color:transparent;
 }
-.play-btn:hover{background:rgba(168,209,255,.14)}
-.play-btn:active{transform:scale(.96)}
+.play-btn:hover{background:var(--red);border-color:var(--red)}
 .play-btn svg{width:15px;height:15px;fill:currentColor;display:block}
 .play-btn .ic-pause{display:none}
 .play-btn.is-playing .ic-play{display:none}
 .play-btn.is-playing .ic-pause{display:block}
 .track-info{display:flex;flex-direction:column;min-width:0;flex:1}
-.track-kicker{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim)}
-.track-title{margin-top:3px;font-size:13.5px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track-time{flex:none;font-family:var(--font-mono);font-size:10px;color:var(--dim);letter-spacing:.02em}
-.track-progress-hit{padding:9px 0 3px;cursor:pointer}
-.track-progress{height:3px;border-radius:2px;background:#1E232B;overflow:hidden}
-.track-fill{display:block;height:100%;width:0;background:var(--accent);border-radius:2px}
+.track-kicker{font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.16em;color:var(--ink-3)}
+.track-title{margin-top:3px;font-size:13.5px;font-weight:800;letter-spacing:-.018em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-time{flex:none;font-family:var(--font-mono);font-size:10px;color:var(--ink-3);letter-spacing:.02em}
+.track-progress-hit{padding:10px 0 3px;cursor:pointer}
+.track-progress{height:2px;background:rgba(17,17,16,.16);overflow:hidden}
+.track-fill{display:block;height:100%;width:0;background:var(--red)}
 .track-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
-.mini-link{font-size:11.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#3A424F}
+.mini-link{font-size:11.5px;font-weight:600;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(17,17,16,.35)}
 .mini-link:hover{color:var(--ink)}
 
 /* ---------- plug-and-play ad slot (very bottom, hidden by default) ---------- */
 .ad-slot{display:none;margin:26px auto 0;padding:0 2px;text-align:center}
 .ad-slot.is-on{display:block}
-.ad-slot .ad-label{font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;color:var(--dim);margin-bottom:7px}
+.ad-slot .ad-label{font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;color:var(--cream-3);margin-bottom:7px}
 .ad-slot ins{display:block;margin:0 auto}
 
-@media (max-width:340px){
+@media (max-width:359px){
   .shell{padding-left:12px;padding-right:12px}
   .input-card,.receipt{padding-left:13px;padding-right:13px}
-  .score-num{font-size:64px}
-  .archetype strong{font-size:17.5px}
-  .brand{font-size:13px}
+  .ring-box{width:146px;height:146px}
+  .ring-num{font-size:54px}
+  .tier{font-size:19px}
+  .arch strong{font-size:22px}
+  .stamp-main{font-size:15px}
+  .stamp{padding:6px 10px 5px}
+  .score-wrap{gap:8px}
+  .metric{padding:8px;gap:7px}
+  .metric-val{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
@@ -331,7 +378,7 @@ html[lang="en"] .verdict p{word-break:normal;letter-spacing:-.01em}
 <main class="shell">
 
   <header class="topbar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="brand">이별 미련 수치 판독기</span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="brand">MOKIV · 미련 영수증</span></div>
     <div class="lang-toggle" role="group" aria-label="Language" id="langToggle">
       <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KR</button>
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
@@ -343,30 +390,38 @@ html[lang="en"] .verdict p{word-break:normal;letter-spacing:-.01em}
     <div class="intro">
       <p class="eyebrow" data-i18n="eyebrow">SEND-LATER RECEIPT · 2027</p>
       <h1 id="heroTitle" data-i18n-html="h1">2027년에 보내면<br>안 되는 <span class="hl">그 말</span></h1>
-      <p class="lede" data-i18n="lede">내년까지 끌고 가면 안 되는 마지막 한마디. 한 줄만 붙여넣으면 미련 지수와 지금 보내면 안 되는 이유를 영수증처럼 뽑아 드려요.</p>
+      <p class="lede" data-i18n="lede">내년까지 끌고 가면 안 되는 마지막 한마디. 한 줄만 붙여넣으면 미련 온도와 지금 보내면 안 되는 이유를 영수증으로 뽑아 드려요.</p>
     </div>
 
-    <div class="card input-card">
-      <label class="field-label" for="msg"><span class="idx">01</span><span data-i18n="inputLabel">결국 못 보낸 그 말</span></label>
-      <textarea id="msg" maxlength="280" rows="3" data-i18n-placeholder="placeholder" placeholder="예: 자? 오늘 갑자기 네 생각 나서" autocomplete="off" spellcheck="false"></textarea>
-      <div class="field-meta">
-        <span data-i18n="fieldHint">한 줄이면 충분해요</span>
-        <span class="mono"><span id="charCount">0</span>/280</span>
+    <div class="ticket">
+      <div class="paper input-card">
+        <div class="rc-head">
+          <span>MOKIV RECEIPT · NO. <span id="inputNo">0000</span></span>
+          <span class="r">SEND-LATER · 2027</span>
+        </div>
+
+        <label class="field-label" for="msg"><span class="idx">01</span><span data-i18n="inputLabel">결국 못 보낸 그 말</span></label>
+        <textarea id="msg" maxlength="280" rows="3" data-i18n-placeholder="placeholder" placeholder="예: 자? 오늘 갑자기 네 생각 나서" autocomplete="off" spellcheck="false"></textarea>
+        <div class="field-meta">
+          <span data-i18n="fieldHint">한 줄이면 충분해요</span>
+          <span class="mono"><span id="charCount">0</span>/280</span>
+        </div>
+
+        <p class="mini-cap" data-i18n="sampleCap">예시로 바로 채워 보기</p>
+        <div class="sample-row" id="sampleRow" role="group" aria-label="예시 문장"></div>
+
+        <hr class="dashed">
+
+        <div class="elapsed-head">
+          <span class="label"><span class="idx-inline">02</span><span data-i18n="elapsedHead">헤어진 지 얼마나 됐어요?</span></span>
+          <span class="hint" data-i18n="elapsedHint">선택 사항</span>
+        </div>
+        <div class="chip-row" id="elapsedRow" role="group" aria-label="헤어진 지난 시간"></div>
+
+        <button id="analyzeBtn" class="btn primary" type="button" data-i18n="analyzeBtn">미련 온도 판독하기</button>
+        <p id="errorMsg" class="error" role="alert" hidden></p>
       </div>
-
-      <p class="mini-cap" data-i18n="sampleCap">예시로 바로 채워 보기</p>
-      <div class="sample-row" id="sampleRow" role="group" aria-label="예시 문장"></div>
-
-      <hr class="dashed">
-
-      <div class="elapsed-head">
-        <span class="label"><span class="mono idx-inline">02</span><span data-i18n="elapsedHead">헤어진 지 얼마나 됐어요?</span></span>
-        <span class="hint" data-i18n="elapsedHint">선택 사항</span>
-      </div>
-      <div class="chip-row" id="elapsedRow" role="group" aria-label="헤어진 지난 시간"></div>
-
-      <button id="analyzeBtn" class="btn primary" type="button" data-i18n="analyzeBtn">미련 수치 판독하기</button>
-      <p id="errorMsg" class="error" role="alert" hidden></p>
+      <div class="tear" aria-hidden="true"></div>
     </div>
 
     <div class="trust-badge" role="note">
@@ -384,48 +439,79 @@ html[lang="en"] .verdict p{word-break:normal;letter-spacing:-.01em}
       <span class="receipt-no">RECEIPT NO. <span id="receiptNo">0000</span></span>
     </div>
 
-    <article class="card receipt" id="receiptCard" aria-live="polite">
-      <div class="receipt-head">
-        <span>MOKIV · LINGERING SCORE</span>
-        <span class="r" id="receiptDate">—</span>
-      </div>
+    <div class="ticket">
+      <article class="paper receipt" id="receiptCard" aria-live="polite">
+        <div class="rc-head">
+          <span>MOKIV · LINGERING SCORE</span>
+          <span class="r" id="receiptDate">—</span>
+        </div>
+        <p class="rc-mast" data-i18n="masthead">2027년에 보내면 안 되는 그 말</p>
 
-      <div class="score-head">
-        <p class="score-cap" data-i18n="scoreCap">미련 지수</p>
-        <span class="pct" id="pctBadge">—</span>
-      </div>
-      <div class="score-line">
-        <span class="score-num" id="scoreNum">0</span>
-        <span class="score-max">/ 100</span>
-        <span class="tier" id="tierBadge">—</span>
-      </div>
-      <div class="meter" id="scoreMeter" aria-hidden="true"></div>
-      <div class="meter-scale" aria-hidden="true">
-        <span data-i18n="scale0">0 · 냉정</span><span data-i18n="scale50">50</span><span data-i18n="scale100">100 · 집착</span>
-      </div>
+        <div class="score-wrap">
+          <div class="ring-box">
+            <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="ring-ticks" cx="110" cy="110" r="104"></circle>
+              <circle class="ring-track" cx="110" cy="110" r="84"></circle>
+              <circle class="ring-fill" id="ringFill" cx="110" cy="110" r="84"></circle>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-cap" data-i18n="scoreCap">미련 온도</span>
+              <span class="ring-num" id="scoreNum">0</span>
+              <span class="ring-max">/ 100</span>
+            </div>
+          </div>
+          <div class="score-side">
+            <span class="side-kicker" data-i18n="scoreSub">LINGERING TEMP</span>
+            <span class="pct" id="pctBadge">—</span>
+            <span class="tier" id="tierBadge">—</span>
+          </div>
+          <div class="stamp" id="stampBadge" aria-hidden="true">
+            <span class="stamp-main" id="stampText">—</span>
+            <span class="stamp-sub">2027 · MOKIV</span>
+          </div>
+        </div>
 
-      <div class="archetype">
-        <span class="arch-kicker" data-i18n="archKicker">오늘의 유형</span>
-        <strong id="archLabel">—</strong>
-        <p id="archDesc">—</p>
-      </div>
+        <hr class="rc-rule">
+        <div class="arch">
+          <span class="arch-kicker" data-i18n="archKicker">오늘의 유형 · TODAY'S TYPE</span>
+          <strong id="archLabel">—</strong>
+          <p id="archDesc">—</p>
+          <p class="signals" id="signalLine" aria-hidden="true"></p>
+        </div>
 
-      <p class="quote-cap" data-i18n="quoteCap">결국 못 보낸 그 말</p>
-      <blockquote class="quote" id="quoteBox">—</blockquote>
+        <div class="quote-box">
+          <span class="quote-cap" data-i18n="quoteCap">결국 못 보낸 그 말</span>
+          <blockquote class="quote" id="quoteBox">—</blockquote>
+        </div>
 
-      <ul class="diag" id="diagLines"></ul>
+        <ul class="diag" id="diagLines"></ul>
+        <div class="metrics" id="metricsBox"></div>
 
-      <div class="metrics" id="metricsBox"></div>
+        <div class="verdict">
+          <span class="kicker" data-i18n="verdictKicker">한 줄 판정 · THE VERDICT</span>
+          <p id="verdictText">—</p>
+        </div>
+        <p class="regret-line" id="regretLine"></p>
 
-      <div class="verdict">
-        <span class="kicker" data-i18n="verdictKicker">한 줄 판정</span>
-        <p id="verdictText">—</p>
-      </div>
-      <p class="regret-line" id="regretLine"></p>
-    </article>
+        <div class="rc-foot">
+          <div class="barcode" id="barcodeBox" aria-hidden="true"></div>
+          <div class="credit">
+            <span class="credit-kicker" data-i18n="trackKicker">오늘의 추천 트랙</span>
+            <span class="credit-name" data-i18n="footerCredit">MOKIV · 잘 가 (Feat. Yyul)</span>
+          </div>
+        </div>
+
+        <div class="scan" id="scanBox" hidden>
+          <span class="scan-tag" id="scanTag">READING</span>
+          <span class="scan-step" id="scanStep">1/3</span>
+          <div class="scan-bar"><span id="scanBarFill"></span></div>
+        </div>
+      </article>
+      <div class="tear" aria-hidden="true"></div>
+    </div>
 
     <div class="actions">
-      <button id="saveBtn" class="btn primary" type="button" data-i18n="saveBtn">결과 카드 이미지 저장 (PNG)</button>
+      <button id="saveBtn" class="btn primary" type="button" data-i18n="saveBtn">영수증 이미지 저장 (PNG)</button>
       <button id="copyBtn" class="btn ghost" type="button" data-i18n="copyBtn">텍스트 요약 복사</button>
       <button id="retryBtn" class="btn ghost" type="button" data-i18n="retryBtn">다른 말도 판독해 보기</button>
     </div>
@@ -438,7 +524,7 @@ html[lang="en"] .verdict p{word-break:normal;letter-spacing:-.01em}
           <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
         </button>
         <div class="track-info">
-          <span class="track-kicker" data-i18n="trackKicker">오늘 상태 추천 트랙</span>
+          <span class="track-kicker" data-i18n="trackKicker">오늘의 추천 트랙</span>
           <span class="track-title" data-i18n="trackTitle">MOKIV — 잘 가 (Feat. Yyul)</span>
         </div>
         <span class="track-time" id="trackTime">0:00 / 0:10</span>
@@ -488,35 +574,36 @@ var AD_CONFIG = {
 var UI = {
   ko: {
     docTitle: '2027년에 보내면 안 되는 그 말 · 이별 미련 수치 판독기',
-    brand: '이별 미련 수치 판독기',
+    brand: 'MOKIV · 미련 영수증',
     eyebrow: 'SEND-LATER RECEIPT · 2027',
     h1: '2027년에 보내면<br>안 되는 <span class="hl">그 말</span>',
-    lede: '내년까지 끌고 가면 안 되는 마지막 한마디. 한 줄만 붙여넣으면 미련 지수와 지금 보내면 안 되는 이유를 영수증처럼 뽑아 드려요.',
+    lede: '내년까지 끌고 가면 안 되는 마지막 한마디. 한 줄만 붙여넣으면 미련 온도와 지금 보내면 안 되는 이유를 영수증으로 뽑아 드려요.',
     inputLabel: '결국 못 보낸 그 말',
     placeholder: '예: 자? 오늘 갑자기 네 생각 나서',
     fieldHint: '한 줄이면 충분해요',
     sampleCap: '예시로 바로 채워 보기',
     elapsedHead: '헤어진 지 얼마나 됐어요?',
     elapsedHint: '선택 사항',
-    analyzeBtn: '미련 수치 판독하기',
+    analyzeBtn: '미련 온도 판독하기',
     errorEmpty: '결국 못 보낸 그 말을 먼저 적어 주세요.',
     errorPunct: '한 글자 이상 적어 주세요. 기호만으로는 판독이 안 돼요.',
     footnote: '재미와 정리용 판독이에요. 실제 관계 결정은 차분한 낮에 하세요.',
     trustStrong: '서버 저장 0%',
     trustText: '입력한 내용은 서버에 저장되지 않습니다 (브라우저 로컬 처리)',
     backBtn: '← 다시 쓰기',
-    scoreCap: '미련 지수',
+    masthead: '2027년에 보내면 안 되는 그 말',
+    scoreCap: '미련 온도',
+    scoreSub: 'LINGERING TEMP',
     percentile: '미련 상위 {p}%',
-    scale0: '0 · 냉정', scale50: '50', scale100: '100 · 집착',
-    archKicker: '오늘의 유형',
+    archKicker: "오늘의 유형 · TODAY'S TYPE",
     quoteCap: '결국 못 보낸 그 말',
-    verdictKicker: '한 줄 판정',
+    verdictKicker: '한 줄 판정 · THE VERDICT',
     regretHtml: '지금 보내면 내일 아침 후회할 확률 <b>{n}%</b>',
     regretPlain: '지금 보내면 내일 아침 후회할 확률 {n}%',
-    saveBtn: '결과 카드 이미지 저장 (PNG)',
+    saveBtn: '영수증 이미지 저장 (PNG)',
     copyBtn: '텍스트 요약 복사',
     retryBtn: '다른 말도 판독해 보기',
-    trackKicker: '오늘 상태 추천 트랙',
+    trackKicker: '오늘의 추천 트랙',
     trackTitle: 'MOKIV — 잘 가 (Feat. Yyul)',
     spotifyBtn: 'Spotify에서 듣기 ↗',
     playLabel: '미리듣기 재생', pauseLabel: '미리듣기 일시정지',
@@ -525,45 +612,47 @@ var UI = {
     toastCopied: '텍스트 요약을 복사했어요. 커뮤니티에 붙여 넣어 보세요.',
     toastCopyFail: '복사가 막혀 있어요. 문장을 길게 눌러 직접 복사해 주세요.',
     toastAudioFail: '미리듣기를 재생할 수 없어요. Spotify 링크로 들어 보세요.',
-    ariaSamples: '예시 문장', ariaElapsed: '헤어진 지난 시간', ariaLang: '언어 선택', ariaTrack: '오늘 상태 추천 트랙',
+    ariaSamples: '예시 문장', ariaElapsed: '헤어진 지난 시간', ariaLang: '언어 선택', ariaTrack: '오늘의 추천 트랙',
     metricLabels: ['답장 기대치', '후회 농도', '회피·자존심 방어', '밤 11시 위험도'],
     shareHead: '이별 미련 수치 판독기 — 영수증 NO. {no}',
-    shareScore: '미련 지수 {total} / 100 · {tier}',
+    shareScore: '미련 온도 {total} / 100 · {tier}',
     shareType: '유형 · {v}',
     shareMetrics: '답장 기대치 {e} · 후회 농도 {r} · 회피·자존심 방어 {g} · 밤 11시 위험도 {n}',
     shareVerdict: '한 줄 판정 · {v}',
-    shareTrack: '오늘 상태 추천 트랙 · MOKIV — 잘 가 (Feat. Yyul)',
-    cardTitle: '2027년에 보내면 안 되는 그 말',
-    footerCredit: 'MOKIV · 잘 가 (Feat. Yyul)'
+    shareTrack: '오늘의 추천 트랙 · MOKIV — 잘 가 (Feat. Yyul)',
+    footerCredit: 'MOKIV · 잘 가 (Feat. Yyul)',
+    scanTag: 'READING',
+    scanSteps: ['1/3 말투·감정 밀도 스캔', '2/3 숨은 의도 디코딩', '3/3 발송 시 후회 확률 계산']
   },
   en: {
     docTitle: "The Words You Shouldn't Send in 2027 · Lingering Score Reader",
-    brand: 'Lingering Score Reader',
+    brand: 'MOKIV · LINGERING RECEIPT',
     eyebrow: 'SEND-LATER RECEIPT · 2027',
-    h1: 'The Words You<br>Shouldn\'t Send<br>in <span class="hl">2027</span>',
-    lede: 'The last thing you shouldn\'t drag into the new year. Paste one line and get a receipt: your lingering score, and why it\'s better left unsent.',
+    h1: "The Words You<br>Shouldn't Send<br>in <span class=\"hl\">2027</span>",
+    lede: "The last line you shouldn't drag into the new year. Paste one sentence and we'll print a receipt: your lingering temperature, and why it should stay unsent.",
     inputLabel: 'The text you never sent.',
     placeholder: 'e.g. u up? just thought of you',
     fieldHint: 'One line is plenty',
     sampleCap: 'Browse samples · tap to fill',
     elapsedHead: 'How long has it been?',
     elapsedHint: 'Optional',
-    analyzeBtn: 'Read the Lingering Score',
+    analyzeBtn: 'Read the Lingering Temperature',
     errorEmpty: 'Write the text you never sent first.',
-    errorPunct: 'Add at least one word — punctuation alone isn\'t enough to read.',
+    errorPunct: "Add at least one character — that's not enough to read.",
     footnote: 'Just for fun and a little closure. Make the real call in daylight.',
-    trustStrong: 'Processed locally.',
-    trustText: 'Nothing leaves your browser.',
+    trustStrong: 'Server storage 0%',
+    trustText: 'Nothing is saved to a server. Everything runs in your browser.',
     backBtn: '← Edit',
-    scoreCap: 'Lingering score',
+    masthead: "The Words You Shouldn't Send in 2027",
+    scoreCap: 'LINGERING TEMP',
+    scoreSub: 'SCORE / 100',
     percentile: 'Top {p}% lingering',
-    scale0: '0 · chill', scale50: '50', scale100: '100 · obsessed',
-    archKicker: "Today's type",
+    archKicker: "TODAY'S TYPE",
     quoteCap: 'The words you never sent',
-    verdictKicker: 'The verdict',
-    regretHtml: '<b>{n}%</b> chance you\'ll regret this tomorrow morning',
-    regretPlain: '{n}% chance you\'ll regret this tomorrow morning',
-    saveBtn: 'Save Result Card (PNG)',
+    verdictKicker: 'THE VERDICT',
+    regretHtml: "<b>{n}%</b> chance you'll regret this tomorrow morning",
+    regretPlain: "{n}% chance you'll regret this tomorrow morning",
+    saveBtn: 'Save Receipt Image (PNG)',
     copyBtn: 'Copy Text Summary',
     retryBtn: 'Read another one',
     trackKicker: "Tonight's Track",
@@ -571,199 +660,951 @@ var UI = {
     spotifyBtn: 'Listen on Spotify ↗',
     playLabel: 'Play preview', pauseLabel: 'Pause preview',
     toastSaved: 'Receipt saved. (1080×1920 PNG)',
-    toastSaveFail: 'Couldn\'t render the image. Try that button once more.',
+    toastSaveFail: "Couldn't render the image. Try that button once more.",
     toastCopied: 'Summary copied — paste it anywhere.',
     toastCopyFail: 'Copy was blocked. Long-press the text and copy it manually.',
-    toastAudioFail: 'Couldn\'t play the preview. Try the Spotify link.',
+    toastAudioFail: "Couldn't play the preview. Try the Spotify link.",
     ariaSamples: 'Sample lines', ariaElapsed: 'Time since the breakup', ariaLang: 'Language', ariaTrack: "Tonight's track",
     metricLabels: ['Reply expectancy', 'Regret', 'Guarded pride', '11 p.m. risk'],
     shareHead: 'Lingering Score Reader — Receipt No. {no}',
-    shareScore: 'Lingering score {total} / 100 · {tier}',
+    shareScore: 'Lingering temp {total} / 100 · {tier}',
     shareType: 'Type · {v}',
     shareMetrics: 'Reply expectancy {e} · Regret {r} · Guarded pride {g} · 11 p.m. risk {n}',
     shareVerdict: 'Verdict · {v}',
     shareTrack: "Tonight's Track · MOKIV — Jal Ga (Feat. Yyul)",
-    cardTitle: "The Words You Shouldn't Send in 2027",
-    footerCredit: 'MOKIV · Jal Ga (Feat. Yyul)'
+    footerCredit: 'MOKIV · Jal Ga (Feat. Yyul)',
+    scanTag: 'READING',
+    scanSteps: ['1/3 Scanning tone & feeling density', '2/3 Decoding the hidden intent', '3/3 Computing tomorrow\'s regret']
   }
 };
 
 /* =====================================================================
-   LANGUAGE DATA: samples, elapsed, keyword tokens, archetypes, tiers
+   LANGUAGE DATA: samples, elapsed, tiers
    ===================================================================== */
 var LANG_DATA = {
   ko: {
-    samples: [
-      '자? 오늘 갑자기 네 생각 나서',
-      '잘 지내? 밥은 잘 챙겨 먹고',
-      '짐 돌려줄 거 있어서 주말에 시간 돼',
-      '미안해, 그때 내가 너무 서툴렀어'
-    ],
+    samples: ['자?', '보고싶어...', '짐 돌려줄게', '미안해, 그때 내가 너무 서툴렀어', '똥을 먹도록', '새해 복 많이 받아'],
     elapsed: {
       week:    { label:'1주 미만', total:+5, expect:+6,  regret:+3, guard:-3, night:+9,
-                 line:'헤어진 지 한 주도 안 된 지금, 이 말은 응급실 의자에 앉아 있는 문장이야.' },
+                 line:'헤어진 지 한 주도 안 됐어. 지금 이 문장은 응급실 대기표를 뽑은 상태야.' },
       month:   { label:'1개월',    total:0,  expect:0,   regret:0,  guard:0,  night:0,
-                 line:'한 달쯤 됐어. 이 시기엔 재회보다 “잘 지내는지”를 확인하려는 쪽에 가까워.' },
+                 line:'한 달쯤 됐어. 이 시기엔 재회보다 “잘 지내는지” 확인하려는 쪽에 가까워.' },
       months3: { label:'3개월+',   total:-4, expect:-6,  regret:+2, guard:+5, night:-4,
                  line:'세 달이 넘었으면 이 말은 “보고 싶어서”보다 “아직 정리 못 했다”는 고백에 가까워.' },
       year1:   { label:'1년+',     total:-7, expect:-11, regret:+3, guard:+8, night:-6,
                  line:'1년이 넘었으면 이 말은 상대보다 너 자신에게 보내는 편지에 가까워.' }
     },
-    tokens: {
-      question:  ['?','？','뭐해','뭐 해','잘 지내','어디','언제','시간 돼','시간되','시간 있어','할래','볼래','만날','가능해','되냐','어때','괜찮아?','자?'],
-      apology:   ['미안','잘못','후회','서툴','철들','바보 같','내가 너무','그때','용서'],
-      care:      ['밥','먹어','챙겨','추워','추우','감기','일교차','따뜻하게','잘 자','잘자','물 마셔','비 와','우산 챙'],
-      excuse:    ['짐','돌려줄','돌려 주','물건','빌린','빌려준','이어폰','충전기','책','우산','옷','과제','파일','송금'],
-      timeCue:   ['갑자기','문득','오늘','어제','새벽','밤에','지금','방금','한참','이 시간','잠이 안','잠 안','늦게'],
-      thinking:  ['생각','떠올','그리','보고 싶','보고싶','잊지','아직도','여전히'],
-      direct:    ['보고 싶','보고싶','사랑','그립','아직 너','아직도 너','다시 만나','돌아와','재회','다시 시작','놓지 못','못 보내'],
-      reconnect: ['시간 돼','시간되','주말','만나','한잔','커피','잠깐','얼굴','약속','보자','볼 수'],
-      closure:   ['그래','됐어','알겠어','그만','연락하지','신경 쓰지','신경쓰지','괜찮아','아니야','필요 없','필요없','ㅇㅇ','넘어가','수고','잘 살아'],
-      greeting:  ['안녕','하이']
-    },
-    exact: { '그래':1, '됐어':1, '알겠어':1, '그만':1, '안녕':1, '하이':1, '수고':1 },
-    thresholds: { tiny:5, short:12, long:48, vlong:100 },
-    archetypes: {
-      night_wait: {
-        label:'새벽 2시 읽씹 대기형',
-        desc:'묻는 척하지만 사실은 기다리는 중. 답장이 오는 시간만큼 밤이 길어지는 타입.',
-        verdict:'지금 누르면 상대는 낮에 읽고, 너는 밤새 그 알림을 기다리게 돼.'
-      },
-      apologetic: {
-        label:'사과인 척 재접속 시도형',
-        desc:'용건이나 사과를 들고 문을 두드리는 중. 문이 열리면 하고 싶은 말은 따로 있는 타입.',
-        verdict:'사과와 재회는 따로 사야 해. 한 묶음으로 보내면 상대가 환불부터 찾아.'
-      },
-      cool: {
-        label:'쿨한 척 영수증 보관형',
-        desc:'담백한 용건과 가벼운 말투 뒤에 관심을 숨겨 두는 타입. 영수증처럼 증거만 남기고 마음은 안 보여 줌.',
-        verdict:'쿨한 척은 포장지야. 그 안에 아직 온기가 남은 건 상대도 느낄 수 있어.'
-      },
-      closure: {
-        label:'완전 종결 직전 관찰형',
-        desc:'문은 닫아 둔 척하는데 문틈으로 알림을 보는 타입. 상대가 한 번만 떠올리면 3초 만에 흔들려.',
-        verdict:'관전은 여기까지. 그 알림창을 끄는 쪽이 이기는 밤이야.'
-      },
-      overheated: {
-        label:'감정 과열 즉시 전송 금지형',
-        desc:'감정이 문장을 가득 채운 타입. 누르기 전보다 누른 뒤에 읽는 사람이 먼저 지쳐.',
-        verdict:'지금 이 문장은 초안이야. 세 번 읽고, 물 한 잔 마시고, 낮에 다시 결정해.'
-      }
-    },
-    tiers: { t80:'집착 직전', t60:'미련 과다', t40:'애매한 미련', t20:'정리 진행 중', t0:'냉정 유지' }
+    tiers: { t86:'집착 적색경보', t70:'미련 과다', t54:'애매한 미련', t38:'잔불 미련', t0:'냉정 유지' }
   },
-
   en: {
-    samples: [
-      'u up? just thought of you',
-      'hope you\'re eating well',
-      'i still have your hoodie, free this weekend?',
-      'sorry i wasn\'t better back then'
-    ],
+    samples: ['u up?', 'i miss you...', 'i still have your hoodie', 'sorry i wasn\'t better back then', 'fuck you', 'happy new year'],
     elapsed: {
       week:    { label:'< 1 week',  total:+5, expect:+6,  regret:+3, guard:-3, night:+9,
-                 line:'It hasn\'t even been a week. Right now this reads like a sentence sitting outside the ER.' },
+                 line:"It hasn't even been a week. Right now this sentence is sitting in the ER waiting room." },
       month:   { label:'1 month',   total:0,  expect:0,   regret:0,  guard:0,  night:0,
-                 line:'About a month in. At this stage it\'s less “I miss you” and more “just checking you\'re okay.”' },
+                 line:"About a month in. At this stage it's less “I miss you” and more “just checking you're okay.”" },
       months3: { label:'3+ months', total:-4, expect:-6,  regret:+2, guard:+5, night:-4,
                  line:'Past three months, this reads less like “I miss you” and more like a confession that you never let go.' },
       year1:   { label:'1 year+',   total:-7, expect:-11, regret:+3, guard:+8, night:-6,
                  line:'More than a year on, this reads less like a message to them and more like a letter to yourself.' }
     },
-    tokens: {
-      question:  ['?','how are you','how have you been','you up','u up','what are you','are you','do you','did you','can we','could we','wanna','want to','would you','are we','where are you','when are you','free this','are you free','maybe we','any chance','is it okay','is it ok'],
-      apology:   ['sorry','my bad','apologize','apologise','regret','shouldn\'t have','should have been','wasn\'t good','wasn\'t enough','wasn\'t better','back then','forgive','messed up','my fault','immature','too young','not good enough','i wasn\'t','i was wrong'],
-      care:      ['eating','ate yet','eat well','have you eaten','did you eat','stay warm','getting cold','catch a cold','sleep well','get some rest','drink water','take care','wear a coat','umbrella','don\'t skip meals','have you had'],
-      excuse:    ['hoodie','hoody','stuff','your things','your book','book','charger','earbuds','jacket','sweater','clothes','return','give back','drop off','left at my','left something','borrowed','package','your keys','keys'],
-      timeCue:   ['tonight','last night','late','2am','3am','midnight','just now','suddenly','out of nowhere','today','yesterday','this late','can\'t sleep','cant sleep','insomnia','still awake','awake','up late'],
-      thinking:  ['miss','missed','thinking of you','thinking about you','thought of you','can\'t stop','cant stop','still','can\'t forget','cant forget','remember','memory','memories','on my mind','keeps popping','popped up','crossed my mind','thought of'],
-      direct:    ['i miss you','miss you','still love','love you','i love','want you back','come back','take me back','get back together','start over','try again','not over you','can\'t get over','cant get over','still into you','need you'],
-      reconnect: ['free this weekend','this weekend','weekend','meet up','meet','grab coffee','coffee','see you','see each other','talk again','catch up','one drink','drinks','dinner','lunch','hang out','in person','quick question'],
-      closure:   ['fine','okay then','ok','whatever','never mind','nevermind','forget it','leave me alone','don\'t text','dont text','stop texting','goodbye','bye','done','moving on','no need','it\'s fine','its fine','k','kk','take care of yourself'],
-      greeting:  ['hey','hi','hello','yo','sup']
-    },
-    exact: {},
-    thresholds: { tiny:10, short:26, long:90, vlong:170 },
-    archetypes: {
-      night_wait: {
-        label:'2 A.M. Left-on-Read Standby',
-        desc:'Asking, but really waiting. The longer the reply takes, the longer the night.',
-        verdict:'They\'ll read it at noon. You\'ll wait all night.'
-      },
-      apologetic: {
-        label:'Apology Disguised as a Comeback',
-        desc:'Knocking with a reason or an apology. Once the door opens, you\'ve got more to say.',
-        verdict:'Apology and reconciliation are sold separately. Bundle them and they\'ll ask for a refund.'
-      },
-      cool: {
-        label:'Too Cool, Receipts Kept',
-        desc:'Light words, flat errand, buried care. Shows the receipt, never the heart.',
-        verdict:'Playing cool is just the wrapping. They can still feel the warmth inside.'
-      },
-      closure: {
-        label:'Almost Over, Still Watching',
-        desc:'Door shut, one eye on the notification. One thought from them and you fold.',
-        verdict:'That\'s enough watching. Tonight goes to whoever turns off the notification first.'
-      },
-      overheated: {
-        label:'Emotionally Overheated — Do Not Send',
-        desc:'Feeling fills every line. Whoever reads it gets tired before you hit send.',
-        verdict:'This one\'s a draft. Read it three times, drink some water, decide in daylight.'
-      }
-    },
-    tiers: { t80:'Borderline obsessed', t60:'Lingering overload', t40:'It\'s complicated', t20:'Moving on, mostly', t0:'Cold and clear' }
+    tiers: { t86:'Obsession red alert', t70:'Lingering overload', t54:"It's complicated", t38:'Low-grade lingering', t0:'Cold and clear' }
   }
 };
 var ELAPSED_ORDER = ['week', 'month', 'months3', 'year1'];
-var ARCH_ORDER = ['night_wait', 'apologetic', 'cool', 'closure', 'overheated'];
 var METRIC_KEYS = ['expect', 'regret', 'guard', 'night'];
-var REGRET_BONUS = { night_wait: 4, apologetic: 2, cool: -4, closure: -2, overheated: 10 };
 var SPOTIFY_URL = 'https://open.spotify.com/track/5c3n27oRpoJnlCScvHHCHu';
 
 /* =====================================================================
-   ANALYZER (deterministic heuristics, 100% client-side, ko + en)
+   ARCHETYPES — 25 distinct reads (24 curated + brain-rot fallback).
+   Each has: range, stamp, label, desc, 3 verdicts, 2 obs lines, 4 pool lines,
+   base metrics + regret bonus. Placeholders: {q} {len} {style} {punct} {hour} {qmark}
+   ===================================================================== */
+var ARCH = {
+
+  rage: {
+    lo:78, hi:94, stamp:{ko:'캡처 박제 주의', en:'SCREENSHOT BAIT'},
+    label:{ko:'고소장 직전 분노 발사형', en:'Pre-Lawsuit Rage Text'},
+    desc:{ko:'욕까지 꺼냈으면 아직 한참 남았다. 진짜 잊었으면 그 글자 치느라 손가락도 안 움직였어.',
+          en:"If you were really over them, you wouldn't spend the calories typing four angry words."},
+    verdicts:{
+      ko:['이거 보내면 상대가 반성하는 게 아니라 캡처해서 단톡방에 올리고 팝콘 뜯어.',
+          '지금 보내면 증거는 상대 폰에, 후회는 네 폰에 남는다.',
+          '이 문장의 목적지는 상대가 아니라 너의 3일 뒤 아침이야.'],
+      en:["Send it and they won't reflect — they'll screenshot it and pass the popcorn.",
+          'The receipt lives on their phone. The regret lives on yours.',
+          "This message's real destination is your own morning, three days from now."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 감정 원기옥을 이렇게 압축해 놓고 차분한 척은 안 통한다.',
+          '“{q}”에서 거친 단어랑 {style}가 동시에 잡혀. {hour}에 이걸 입력하는 손은 이미 안 잠들었지.',
+          '“{q}”, {len}글자. 욕을 고르는 데 0.4초, 보내기 전에 지우는 데는 아마 한 시간 넘게 쓸 거야.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. A whole furnace compressed into {len} characters.',
+          '“{q}” at {hour}. The hand typing this is not asleep, and neither is whatever is left of your pride.',
+          '“{q}” — {len} chars. Picking the word took 0.4 seconds; deleting it before sending will take an hour.']
+    },
+    pool:{
+      ko:['욕은 미련의 뒷면이야. 기대가 남아 있으니까 화가 나는 거야.',
+          '4글자에 감정 원기옥 다 몰아넣었네. 진짜 잊었으면 욕 치는 칼로리도 아까워서 잤지.',
+          '이걸 보내도 상대는 “어쩌라고”가 먼저 나와. 읽씹하면 너는 화가 아니라 답장을 기다리며 잠들어.',
+          '욕설이 들어간 순간 상대는 스크린샷 버튼을 찾고 있어. 네 말보다 그 버튼이 먼저 반응한다.'],
+      en:["Rage is the back side of missing them. You're angry because you still expected something.",
+          "Four words, a full furnace of feeling — if you were truly over it, you'd be asleep, not proofreading.",
+          "They'll hit 'whatever' before it lands. Left on read, you won't be angry — you'll be waiting for a reply.",
+          "One swear in and they've already found the screenshot button. It reacts faster than they will."]
+    },
+    m:{expect:52, regret:76, guard:40, night:82}, rb:12
+  },
+
+  petty_curse: {
+    lo:68, hi:86, stamp:{ko:'드립 압수', en:'PETTY CURSE'},
+    label:{ko:'하찮은 저주 투척형', en:'Petty Chaos Curse'},
+    desc:{ko:'화난 건 알겠는데 저주가 급식실 수준이라 무서움이 0이야. 받는 순간 슬픔은 사라지고 어이만 남는다.',
+          en:"You're clearly furious, but the curse level is elementary-school cafeteria. Terrifying? Zero."},
+    verdicts:{
+      ko:['분노는 100인데 공격력은 3이야. 이 말 보내면 3년 뒤에도 명절마다 생각남.',
+          '이거 보내면 이별 슬픔은 싹 사라지고 상대는 그냥 개터질 거야.',
+          '저주가 이렇게 귀여우면 상대가 화내기도 민감해져. 지금은 그냥 드립 압수.'],
+      en:["Rage level 100, attack power 3. They'll still remember this at family holidays in three years.",
+          "Send it and the heartbreak evaporates on contact — they'll just burst out laughing.",
+          "A curse this cute makes it awkward to even be angry. Petty draft impounded."]
+    },
+    obs:{
+      ko:['“{q}” 속에 하찮은 저주가 {len}글자로 정성껏 포장돼 있어. {style}에 {punct}까지 붙은 걸 보면 진심으로 유치할 작정이야.',
+          '“{q}” — 진짜로 이 단어를 {hour}에 고민해서 고른 거야? 그 정성에서 좀 웃겨.',
+          '“{q}” {len}글자. 울고 싶은데 대신 이 말을 고른 걸 보면 그냥 드립 압수가 답이야.'],
+      en:['“{q}” — {len} chars of hand-wrought petty curse, {style}, {punct}.',
+          '“{q}” at {hour}. You actually thought about that word and then typed it. That is the funny part.',
+          '“{q}” — {len} chars. You wanted to cry and chose this instead. Petty draft impounded.']
+    },
+    pool:{
+      ko:['이 정도 저주면 상대에게 피해보다 웃음이 먼저 도착함.',
+          '미련이 남아서 쓰는 걸 저주로 포장했네. 결국 하고 싶은 말은 “나 아직 신경 쓰임”임.',
+          '보내면 슬픔은 사라지고 둘 다 흙탕물. 그래도 이 저주는 너무 구려서 3점짜리임.',
+          '화난 통에 이런 말을 고르는 거 자체가 아직 여유가 남았다는 증거야.'],
+      en:["At this level of curse, they'll be too busy laughing to be hurt.",
+          "You dressed the lingering in a curse. What you actually mean is: 'I still care.'",
+          "Send it and the sadness vanishes — you both just end up muddy. Also, this curse is a 3 out of 10.",
+          "Picking a word like “{q}” in the heat of it is proof you have room left to be silly."]
+    },
+    m:{expect:44, regret:68, guard:52, night:78}, rb:8
+  },
+
+  blame: {
+    lo:72, hi:90, stamp:{ko:'탓 전가 적발', en:'BLAME SHIFT'},
+    label:{ko:'가스라이팅·네 탓 전가형', en:'Gaslight & Blame Shift'},
+    desc:{ko:'“네가 그랬잖아”로 시작해서 “내가 왜 이렇게 됐는지”로 끝난다. 책임은 죄다 상대 쪽으로 택배 발송 중.',
+          en:"Starts with 'you did this' and ends with 'look what you made me do.' All blame, shipped next-day."},
+    verdicts:{
+      ko:['상대는 쓰읍 하고 닫을 거고, 너는 “내 말이 틀렸어?”라며 더 열받을 거야.',
+          '책임을 다 떠넘겨도 그 문장을 쓰고 있는 사람은 여기야.',
+          '이 문장을 보내면 끝까지 너는 피해자고, 상대는 가해자로 남는다. 그게 정리라면 보내.'],
+      en:["They'll exhale, close the phone, and you'll get angrier because 'I wasn't wrong.'",
+          'You can hand over every ounce of blame — the person typing it is still you.',
+          "Send it and you stay the victim, they stay the villain. If that's closure, go ahead."]
+    },
+    obs:{
+      ko:['“{q}” — {len}글자, {style}, {punct}. ‘탓할 거 다 찾아놨다’는 게 문장 구조에서 바로 보여.',
+          '“{q}” — {hour}에 이 대목을 다시 쓰고 있다면, 아직 너는 상대 해명이 기다려지는 거야.',
+          '“{q}” {len}글자에 {punct}. 문장이 딱 ‘범인 지목용’으로 조립돼 있어.'],
+      en:['“{q}” — {len} chars of clean blame, {style}, {punct}. The sentence is built to have a culprit.',
+          '“{q}” at {hour}. If you are still editing this part, what you want is not an apology — it is an explanation.',
+          '“{q}” — {len} chars, {punct}. Assembled with one purpose: naming a defendant.']
+    },
+    pool:{
+      ko:['상대가 “미안” 하면 그건 거짓말이야. 미안함은 해결보다 입에 붙어서 쓰는 말임.',
+          '책임을 전가하는 문장은 상대가 변명을 늘어놓게 만들 뿐, 너의 상처를 줄여 주지 않아.',
+          '따지고 싶은 게 아니라 상대가 아직 너를 무시 못 하게 하고 싶은 거잖아.',
+          '이 문장의 화살은 상대를 향한 척 자기를 향하고 있어. 상대가 없어도 너는 계속 해설을 붙일 거야.'],
+      en:["If they say 'sorry' now it will be a lie — sorry is just the cheapest way to end the scene.",
+          "Blame only makes them explain themselves. It will never shrink the bruise.",
+          "You don't want a debate. You want to make sure they can't ignore you.",
+          "The arrow points at them, but it's aimed at you. Even with them gone, you'll keep narrating this."]
+    },
+    m:{expect:60, regret:76, guard:46, night:78}, rb:10
+  },
+
+  cold_cut: {
+    lo:44, hi:68, stamp:{ko:'깔끔한 손절', en:'CLEAN CUT'},
+    label:{ko:'칼 차단 손절 선언형', en:'Cold Cutoff, Door Slammed'},
+    desc:{ko:'“끝” 한 글자로 문을 닫고 잠그는 타입. 다만 문 앞에서 열쇠를 만지작거리는 소리가 들린다.',
+          en:'One word to close the door and bolt it. Pity about the jingling keys just outside.'},
+    verdicts:{
+      ko:['보내고 나면 슬픔보다 “잘 보냈다”는 뿌듯함이 10분 갈 거고, 그다음 밤이 길어져.',
+          '차단은 상대를 막는 게 아니라 너의 알림 버튼을 막는 일이야.',
+          '이 문장을 보내면 끝이 아니라, 끝이라고 말한 사람이 계속 끝을 다시 세게 돼.'],
+      en:["Send it and you'll feel smug for ten minutes. Then the night gets long.",
+          'Blocking cuts them off from your phone, not from your head.',
+          "Say 'it's over' and you'll spend weeks re-explaining 'over.'"]
+    },
+    obs:{
+      ko:['“{q}”, {len}글자, {style}, {punct}. 짧게 자르는 척하지만 정리 문장을 이렇게 다듬었다면 아직 정리 중이야.',
+          '“{q}”를 보내기 전에 지운 횟수를 세어 봐. {hour}에 이걸 다시 보고 있다면 그게 진짜 대답이야.',
+          '“{q}” {len}글자에 {punct}. 칼 같은데 칼날이 조금 흔들려.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. Short and final-looking, yet you polished it.',
+          'Count how many times you deleted “{q}” before sending. At {hour}, you are still editing it — that is the real answer.',
+          '“{q}” — {len} chars, {punct}. A blade, but a slightly shaky one.']
+    },
+    pool:{
+      ko:['“다신”이라는 말은 두 번 이상 반복하게 되어 있는 문장이야. 진짜 끝은 보통 말없이 찾아와.',
+          '깔끔한 정리의 시작은 문장이 아니라 차단 버튼이야. 그건 아직 안 눌렀지?',
+          '“끝”이라고 쓴 사람이 “끝이 맞아?” 하고 다시 확인하면 상대는 이미 준비된 답을 꺼내.',
+          '정리할 사람은 이 문장을 절반만 쓰고 보내지 않아. 너는 전부 쓰고 오탈자까지 봤어.'],
+      en:["'Never again' is a sentence people repeat at least twice. Real endings usually arrive quietly.",
+          "A clean cut starts at the block button, not at this sentence. You haven't pressed it yet, have you?",
+          "Come back to double-check 'it's over' and they'll already have an answer ready.",
+          "Someone truly done writes half of this and doesn't send it. You wrote all of it and checked the spelling."]
+    },
+    m:{expect:34, regret:46, guard:84, night:46}, rb:-4
+  },
+
+  fake_blessing: {
+    lo:56, hi:78, stamp:{ko:'품격 포장', en:'DIGNIFIED EXIT'},
+    label:{ko:'품격 있는 척 인사형', en:'Fake Blessing, Dignified Exit'},
+    desc:{ko:'“행복해” “좋은 사람 만나”로 끝내면 멋진 사람처럼 보일 줄 알았다. 마지막 마침표까지 세 번 고친 게 티 난다.',
+          en:'Ending with "be happy" and "find someone good" to look graceful. The thrice-edited period gives you away.'},
+    verdicts:{
+      ko:['상대는 “고마워”라고 답할지 몰라. 그 한 마디가 진짜로 날아오면 너는 아마 한참 멈춰 있을 거야.',
+          '축복하는 척했지만 마음속엔 “다른 사람 만나지 마”가 세 번째 줄에 숨어 있어.',
+          '이건 작별이라기보다 마지막 자존심 방어야. 문은 닫은 척 열어 두고 있다.'],
+      en:["They might just say 'thanks.' If that one word actually lands, it'll stop you cold.",
+          "You're blessing them, but line three still quietly says 'don't date anyone else.'",
+          "This isn't goodbye so much as a last stand for your pride. The door is closed — with a gap."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 작별 문장치고 썩 정성껏 포장돼 있어. 축복일 리가 없어.',
+          '“{q}”는 상대를 보내는 말인데, 그 말을 고르느라 {hour}까지 깨어 있었어.',
+          '“{q}”, {len}글자. 인사치고 문장이 너무 곱다. 뒤에 뭘 숨겼다는 뜻이야.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. Carefully gift-wrapped for a goodbye that is not a goodbye.',
+          '“{q}” is meant to send them off, yet you stayed up until {hour} picking the wording.',
+          '“{q}” — {len} chars. Too polished for a goodbye. That means something is hidden behind it.']
+    },
+    pool:{
+      ko:['“행복해” 대신 “행복해 줘”라고 쓰고 싶었던 거 아니야? 요구가 새어 나오기 전에 지워.',
+          '품격 있는 이별은 쿨해서 나오는 게 아니라, 상대가 너를 어떻게 기억할지가 신경 쓰여서 나와.',
+          '진짜 축복은 보내고 나서 안 보는 거야. 문장으로 남기면 그건 축복이 아니라 성적표.',
+          '상대가 “너도 행복해”라고 답하면 바로 답장을 지우고 다시 쓸 타입이야.'],
+      en:["You wanted to write 'be happy — with me,' didn't you? Delete it before the demand leaks out.",
+          "Dignified exits don't come from being cool — they come from caring how they'll remember you.",
+          "A real blessing is sent silently. Put it in writing and it's a report card.",
+          "If they reply 'you too,' you're the type to delete and rewrite your answer immediately."]
+    },
+    m:{expect:46, regret:58, guard:82, night:56}, rb:2
+  },
+
+  drunk: {
+    lo:84, hi:97, stamp:{ko:'알코올 압수', en:'PHONE CONFISCATED'},
+    label:{ko:'새벽 3시 알코올 자폭형', en:'3 A.M. Drunk-Dial Hazard'},
+    desc:{ko:'자음 남발은 알코올 함량 표시야. 진심과 오타가 같은 속도로 튀어나와서 내일 아침 검색 기록만 더럽힌다.',
+          en:'Keyboard-mash meets liquid courage. The truth slipped out between the typos, and tomorrow morning gets to clean up.'},
+    verdicts:{
+      ko:['폰은 냉장고에, 문장은 내일 아침에 다시 써. 근데 내일 아침엔 더 못 씀.',
+          '이걸 보내면 상대는 “취했구나”로 요약해 버려. 아주 깔끔하게 무시당할 거야.',
+          '타자 속도가 진심의 속도다. 지금 너는 한 시도 쉬지 않고 상대를 부르고 있어.'],
+      en:["Phone in the fridge. Rewrite it at noon — except at noon you won't be braver.",
+          "They'll sum it up as 'they were drunk' and ignore it with surgical precision.",
+          "Typing speed is truth speed. Right now you're calling them nonstop."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 자음이랑 오타가 한 문장에 공존해. 이건 문장이 아니라 혈중알코올농도야.',
+          '“{q}”에 반복까지. {hour}에 이 속도로 타자 친 거면 문장보다 손가락이 먼저 술 취했음.',
+          '“{q}” {len}글자, {punct}. 내일 아침 이 문장을 다시 읽을 너를 지금 벌써 걱정해야 해.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. Laughs and typos in one breath; that is a blood-alcohol reading, not a sentence.',
+          '“{q}” with repetition, typed at {hour}. Your fingers got drunk before your brain did.',
+          '“{q}” — {len} chars, {punct}. I am already worried about tomorrow-morning you reading this.']
+    },
+    pool:{
+      ko:['ㅋㅋㅋㅋ와 ㅠㅠㅠ가 같은 문장에 있으면 그건 감정이 아니라 알코올 함량 표시임.',
+          '내일 아침 “어제 뭐 보냈지” 검색 기록이 오늘 문장보다 길어질 거야.',
+          '술 취해서 보낸 문장은 취할 때는 시처럼 보이고, 깬 다음 날엔 초등학생 일기처럼 보여.',
+          '지금 굳이 보내고 싶은 게 아니라, 한 대답이라도 오면 좋겠어서 손이 나가는 거지.'],
+      en:["Laughs and tears in the same line isn't emotion — it's a proof-of-alcohol label.",
+          "Tomorrow's 'what did I send last night' search history will be longer than this message.",
+          "Drunk texts read like poetry at 3 a.m. and like a fourth-grader's diary by noon.",
+          "You don't really want to send it. You just want any reply to come back."]
+    },
+    m:{expect:68, regret:90, guard:44, night:97}, rb:18
+  },
+
+  begging: {
+    lo:88, hi:98, stamp:{ko:'차단 권장', en:'BLOCK BUTTON'},
+    label:{ko:'무릎 꿇기 3초 전 전형', en:'Direct Begging, 3 Seconds From Kneeling'},
+    desc:{ko:'“보고 싶어”보다 “제발”이 먼저 나왔다. 자존심은 이미 바닥에 내려놓고 문 앞에 두드리는 중.',
+          en:'"Please" got there before "I miss you." Your pride is already on the floor, knocking.'},
+    verdicts:{
+      ko:['한 번만 더라고 말하는 순간, 상대는 “두 번은 없다”고 확신하게 돼.',
+          '지금 보내면 답장이 한 줄로 줄고, 너의 문장은 점점 길어진다.',
+          '무릎 꿇고 보내면 상대는 일어서서 받아. 그게 이 게임의 룰이야.'],
+      en:["The moment you say 'just once more,' they're sure it will never be just once.",
+          "Send it and their replies shrink to one line while your drafts keep growing.",
+          "Kneel to send it, they read it standing. Those are the rules."]
+    },
+    obs:{
+      ko:['“{q}” + {len}글자 + {style} + {punct}. “제발”이 문장의 주인공이야. 그 단어가 나오면 뒤는 전부 각주로 보여.',
+          '“{q}”를 {hour}에 쓰고 있다면, 오늘 그만큼 참다가 결국 이 말이 먼저 나온 거야.',
+          '“{q}” {len}글자에 {punct}. 문장이 통째로 사정하고 있어.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. "Please" is the main character; everything after it is a footnote.',
+          'Typing “{q}” at {hour} means you held it in all day and finally this came out first.',
+          '“{q}” — {len} chars, {punct}. The whole sentence is pleading.']
+    },
+    pool:{
+      ko:['애원하는 문장일수록 상대의 답장은 짧아져. 길게 쓴 만큼 받는 건 한 줄이야.',
+          '“돌아와”는 질문이 아니라 100% 확률로 안 돌아오는 쪽에 목숨을 거는 거야.',
+          '제발이라는 말이 두 번 들어갔다면 그건 이미 부탁이 아니라 압박이야.',
+          '상대가 조금만 마음 약하게 굴면 너는 다시 처음부터 전부 해 주겠다고 할 타입.']
+    ,en:["The more you plead, the shorter their reply. Write longer, receive one line.",
+          "'Come back' isn't a question — it's betting 100% on the side that never comes back.",
+          "If 'please' shows up twice, it's no longer a request. It's pressure.",
+          "The second they soften even a little, you'll volunteer to redo everything from scratch."]
+    },
+    m:{expect:93, regret:94, guard:10, night:92}, rb:16
+  },
+
+  miss: {
+    lo:80, hi:93, stamp:{ko:'미련 과다', en:'LINGERING OVERLOAD'},
+    label:{ko:'보고 싶음·향수 폭발형', en:'Raw Missing & Nostalgia'},
+    desc:{ko:'돌아와 달라고 하지도 않았는데 문장 전체가 “보고 싶다”로 울고 있다. 향수가 뼛속까지 배어 있는 타입.',
+          en:"You didn't even ask them to come back — the whole sentence is just 'I miss you' crying out loud."},
+    verdicts:{
+      ko:['이 말은 상대에게 가는 게 아니라 네 안에 있는 그 시절로 돌아가는 말이야.',
+          '보내면 상대는 한참 보다가 “나도”라고 답할지, 아니면 점 세 개만 남길지 몰라.',
+          '지금 보내면 옛날 사진 앨범을 다시 여는 것과 같아. 닫는 건 훨씬 오래 걸려.'],
+      en:["This isn't going to them — it's going back to the version of you that lived in that time.",
+          "They'll stare at it for a while, then either type 'me too' or leave three dots hanging.",
+          "Sending it is reopening an old photo album. Closing it takes far longer."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자, {style}, {punct}. 요구하는 말은 없는데 문장 전체가 보고 싶다고 울고 있어.',
+          '“{q}” — {hour}에 이 단어가 떠오른 건 갑자기가 아니라, 오늘 하루 내내 그 자리에 있었다는 뜻이야.',
+          '“{q}” {len}글자에 {punct}. 이 문장은 보내는 게 아니라 꺼내는 거야.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. No demands in it, yet the whole sentence is crying miss-you.',
+          '“{q}” at {hour} — not sudden. That thought was sitting in the same spot all day.',
+          '“{q}” — {len} chars, {punct}. You are not sending this. You are taking it out.']
+    },
+    pool:{
+      ko:['“갑자기 생각나서”는 거짓말이야. 그 생각이 안 난 시간을 세는 게 더 빠를 정도니까.',
+          '기억은 상대가 아니라 그때의 날씨와 노래까지 같이 데려와. 그래서 더 못 놓지.',
+          '보고 싶다는 말은 사실 “그때로 돌아가고 싶다”는 말이고, 그건 상대 혼자서는 못 이뤄 줘.',
+          '그 사람이 그리운 게 아니라 그 사람 옆에서 아무렇지 않았던 네가 그리운 걸 수도 있어.'],
+      en:["'Out of nowhere' is a lie — count how few minutes today it wasn't there.",
+          "Memory brings back the weather and the song, not just the person. That's why it's harder to put down.",
+          "'I miss you' really means 'I want that time back,' and they can't give that to you alone.",
+          "Maybe it's not them you miss — it's the version of you that was okay next to them."]
+    },
+    m:{expect:76, regret:82, guard:24, night:88}, rb:10
+  },
+
+  night_wait: {
+    lo:82, hi:95, stamp:{ko:'읽씹 확정', en:'LEFT ON READ'},
+    label:{ko:'새벽 2시 읽씹 대기형', en:'2 A.M. Left-on-Read Standby'},
+    desc:{ko:'묻는 척하지만 사실은 기다리는 중. 답장이 오는 시간만큼 밤이 길어지는 타입.',
+          en:'Asking, but really waiting. Every minute before the reply stretches the night longer.'},
+    verdicts:{
+      ko:['지금 누르면 상대는 낮에 읽고, 너는 밤새 그 알림을 기다리게 돼.',
+          '질문 한 줄에 상대의 하루가 들어오겠냐마는, 너의 밤은 이미 전부 들어가 있어.',
+          '이 문장을 보내면 읽씹 확정은 아니어도, 새벽 3시에 다시 확인하는 건 확정이야.'],
+      en:["They'll read it at noon. You'll wait all night.",
+          "A one-line question won't fit their whole day, but your whole night is already in it.",
+          "Send it and 'left on read' isn't guaranteed — but re-checking at 3 a.m. is."]
+    },
+    obs:{
+      ko:['“{q}” 끝 {len}글자에 {style}, {punct}. 질문 한 개에 물음표 {qmark}개. 대답만 열리면 그다음 문장은 이미 머릿속에 써 놨지?',
+          '“{q}”를 {hour}에 보내는 건 질문이 아니라 “나 아직 여기 있어”라는 생존 신고야.',
+          '“{q}” {len}글자, {punct}. 대답을 듣고 싶은 게 아니라, 대답이 오는지 보고 싶은 거야.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. One question, {qmark} question mark(s). Once they answer, you already know what you will type next.',
+          'Sending “{q}” at {hour} is not a question — it is a survival flare: "I am still here."',
+          '“{q}” — {len} chars, {punct}. You do not want the answer. You want to watch whether an answer comes.']
+    },
+    pool:{
+      ko:['“뭐해”는 상대의 답장 속도를 재는 초시계야. 그런데 그 초시계는 대개 멈춰 있어.',
+          '“자?” 한 글자에 질문 만 개를 눌러 담았어. 상대는 원문 하나만 읽을 텐데도.',
+          '답장이 빨리 오면 좋고, 안 오면 “자겠지” 하면서 30분 뒤에 또 확인할 타입.',
+          '낮에 보내면 그냥 안부지만, 지금 보내면 “아직 못 잤어”의 의미로 읽혀. 그게 문제야.'],
+      en:["'What are you doing' is a stopwatch for their reply speed. The stopwatch is usually frozen.",
+          "One word, ten thousand questions packed inside. They'll only read the one.",
+          "Fast reply, great. No reply, you'll say 'they're asleep' and check again in 30 minutes.",
+          "At noon it's a check-in. At this hour it reads as 'I'm still awake.' That's the problem."]
+    },
+    m:{expect:88, regret:80, guard:30, night:96}, rb:8
+  },
+
+  weather: {
+    lo:74, hi:90, stamp:{ko:'안부 핑계', en:'CHECK-IN EXCUSE'},
+    label:{ko:'날씨·안부 핑계형', en:'Weather & Daily Excuse'},
+    desc:{ko:'“추워” “밥은 먹었어”. 날씨와 안부로 문을 두드리지만, 문 뒤에서 하고 싶은 말은 하나야: 나 아직 네 소식 궁금해.',
+          en:'"It\'s cold." "Did you eat?" Knocking with weather and small talk — but the only real line is: I still wonder about you.'},
+    verdicts:{
+      ko:['상대가 “응 먹었어”라고 답하면 너는 그 두 글자로 하루종일 버틸 거야.',
+          '날씨 걱정인 척했지만 사실은 오늘 상대 머리카락이 바람에 날리는지 궁금한 거야.',
+          '안부는 가장 안전한 핑계이자, 가장 자주 들키는 핑계야.'],
+      en:["If they reply 'yeah, ate,' you'll survive the whole day on those two words.",
+          "You're pretending to care about the weather — really you're wondering if the wind touched their hair today.",
+          'A check-in is the safest excuse and the one that gets caught the most.']
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 걱정하는 척했지만 사실은 네가 먼저 안부를 묻고 싶었던 거야.',
+          '“{q}” — {hour}에 날씨 얘기를 꺼낸 건 날씨가 궁금해서가 아니라 상대 얼굴이 궁금해서야.',
+          '“{q}” {len}글자에 {punct}. 안부의 탈을 쓴 “보고 싶어”야.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. Sounds like concern; really you just wanted to ask first.',
+          'Bringing up the weather at {hour} is not about the weather. It is about their face.',
+          '“{q}” — {len} chars, {punct}. It is "I miss you" wearing a check-in costume.']
+    },
+    pool:{
+      ko:['“밥은 먹었어”는 상대의 식사보다 네가 지금 누구를 생각하는지가 먼저야.',
+          '“추워”라니. 날씨 이야기로 문을 두드리는 척했지만 문 뒤에 있는 사람은 너야.',
+          '안부로 시작한 대화는 대개 “그래서 잘 지내?”까지 세 문장 안에 도착해.',
+          '이런 문장을 보낼 거면 차라리 “보고 싶어”가 정직해. 안부는 그 말을 숨기는 껍질이야.'],
+      en:["'Did you eat' is less about their meal and more about who's on your mind right now.",
+          "'It's cold' — knocking with the weather, but the person behind the door is you.",
+          "Small talk hits 'so, how have you been?' within three lines, every time.",
+          "If you're sending anything, 'I miss you' is more honest. Small talk is just its shell."]
+    },
+    m:{expect:78, regret:72, guard:52, night:74}, rb:5
+  },
+
+  excuse: {
+    lo:71, hi:89, stamp:{ko:'핑계 기각', en:'EXCUSE OVERRULED'},
+    label:{ko:'핑계 포장 재접속 시도형', en:'The Hoodie-Return Excuse'},
+    desc:{ko:'“짐 돌려줄게” “충전기 아직 있어?”. 물건은 진짜지만 그 물건은 대화를 여는 열쇠로 쓰일 물건이야.',
+          en:'"I\'ll return your stuff." "Still got my charger?" The item is real. So is the excuse — it\'s just a key to open a conversation.'},
+    verdicts:{
+      ko:['후드티도 충전기도 택배가 되는데, 네 미련만 택배가 안 된다.',
+          '상대는 이 핑계를 백에 하나 안 믿어. 하지만 답장은 해 줄지도 몰라.',
+          '물건 돌려주는 척하며 만날 시간을 묻는 순간, 핑계는 이미 들켰어.'],
+      en:["A hoodie can ship. A charger can ship. Your lingering can't.",
+          "They don't believe this excuse for a second. But they might still reply.",
+          "The moment you ask when to meet, the excuse is already blown."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 물건 이름 하나를 앞세워 만날 명분을 공식 발급한 거야. 진짜 용건은 그 뒤에 숨어 있어.',
+          '“{q}” — {hour}에 물건 얘기를 꺼내는 속도가 너무 빨라. 오늘 처음 떠오른 게 아니라 몇 번이나 쓰려다 만 문장이야.',
+          '“{q}” {len}글자에 {punct}. 물건은 진짜, 명분은 거짓. 그게 이 문장의 구성이야.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. You issued an official permit to meet them, with an item as the front.',
+          'Bringing up “{q}” at {hour} came out too fast. This is a draft you have tried before.',
+          '“{q}” — {len} chars, {punct}. Real item, fake errand. That is the whole structure.']
+    },
+    pool:{
+      ko:['“주말에 시간 돼”가 붙는 순간, 용건은 물건이 아니라 다시 만나고 싶다는 쪽으로 바뀜.',
+          '택배비 3,500원 아니면 커피 한 잔으로 여는 창구. 상대도 그 계산을 비슷하게 해.',
+          '빌린 건 돌려줘도 대화로 열어 본 창은 닫으면 먼저 닫는 사람이 항상 너야.',
+          '물건을 돌려주고 나면 너는 또 다른 핑계를 찾게 되어 있어. 그게 이 문장의 진짜 문제야.'],
+      en:["Add 'are you free this weekend?' and the errand is no longer the errand.",
+          "Shipping costs 3,500 won or a cup of coffee. They're doing the same math.",
+          "You can return a borrowed thing. A conversation-window you opened, you'll be the one to close first.",
+          "Once the item is returned, you'll go find another excuse. That's the real problem here."]
+    },
+    m:{expect:74, regret:68, guard:70, night:64}, rb:5
+  },
+
+  bait_apology: {
+    lo:68, hi:86, stamp:{ko:'답장 낚시', en:'REPLY FISHING'},
+    label:{ko:'사과인 척 답장 낚시형', en:'Apology Disguised as Bait'},
+    desc:{ko:'사과는 정중한데 끝에 붙은 질문이 너무 수상하다. 용서를 묻는 척 답장을 기다리는 타입.',
+          en:'A polite apology with a suspicious question attached. Asking forgiveness — fishing for a reply.'},
+    verdicts:{
+      ko:['사과와 재회는 세트가 아니야. 묶음으로 보내면 상대는 환불부터 찾아.',
+          '상대가 “미안해”라고 답하지 않으면, 너는 사과가 아니라 심판을 받고 싶었던 거야.',
+          '용서는 들을 수 있어도, 답장까지 같이 오지는 않아.'],
+      en:["Apology and reunion are sold separately. Bundle them and they'll ask for a refund.",
+          "If they don't say 'sorry back,' you never wanted an apology — you wanted a verdict.",
+          'You might hear forgiveness. The reply is not included.']
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. “미안” 뒤에 붙은 물음표 하나가 결국 이 문장의 진짜 목적지야.',
+          '“{q}” — {hour}에 사과를 다시 꺼내는 건, 용서가 아니라 그 사람 대답 한 번이 듣고 싶어서야.',
+          '“{q}” {len}글자에 {punct}. 사과문인데 문장 끝이 상대 쪽을 향해 열려 있어.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. The question mark hanging off "sorry" is the real destination.',
+          'Pulling “{q}” out again at {hour} is not about forgiveness — it is wanting to hear their voice one time.',
+          '“{q}” — {len} chars, {punct}. An apology, but the last line stays open toward them.']
+    },
+    pool:{
+      ko:['“그때 내가 서툴렀어”는 고백이지만, 상대는 “또 무슨 일인데”를 먼저 추측해.',
+          '사과는 짧을수록 진심인데 이 문장은 꽤 길어. 변명이 슬쩍 끼어든 증거야.',
+          '용서를 빌면서 “혹시 잘 지내?”를 붙이는 건 사과가 아니라 꼬리 물기야.',
+          '진심으로 미안하면 상대가 아무 말도 안 해도 버틸 수 있어야 하는데, 너는 이미 답장 화면을 켜 두고 있지.'],
+      en:["'Back then I was clumsy' is a confession, but they'll first guess 'what did you do now?'",
+          "A real apology is short. This one's long — a defense snuck into it.",
+          "Attaching 'so, how have you been?' to an apology isn't apologizing. It's bait.",
+          "If you were truly sorry, you'd survive their silence. You already have the reply screen open."]
+    },
+    m:{expect:66, regret:82, guard:40, night:72}, rb:7
+  },
+
+  stalker: {
+    lo:76, hi:93, stamp:{ko:'염탐 발각', en:'STORY STALKER'},
+    label:{ko:'새벽 염탐 들킴 직전형', en:'Caught Stalking Their Story'},
+    desc:{ko:'스토리가 먼저 도착했고, 그다음에 문자가 도착한 타입. 순서가 이미 들통났어.',
+          en:'The story view landed first, the message second. The order already gave you away.'},
+    verdicts:{
+      ko:['스토리 염탐은 기록이 안 남는 게 아니라, 상대가 “그 사람 왔다 갔다”로 이미 각인해.',
+          '“누구야”라고 묻는 순간, 상대는 방금 네가 스토리를 봤다는 걸 먼저 알아.',
+          '지금 보내면 상대는 새 사람 자랑을 세 문장으로 해 줄 거야.'],
+      en:["A story view doesn't disappear — they've already clocked 'they were here.'",
+          "Asking 'who's that' tells them you just watched their story.",
+          "Send it and you'll get a three-sentence showcase of the new person."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 스토리 본 시각과 이 문장의 시각이 너무 가까워. {hour}에 보내면 그냥 자백이야.',
+          '“{q}” — 질문인 척하지만 답은 정해져 있어. 네가 듣고 싶은 건 “아무도 아니야”야.',
+          '“{q}” {len}글자, {punct}. 검색 기록이 벌써 몇 줄째야.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. Your story-view timestamp and this message are way too close together.',
+          '“{q}” pretending to be a question. You already know the answer you want: "nobody."',
+          '“{q}” — {len} chars, {punct}. How many lines of search history is that now?']
+    },
+    pool:{
+      ko:['“새로 생긴 사람”을 묻는 문장은 질문이 아니라 최초 고백에 가까워.',
+          '팔로우 목록 한 칸 늘어난 거에 밤새 검색 기록이 열 줄 넘게 쌓였을 거야.',
+          '상대가 “응 새 사람이야”라고 답하면 너는 그 한 줄로 일주일을 못 자.',
+          '스토리는 24시간 뒤 사라지는데, 이 문장은 아마 1년은 남아.'],
+      en:["Asking about 'someone new' isn't a question — it's a first confession.",
+          "One new follower on their list probably cost you ten search tabs tonight.",
+          "If they answer 'yeah, new person,' that one line costs you a week of sleep.",
+          "The story vanishes in 24 hours. This message will last about a year."]
+    },
+    m:{expect:76, regret:84, guard:46, night:94}, rb:10
+  },
+
+  holiday: {
+    lo:74, hi:91, stamp:{ko:'명분 사냥', en:'EXCUSE HUNTING'},
+    label:{ko:'명분 사냥꾼형', en:'Holiday-Excuse Texter'},
+    desc:{ko:'생일, 새해, 해피뉴이어. 축하할 명분이 하나 생길 때마다 가장 먼저 나타나는 타입.',
+          en:'Birthday. New Year. Happy holidays. The first to appear whenever a reason to text exists.'},
+    verdicts:{
+      ko:['새해 첫 메시지의 절반은 “올해는 연락해도 되는 날인가” 확인용이야.',
+          '이 문장을 보내면 상대는 축하 이모지 하나로 답하고, 너는 그걸로 몇 달을 버텨.',
+          '생일은 1년에 한 번 오는데, 이 문장 준비는 몇 달 전부터 했을 거야.'],
+      en:["Half of every New Year text is really 'is it okay to talk to you this year?'",
+          "They'll reply with one celebratory emoji, and you'll survive on it for months.",
+          "A birthday comes once a year. You've been drafting this since months ago."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 축하인 척했지만 그 안에 “답장해 줘”가 면적으로 숨어 있어.',
+          '“{q}” — {hour}에 이 문장을 준비한다는 건 새해가 기다려진 게 아니라 그 사람이 기다려진 거야.',
+          '“{q}” {len}글자에 {punct}. 축하 문구치고 너무 정성스럽다. 정성의 목적지가 따로 있어.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. It looks like congratulations; underneath it says "please reply."',
+          'Preparing “{q}” at {hour} means you are waiting for them, not the holiday.',
+          '“{q}” — {len} chars, {punct}. Too carefully written for a greeting. The effort has another target.']
+    },
+    pool:{
+      ko:['“새해 복 많이 받아”는 “올해는 답장해 줄 거지?”를 공손하게 포장한 거야.',
+          '“2027”이라는 숫자를 직접 꺼냈다면, 새해는 구실이고 기다렸다는 쪽에 가까워.',
+          '1월 1일 0시에 보내는 메시지는 눈이 아니라 알림으로 큰 물건이야.',
+          '명절 인사는 1년에 몇 번뿐이야. 그걸 다 써 버리면 다음 건 또 뭘로 핑계 댈 건데?'],
+      en:["'Happy New Year' is 'you'll reply to me this year, right?' wrapped politely.",
+          'Bring up the year number directly and the holiday is just a cover story.',
+          'A message sent at 00:00 on January 1 is a fireworks display made of notification.',
+          "There are only so many holidays a year. Burn this excuse and what's left?"]
+    },
+    m:{expect:78, regret:74, guard:58, night:70}, rb:6
+  },
+
+  trigger: {
+    lo:70, hi:88, stamp:{ko:'기억 소환', en:'MEMORY TRIGGER'},
+    label:{ko:'노래·장소·기억 소환형', en:'Song, Movie & Place Trigger'},
+    desc:{ko:'“우리 노래 듣다가” “그 카페 지나가다가”. 일상 속 사물 하나가 그 사람을 다시 불러내는 타입.',
+          en:'"Heard our song." "Walked past our café." One ordinary thing keeps summoning them back.'},
+    verdicts:{
+      ko:['노래 하나에 그 사람이 통째로 소환되면, 이 문장은 그 노래를 상대에게도 다시 재생하는 일이야.',
+          '상대도 그 노래를 기억할 거야. 기억이 안 나도 이 문자 덕분에 기억하게 될 거고.',
+          '그 장소에 그 사람이 없는 게 아니라, 너 혼자 그 장소에 계속 서 있는 거야.'],
+      en:["One song summons all of them back — and this message replays that song for them too.",
+          "They remember the song. Even if they don't, this text will remind them.",
+          "They're not standing in that place. You're the one still standing there alone."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 노래 한 곡, 장소 하나로 그 사람을 전부 소환해 놓고 “그냥 생각나서”라고 포장했어.',
+          '“{q}” — {hour}에 이 노래가 떠올랐다면 오늘 하루 종일 네 라디오가 그 사람 고정이었던 거야.',
+          '“{q}” {len}글자에 {punct}. 사물은 핑계고, 그 사물에 붙은 기억이 진짜 발신자야.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. One song or one street summons them whole, wrapped in "just thought of you."',
+          'If “{q}” popped up at {hour}, your radio has been stuck on them all day.',
+          '“{q}” — {len} chars, {punct}. The thing is an excuse; the memory attached to it is the real sender.']
+    },
+    pool:{
+      ko:['노래는 기억의 저장 장치야. 그 노래를 틀지 말고 다른 걸 틀면 그 사람도 조금 조용해져.',
+          '그 카페 메뉴가 생각나는 게 아니라 그 카페에서 웃던 네가 생각나는 거야.',
+          '“우리 노래”라고 쓰는 순간 이미 상대도 그 노래를 자동으로 틀어.',
+          '기억은 사진보다 잔인해. 장면을 전부 고해상도로 재생해 주니까.'],
+      en:["A song is a memory drive. Put on a different one and they get a little quieter.",
+          "It's not the café menu you miss. It's the version of you laughing there.",
+          "Write 'our song' and their playlist queues it up automatically.",
+          "Memories are crueler than photos — they replay in full resolution."]
+    },
+    m:{expect:68, regret:78, guard:42, night:80}, rb:8
+  },
+
+  health: {
+    lo:72, hi:89, stamp:{ko:'관심 낚시', en:'CARE-FISHING'},
+    label:{ko:'아픈 척 관심 낚시형', en:'Health & Fake Concern'},
+    desc:{ko:'“아파?” “다쳤다는 거 진짜야?”. 걱정인 척하지만 진짜 목적은 상대가 아직 너에게 답할 이유를 찾아 주는 거야.',
+          en:'"Are you sick?" "You really got hurt?" Pretending to care, but the real goal is handing them a reason to reply.'},
+    verdicts:{
+      ko:['상대가 “괜찮아”라고 답하면 그 한 줄로 너는 하루가 충전돼. 그게 이 문장의 요금제야.',
+          '진짜 아픈 게 아니라 아픈 사람 옆에 있어 줄 명분이 없는 거야.',
+          '“병원 가 봤어?”까지 붙이면 걱정이 아니라 가족 면담 수준이야.'],
+      en:["If they answer 'I'm fine,' you'll recharge for the whole day. That's this message's subscription plan.",
+          "They're not really sick. You just lack a reason to stand beside a sick person.",
+          "Add 'did you see a doctor?' and it's not concern — it's a family meeting."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 걱정하는 문장인데 주어가 상대가 아니라 네 불안이야.',
+          '“{q}” — {hour}에 건강 얘기를 꺼내는 건 최근에 그 사람 소식을 봤다는 말이랑 같아.',
+          '“{q}” {len}글자에 {punct}. 물음표가 걱정인 척 대화 문을 열고 있어.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. Looks like worry for them, but the subject is your own anxiety.',
+          'Bringing up “{q}” at {hour} means you saw something about them recently.',
+          '“{q}” — {len} chars, {punct}. The question mark pretends to care and props the door open.']
+    },
+    pool:{
+      ko:['“아프지 않게 조심해”는 상대 몸보다 네가 다시 안부를 물을 수 있는 통로를 지키는 말이야.',
+          '상대가 감기 걸렸다는 걸 듣고 간호할 생각보다 “답장할 핑계 생겼다”가 먼저 떠올랐지?',
+          '정말 걱정된다면 약 한 봉지라도 보내거나 병원비를 얹어 줘. 말로만 하면 그건 걱정이 아니라 핑계야.',
+          '이 문장을 보내고 나면 너는 상대가 “고마워”라고 답할 때까지 알림을 세 번 확인해.'],
+      en:["'Take care of yourself' is less about their body and more about keeping a channel open for your next check-in.",
+          "When you heard they had a cold, did you think 'nursing' or 'finally, a reason to reply'?",
+          "If you're truly worried, send medicine or pay the bill. Words alone are just an excuse.",
+          "After sending this, you'll check your notifications three times waiting for 'thanks.'"]
+    },
+    m:{expect:74, regret:72, guard:50, night:76}, rb:6
+  },
+
+  pet: {
+    lo:66, hi:84, stamp:{ko:'동물원 핑계', en:'PET EXCUSE'},
+    label:{ko:'고양이·강아지·친구 핑계형', en:'Pet & Mutual Friend Excuse'},
+    desc:{ko:'“우리 고양이 보고 싶어할 거 같아서” “걔가 너 얘기 다시 해”. 강아지와 친구를 앞세워 대화를 여는 타입.',
+          en:'"I think our cat misses you." "They brought you up again." Leading with a pet or a mutual friend to open the door.'},
+    verdicts:{
+      ko:['고양이는 너보다 먼저 이별을 이해했을 텐데, 아직 가장 냉정한 건 그 고양이야.',
+          '친구 이름을 빌려도 결국 말하는 사람은 너야. 그 친구는 지금 이 대화가 불편해.',
+          '동물은 핑계가 될 수 있어도 대화 상대가 되어 주지는 못해.'],
+      en:["The cat understood the breakup before you did — and it's the calmest one in this chat.",
+          "Borrow your friend's name all you want, the person talking is still you. They're uncomfortable now.",
+          "A pet can be an excuse. It can't be the one replying."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 고양이·강아지·친구를 앞세웠는데, 그중 누구도 이 문장을 대신 쓰고 있지 않아.',
+          '“{q}” — {hour}에 이 이름을 꺼낸 건 그 존재가 보고 싶어서가 아니라 그 존재의 주인이 보고 싶어서야.',
+          '“{q}” {len}글자에 {punct}. 핑계의 주어는 동물인데, 문장의 주인은 너야.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. You led with the cat, the dog, or the friend — none of whom are typing.',
+          'Bringing up “{q}” at {hour} is not missing the pet. It is missing the person holding the leash.',
+          '“{q}” — {len} chars, {punct}. The excuse is an animal; the owner of the sentence is you.']
+    },
+    pool:{
+      ko:['“고양이가 너 보고 싶대”는 고양이 입장에서 할 수 없는 말을 네가 대신 지어낸 거야.',
+          '친구가 “너 얘기하더라”고 한 건 사실일 수도 있어. 그런데 그 말 꺼낸 건 너지, 친구가 아니야.',
+          '동물은 거짓말을 안 해. 거짓말하는 건 이 문장 쓰는 사람뿐이야.',
+          '사료값 얘기까지 붙이면 그건 핑계가 아니라 영수증 청구서야.'],
+      en:["'The cat misses you' is a line the cat can't say — you wrote it for them.",
+          "Maybe your friend did mention them. But you're the one repeating it, not the friend.",
+          "Animals don't lie. The only liar here is the person typing.",
+          "Bring up pet-food receipts and it stops being an excuse — it's an invoice."]
+    },
+    m:{expect:66, regret:64, guard:62, night:62}, rb:3
+  },
+
+  passive: {
+    lo:64, hi:84, stamp:{ko:'비꼬기 과다', en:'SNARK OVERLOAD'},
+    label:{ko:'비꼬는 질문 폭탄형', en:'Passive-Aggressive Question'},
+    desc:{ko:'“그래서?” “왜?” “말해 봐”. 답을 듣기 위한 질문이 아니라, 상대를 궁지에 몰아넣기 위한 질문.',
+          en:'"So?" "Why?" "Explain it." These aren\'t questions to hear an answer — they\'re questions to corner someone.'},
+    verdicts:{
+      ko:['상대는 답을 쓰다가 지워. 물음표가 많을수록 대답할 공간은 줄어들어.',
+          '이 문장을 보내면 상대가 답할 의무가 생긴다고 생각했겠지만, 실제로는 답할 마음이 먼저 사라져.',
+          '비꼬는 질문은 대화를 여는 게 아니라 취조실 문을 잠그는 거야.'],
+      en:["They'll type an answer and delete it. More question marks, less room to reply.",
+          "You think this puts them on the spot. It just gives them a reason to close the door.",
+          "A snarky question doesn't open a conversation. It locks the interrogation room."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 질문이 {qmark}개인데 듣고 싶은 답은 딱 하나야. “네 잘못이야”라고 말해 주길 바라고 있지?',
+          '“{q}” — {hour}에 이 질문을 골랐다면, 화가 난 게 아니라 답답해서 붙잡고 싶은 거야.',
+          '“{q}” {len}글자에 {punct}. 물음표가 많은데 묻는 척만 하고 있어.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. {qmark} question mark(s), yet there is only one answer you want: "I was wrong."',
+          'Choosing “{q}” at {hour} means you are not angry — you are cornered and grabbing for them.',
+          '“{q}” — {len} chars, {punct}. Lots of question marks, all pretending to ask.']
+    },
+    pool:{
+      ko:['“그래서 뭐 어쩌라고”는 질문이 아니라 방어벽이야. 상대는 그 벽에 부딪히고 그냥 나가 버려.',
+          '물음표 세 개는 대화 요청이 아니라 압박 카드야.',
+          '왜냐고 묻는 순간 너는 답을 생각할 권리를 상대에게서 빼앗고 싶었던 거야.',
+          '상대가 “미안”이라고 답하면 “그거 말고”라고 또 물을 타입이야. 그래서 그 사람은 답을 안 해.'],
+      en:["'So what am I supposed to do' isn't a question, it's a wall. They hit it and leave.",
+          "Three question marks is not a conversation request. It's a pressure card.",
+          "The moment you ask 'why,' you're trying to take away their right to explain.",
+          "If they say 'sorry' you'll ask 'what else?' You know that, so they won't answer."]
+    },
+    m:{expect:54, regret:66, guard:62, night:76}, rb:4
+  },
+
+  ultimatum: {
+    lo:74, hi:90, stamp:{ko:'마지막 경고', en:'FINAL NOTICE'},
+    label:{ko:'마지막 기회 협박형', en:'Ultimatum / Last Chance'},
+    desc:{ko:'“이게 마지막이야” “딱 한 번만 기회 줄게”. 시한폭탄을 들고 있는 척하지만, 실제로는 그 사람이 아직 불을 안 붙여서 안 터지는 거야.',
+          en:'"This is your last chance." Holding a timed bomb — except it\'s only ticking because they haven\'t lit it.'},
+    verdicts:{
+      ko:['마지막 기회라고 말하는 사람이 보통 세 번째 마지막을 준비하게 돼 있어.',
+          '상대가 “그래서 뭐 어쩌라고”라고 답하면 너는 아무 말도 못 하고 문을 못 잠글 거야.',
+          '진짜 마지막은 말로 하는 게 아니라 조용히 사라지는 거야.'],
+      en:["People who announce their last chance are already drafting the third one.",
+          "If they answer 'okay then what,' you won't have a line and you won't be able to lock the door.",
+          "A real last chance doesn't get announced. It disappears quietly."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 기한을 정해 놓고 상대가 못 미치길 바라는 마음이 문장마다 묻어 있어.',
+          '“{q}” — {hour}에 마감을 정한 건 상대를 재촉하기보다 내일의 나에게 책임을 미루는 거야.',
+          '“{q}” {len}글자에 {punct}. 협박장인데 마감이 붙어 있어.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. You set a deadline, but the one hoping they miss it is you.',
+          'Setting a cut-off at {hour} isn\'t pushing them — it\'s pushing the blame onto tomorrow-you.',
+          '“{q}” — {len} chars, {punct}. A threat letter with an expiry date attached.']
+    },
+    pool:{
+      ko:['“마지막”이라는 말이 들어간 문장은 보통 상대의 답장을 받을 때까지 몇 번이고 수정돼.',
+          '협박은 상대를 움직이지 않아. 그냥 상대가 무서워서 피하게 할 뿐이야.',
+          '“이번이 마지막 기회야”는 사실 “나 지금 너무 무서워서 혼자 못 견디겠어”의 번역이야.',
+          '기한을 오늘 밤으로 잡았다면, 그 시각을 지난 뒤에도 너는 알림을 끄지 못하고 있을 거야.'],
+      en:["Any sentence with 'last' in it gets edited again and again while waiting for a reply.",
+          "Threats don't move people. They just make people avoid you.",
+          "'This is your last chance' is really a translation of 'I'm terrified and can't hold this alone.'",
+          "Make the deadline tonight, and you'll still be staring at notifications after it passes."]
+    },
+    m:{expect:68, regret:80, guard:56, night:84}, rb:8
+  },
+
+  punct: {
+    lo:66, hi:86, stamp:{ko:'유령 핑', en:'GHOST PING'},
+    label:{ko:'점 하나·이모지 유령 핑', en:'Silent Punctuation & Ghost Ping'},
+    desc:{ko:'마침표 하나, 이모지 하나. 문장이 없는 게 아니라 문장을 다 지우고 마지막 한 글자만 남긴 타입.',
+          en:"A single period. One emoji. The message isn't missing — everything got deleted except the last thing."},
+    verdicts:{
+      ko:['상대는 이 점 하나를 보고 스크린샷을 찍은 다음 “뭐지?” 하며 한참 쳐다볼 거야.',
+          '마침표 하나는 대화 요청이 아니라 “먼저 말 걸어 봐”라는 신호탄이야.',
+          '이모지 하나로 끝내면 상대는 답장을 이모지로 받아칠지, 그냥 무시할지 진짜 고민해.'],
+      en:["They'll screenshot that single dot and stare at it for a while going 'what?'",
+          "One period isn't a conversation request — it's a flare saying 'you talk first.'",
+          "End on one emoji and they'll genuinely debate whether to reply with an emoji or ignore it."]
+    },
+    obs:{
+      ko:['“{q}” — {len}자에 {punct}. 문장을 다 지우고 마지막 한 글자만 남긴 거 보면, 그 전에 몇 개를 지웠는지가 진짜 내용이야.',
+          '“{q}” 하나를 {hour}에 보내려고 버티고 있다면, 그건 문자라기보다 알림 유도 장치야.',
+          '“{q}” {len}자. 보낼 말이 없어서가 아니라, 보낼 말이 너무 많아서 이 한 글자만 남은 거야.'],
+      en:['“{q}” — {len} char(s), {punct}. You deleted a whole sentence and left only the last mark. The deleted part is the real message.',
+          'Holding onto a “{q}” at {hour} is less of a text and more of a notification bait.',
+          '“{q}” — {len} char(s). Not because there was nothing to say — because there was too much, and this one mark is all that survived.']
+    },
+    pool:{
+      ko:['이모지 하나 보내는 데 걸린 시간은 아마 그 이모지가 만들어진 시간보다 길지 않을까.',
+          '“.”은 문장부호가 아니라 “먼저 말 걸어 봐”라는 뜻이야. 상대도 그 뜻을 알면 더 답을 안 해.',
+          '“ㅋ”이나 “ㅎ” 한 글자도 마찬가지야. 웃음이 아니라 실패한 대화의 꼬리야.',
+          '답장이 안 오면 너는 이 한 글자를 보낸 걸 몇 시간째 후회하게 될 거야.'],
+      en:["Picking one emoji probably took longer than the emoji itself has existed.",
+          "'...' isn't punctuation — it's a sign reading 'you say something first.' They'll read it that way, and stay quiet.",
+          "Same for a lone 'k' or 'lol.' It's not laughter. It's the tail of a failed conversation.",
+          "If no reply comes, you'll regret sending this one mark for hours."]
+    },
+    m:{expect:70, regret:66, guard:40, night:86}, rb:6
+  },
+
+  oneword: {
+    lo:58, hi:80, stamp:{ko:'한 글자 탐색', en:'ONE-SYLLABLE PROBE'},
+    label:{ko:'한 음절 탐색형', en:'One-Syllable Probe'},
+    desc:{ko:'“야” “어” “hey”. 한 글자에 숨은 감정은 백 개. 짧을수록 지운 자리가 많다는 뜻.',
+          en:'"Hey." "Yo." "Huh." One syllable, a hundred feelings. The shorter the text, the more drafts got deleted.'},
+    verdicts:{
+      ko:['한 글자를 고르는 데 걸린 20분을 상대는 모르지. 그런데 상대도 이 글자를 보고 똑같이 고민할 거야.',
+          '이 한 글자는 질문이 아니라 초인종이야. 상대가 무시하면 문 앞에 계속 서 있는 너만 남아.',
+          '“야” 한 글자에 모든 미련을 넣으면 상대는 그걸 다 읽어 내지 못하고 그냥 지나쳐.'],
+      en:["They'll never know the twenty minutes it took to pick that one syllable. They'll also stare at it for ten.",
+          "This isn't a question, it's a doorbell. If they don't answer, you're just standing outside.",
+          "Pack all of it into one syllable and they won't unpack it. They'll scroll past."]
+    },
+    obs:{
+      ko:['“{q}” — {len}글자에 {punct}. 이걸 보내기 전에 검은 입력창을 몇 번이나 비웠는지가 진짜 내용이야.',
+          '“{q}” 한 글자를 {hour}에 보낼 거면, 상대가 뭘 답해도 너는 이미 속으로 열 문장은 정해 놨을 거야.',
+          '“{q}” {len}글자, {punct}. 짧은 문장일수록 지운 자리가 많다는 뜻이야.'],
+      en:['“{q}” — {len} char(s), {punct}. How many times the empty input box got cleared is the real content.',
+          'Send a single “{q}” at {hour} and you will already have ten possible replies scripted in your head.',
+          '“{q}” — {len} char(s), {punct}. The shorter the text, the more drafts got deleted.']
+    },
+    pool:{
+      ko:['물음표가 없으면 상대는 답장할 이유를 못 찾아. 이 문장은 차라리 문 닫기 쪽에 가까워.',
+          '한 글자짜리 메시지일수록 상대는 “뭐지?” 하고 기록을 캐게 돼. 이미 읽었단 뜻이야.',
+          '마침표 하나가 문장보다 정직해. 너는 지금 쿨한 척을 하고 있는 거야.',
+          '대답이 한 글자로 돌아오면 너는 그걸로 오늘 밤을 다 쓸 거야. 그걸 상대는 알아.'],
+      en:["No question mark, no reason to reply. This is closer to closing a door.",
+          "The shorter the message, the more they'll dig through the history. They already read it.",
+          "One period is more honest than a whole sentence. You're playing it cool.",
+          "If one syllable comes back, you'll spend the whole night on it. They know."]
+    },
+    m:{expect:46, regret:60, guard:70, night:70}, rb:3
+  },
+
+  brag: {
+    lo:54, hi:76, stamp:{ko:'행복 과장', en:'BETTER OFF, HUH?'},
+    label:{ko:'잘 지내는 척 자랑형', en:'Self-Hyping & Moving-On Brag'},
+    desc:{ko:'“나 잘 지내” “요즘 너무 바빠서”. 잘 살고 있다는 걸 보여 주려고 애쓰는 만큼 아직 신경 쓰고 있다는 뜻.',
+          en:'"I\'m doing great." "So busy lately." The harder you show how well you\'re doing, the more it shows you care.'},
+    verdicts:{
+      ko:['상대는 “다행이다”라고 답하고 바로 넘길 거야. 그 답장이 제일 아플 수도 있어.',
+          '바쁘다는 말은 안 바쁜 사람도 해. 하지만 바쁘다는 걸 증명하러 문자를 쓰는 사람은 바쁘지 않은 거야.',
+          '새로 만났다는 말을 굳이 전하는 건 자랑이 아니라 “나도 괜찮아 보이지?” 묻는 거야.'],
+      en:["They'll say 'good for you' and scroll on. That reply might sting the most.",
+          "Busy people say they're busy. People who write a message to prove it aren't busy.",
+          "Announcing someone new isn't bragging — it's asking 'I seem fine, right?'"]
+    },
+    obs:{
+      ko:['“{q}” {len}글자에 {style}, {punct}. 잘 지내는 척하는 문장인데 왜 자꾸 상대 반응을 확인하게 될까.',
+          '“{q}” — {hour}에 이 자랑을 적고 있다면, 오늘 하루는 그 사람 생각보다 네 얼굴 보여 주는 데 더 쓴 거야.',
+          '“{q}” {len}글자에 {punct}. 문장이 “나 잘 살아”로 기울어져 있는데, 끝이 자꾸 상대 쪽을 봐.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. A sentence pretending to be fine — so why does it keep checking if they are watching?',
+          'Typing “{q}” at {hour} means today went more into showing your face than into being fine.',
+          '“{q}” — {len} chars, {punct}. It leans "I am thriving," yet the last line keeps glancing at them.']
+    },
+    pool:{
+      ko:['잘 지내는 사람은 그걸 문자로 발행하지 않아. 발행하는 순간 상대를 신경 쓰고 있다는 뜻이야.',
+          '“바빠서”는 이유가 아니라 방패야. 바쁜 게 아니라 그 사람보다 우선순위가 높은 척하고 싶은 거지.',
+          '새 사람을 언급하면 상대는 축하 대신 “그래서 뭐”라고 생각해. 자랑은 뜻대로 전달되지 않아.',
+          '진짜 잘 지내고 있다면 이 문장의 수신인에게 보고할 필요가 없어.'],
+      en:["People who are fine don't publish a bulletin about it. Pressing send means you still have a subscriber.",
+          "'I'm busy' is a shield, not a reason. You just want to rank above them for once.",
+          "Mention someone new and they won't congratulate — they'll think 'so what.'",
+          "If you're truly fine, you don't owe this recipient a status report."]
+    },
+    m:{expect:48, regret:56, guard:82, night:56}, rb:0
+  },
+
+  novel: {
+    lo:86, hi:99, stamp:{ko:'장문 주의', en:'WALL OF TEXT'},
+    label:{ko:'장문 자폭 소설가형', en:'Novel-Length Regret Draft'},
+    desc:{ko:'한 문장으로 시작했는데 읽어 보니 단편소설. 챕터가 길수록 상대는 도망간다.',
+          en:'Started as one sentence, ended up a short story. The more chapters, the faster they scroll.'},
+    verdicts:{
+      ko:['상대는 두 번째 문단에서 이미 스크롤을 내렸을 거야. 끝까지 읽는 건 너뿐이야.',
+          '이 장문을 보내면 상대의 답장은 “길게 썼네” 한 줄이 전부일 거야.',
+          '장문은 마음이 커서가 아니라 상대가 도망가지 못하게 문을 잠근 거야.'],
+      en:["They'd already scrolled away by paragraph two. You're the only one who read it to the end.",
+          "Send this essay and their entire reply will be 'that's a lot.'",
+          "A wall of text isn't a big heart — it's locking the door so they can't walk out mid-read."]
+    },
+    obs:{
+      ko:['“{q}”에서 시작했는데 {len}글자, {style}, {punct}. 문단마다 “마지막으로”가 붙어. 마지막이 세 번째면 그건 아직 끝이 아니라는 뜻이야.',
+          '“{q}” — {len}글자를 {hour}에 썼다면 오늘 밤 잠은 글자 수만큼 멀어졌어.',
+          '“{q}” 이하 {len}글자. 이건 문자라기보다 챕터 하나야.'],
+      en:['Starting at “{q}”, you reached {len} chars, {style}, {punct}. Every paragraph starts with "lastly." Third "lastly" means it is not over.',
+          'Writing {len} characters at {hour} means sleep is now as far away as the word count.',
+          '“{q}” and then {len} chars. This is less a text and more a chapter.']
+    },
+    pool:{
+      ko:['{len}자. 숏폼으로 치면 이미 30초 분량이야. 상대는 30초를 못 버텨.',
+          '장문은 감정의 양이 아니라, 상대가 도망가지 못하게 문을 잠근 행동이야.',
+          '읽는 사람은 세 문장마다 “그래서 뭘 어쩌라는 거지”를 생각하게 돼.',
+          '이걸 다 읽고도 상대가 한 줄로 답하면 너는 “그게 다야?”라고 또 장문을 쓸 거야.'],
+      en:["{len} characters — a 30-second short-form video by length. They won't last 30 seconds.",
+          "A wall of text isn't emotion's volume; it's locking the door so they can't walk out mid-read.",
+          "Every three sentences they think 'so what do you want me to do?'",
+          "If they reply in one line after all that, you'll write another essay: 'that's it?'"]
+    },
+    m:{expect:80, regret:96, guard:18, night:90}, rb:15
+  },
+
+  moved_on: {
+    lo:10, hi:30, stamp:{ko:'완전 졸업', en:'MOVED ON'},
+    label:{ko:'완전 졸업 상위 5%형', en:'Genuinely Calm Closure (Rare)'},
+    desc:{ko:'진짜로 정리된 타입. 이 문장을 쓰는 사람은 열 명 중 반 명도 안 돼. 온도가 낮아서 오히려 의심이 갈 정도.',
+          en:'Genuinely done. Fewer than half of ten people ever type this calm. So cool it looks suspicious.'},
+    verdicts:{
+      ko:['이건 보내도 돼. 다만 상대가 다시 흔들려도 너는 흔들리지 마.',
+          '지금까지 본 판독 중 손꼽히게 낮은 온도야. 이 정도면 상대가 오히려 어색해할 정도.',
+          '문장에 미련이 없어. 이건 이별이 아니라 다음 챕터의 첫 줄이야.'],
+      en:["You can send this one. Just don't wobble if they do.",
+          'Among the coldest readings yet. Calm enough to make them uncomfortable.',
+          "No lingering in the line. This isn't a breakup — it's the first line of the next chapter."]
+    },
+    obs:{
+      ko:['“{q}” {len}글자, {style}, {punct}. 질문도, 사과도, 명분도 없어. {hour}에 이걸 쓸 수 있다는 게 제일 놀라워.',
+          '“{q}” — 상대가 뭐라고 답하든 너의 하루가 흔들리지 않는 문장이야. 새벽에 쓰지 않은 티가 나.',
+          '“{q}” {len}글자에 {punct}. 미련이 안 묻어 있어서 오히려 눈을 여러 번 비비게 돼.'],
+      en:['“{q}” — {len} chars, {style}, {punct}. No question, no apology, no excuse. That you can write this at {hour} is the surprise.',
+          '“{q}” — whatever they answer, your day will not move. This is not a 3 a.m. line.',
+          '“{q}” — {len} chars, {punct}. So free of lingering it makes you rub your eyes.']
+    },
+    pool:{
+      ko:['질문도, 사과도, 명분도 없어. 상대가 뭐라고 해도 너의 하루가 흔들리지 않는 문장이야.',
+          '이미 다음 챕터를 3페이지쯤 넘긴 사람만 이런 문장을 쓸 수 있어.',
+          '진짜 졸업한 사람은 상대가 다시 연락해도 답장을 오늘 안 해도 되는 사람이야.',
+          '이 문장은 보내고 나서 알림을 안 봐도 되는 유일한 문장이야.'],
+      en:["No question, no apology, no excuse. Whatever they say, your day stays level.",
+          "Only someone three pages into the next chapter can write a line like this.",
+          "Real graduation is being able to leave their message unanswered for a day.",
+          "This is the one message you can send and never check the notifications for."]
+    },
+    m:{expect:12, regret:14, guard:86, night:12}, rb:-12
+  },
+
+  brainrot: {
+    lo:48, hi:77, stamp:{ko:'휴대폰 압수', en:'PHONE CONFISCATED'},
+    label:{ko:'해독 불가 뇌절형', en:'Cryptic Brain-Rot Draft'},
+    desc:{ko:'무슨 말인지 해독이 안 돼. 미안한데 이건 전 애인이 아니라 이비인후과나 수면클리닉에 보낼 문자임.',
+          en:"No idea what this says. Sorry — this isn't for an ex. It's for an ENT clinic or a sleep lab."},
+    verdicts:{
+      ko:['이 시간에 폰 붙잡고 이런 걸 치고 있다면 미련보다 수면 부족이 더 심각해.',
+          '보내면 상대는 읽지도 못하고 “뭐라는 거야” 하고 넘길 거야. 최소한 해독은 가능하게 써.',
+          '이건 문자라기보다 키보드에 앉아 있던 고양이가 밟은 흔적에 가까워.'],
+      en:["If you're holding your phone typing this at this hour, the real problem is sleep, not lingering.",
+          "Send it and they won't even read it — they'll just go 'what?' and scroll past.",
+          "This isn't a message so much as what the cat typed walking across your keyboard."]
+    },
+    obs:{
+      ko:['“{q}” {len}자, {style}, {punct}. 우리말도 외국어도 아니고 그냥 {hour}의 뇌 상태를 그대로 옮긴 문자열이야.',
+          '“{q}” — 이걸 해독하려고 잠깐 멈췄음. 혹시 지금 폰 액정에 이마 대고 쓴 거 아니지?',
+          '“{q}” {len}자에 {punct}. 이건 문장이 아니라 타이핑 사고 현장이야.'],
+      en:['“{q}” — {len} char(s), {style}, {punct}. Not Korean, not English — just a raw dump of your brain at {hour}.',
+          '“{q}” — I paused to decode this. Be honest: were you typing with your forehead?',
+          '“{q}” — {len} char(s), {punct}. This is not a sentence. This is a typing accident scene.']
+    },
+    pool:{
+      ko:['이건 상대가 읽어도 “뭐지?”밖에 안 나와. 차라리 “보고 싶어”가 3배는 설득력 있어.',
+          '웃기게 하고 싶었으면 성공했는데, 그게 애도인지 뇌절인지는 구분하자.',
+          '술 취했거나 잠이 안 오거나 둘 중 하나야. 둘 다라면 내일 아침에 이 문자 스크린샷과 함께 진지한 대화를 나누게 될 거야.',
+          '휴대폰 내려놓고 물 한 컵 마시고 이불 덮어. 이 문장은 내일의 너도 해독 못 해.'],
+      en:["They'll get 'what?' out of this. Honestly, 'I miss you' has three times the persuasion.",
+          "It's hilarious, sure — but let's separate 'comedy' from 'grief.'",
+          "You're either drunk or sleepless. If both, tomorrow you'll have a serious talk with your screenshots.",
+          "Phone down, a glass of water, blanket. Even tomorrow-you won't decode this."]
+    },
+    m:{expect:52, regret:58, guard:44, night:74}, rb:2
+  }
+};
+
+var ARCH_ORDER = ['rage','petty_curse','blame','cold_cut','fake_blessing','drunk','begging','miss','night_wait','weather','excuse','bait_apology','stalker','holiday','trigger','health','pet','passive','ultimatum','punct','oneword','brag','novel','moved_on','brainrot'];
+
+/* =====================================================================
+   ANALYZER — 25 archetypes, deterministic hash + linguistic signals,
+   100% client-side. No network, no storage.
    ===================================================================== */
 function escapeRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
-function hitToken(textRaw, textLower, tok, lang, exact){
-  if (tok === '?' || tok === '？') return /[?？]/.test(textRaw);
-  if (lang === 'en') {
-    var re = new RegExp('\\b' + escapeRe(tok.toLowerCase()) + '\\b', 'i');
-    return re.test(textLower);
-  }
-  if (exact && exact[tok]) {
-    var re2 = new RegExp('(^|[^가-힣])' + escapeRe(tok) + '($|[^가-힣])');
-    return re2.test(textRaw);
-  }
-  return textRaw.indexOf(tok) !== -1;
-}
+function isAsciiToken(t){ return /^[a-z0-9' ]+$/i.test(t); }
 
-function hasFinalConsonant(word){
-  if (!word) return false;
-  var ch = word.charCodeAt(word.length - 1);
-  if (ch < 0xAC00 || ch > 0xD7A3) return false;
-  return (ch - 0xAC00) % 28 !== 0;
-}
-function josa(word, withB, withoutB){
-  return word + (hasFinalConsonant(word) ? withB : withoutB);
-}
-
-function politeEnding(text){
-  var parts = text.split(/[\s,.!?~…\"'“”‘’()]+/).filter(Boolean);
-  var count = 0, sample = '';
-  for (var i = 0; i < parts.length; i++) {
-    if (/(요|습니다|세요|이에요|예요|해요|어요|아요)$/.test(parts[i])) {
-      count++;
-      if (!sample) sample = parts[i];
+function matchTokens(text, low, tokens, boundaryTokens){
+  var out = [];
+  if (!tokens) return out;
+  for (var i = 0; i < tokens.length; i++) {
+    var t = tokens[i];
+    if (!t) continue;
+    if (isAsciiToken(t)) {
+      var re = new RegExp('(^|[^a-z0-9])' + escapeRe(t.toLowerCase()) + '([^a-z0-9]|$)');
+      if (re.test(low)) out.push(t);
+    } else if (boundaryTokens && boundaryTokens.indexOf(t) !== -1) {
+      var b = new RegExp('(^|[^가-힣])' + escapeRe(t) + '(은|는|이|가|을|를|도|만|의|과|와|랑|좀|$|[^가-힣])');
+      if (b.test(text)) out.push(t);
+    } else if (text.indexOf(t) !== -1) {
+      out.push(t);
     }
   }
-  return { count: count, sample: sample };
+  return out;
 }
 
-function clampScore(v, lo, hi){
-  if (lo == null) lo = 8;
-  if (hi == null) hi = 98;
-  return Math.max(lo, Math.min(hi, Math.round(v)));
+function matchRe(text, re, flags){
+  var m = text.match(new RegExp(re.source, flags || re.flags));
+  return m ? m : [];
 }
 
 function hashString(str){
@@ -782,152 +1623,236 @@ function maskQuote(t){
 
 function tierOf(total, lang){
   var t = LANG_DATA[lang].tiers;
-  if (total >= 80) return t.t80;
-  if (total >= 60) return t.t60;
-  if (total >= 40) return t.t40;
-  if (total >= 20) return t.t20;
+  if (total >= 86) return t.t86;
+  if (total >= 70) return t.t70;
+  if (total >= 54) return t.t54;
+  if (total >= 38) return t.t38;
   return t.t0;
 }
 
-/* ---------- diagnostic lines: Korean ---------- */
-function linesKo(f){
-  var lines = [];
-  function add(p, s){ lines.push({ p: p, s: s }); }
-  var found = f.found, text = f.text;
-
-  if (f.elapsedLine) add(95, f.elapsedLine);
-
-  if (f.hasApology) {
-    if (text.indexOf('그때') !== -1) add(90, '“그때”라는 말이 붙은 순간, 사과는 변명 쪽으로 반 발짝 넘어갔어.');
-    else add(88, '“미안”이라는 세 글자를 꺼냈다면, 그 말은 이미 머릿속에서 열 번쯤 다시 쓴 문장이야.');
+/* ---------- speech style ---------- */
+function speechStyle(text, lang){
+  if (lang === 'en') {
+    if (!/[a-z]/i.test(text)) return 'none';
+    var politeEn = /\b(please|would you|could you|can you|thank you|excuse me|kindly)\b/i.test(text);
+    var casualEn = /\b(u|ur|r|hey|yo|wanna|gonna|gotta|dude|bro|babe|fuck|shit|yo)\b/i.test(text);
+    if (politeEn && casualEn) return 'mixed';
+    if (politeEn) return 'polite';
+    return 'casual';
   }
-  if (f.hasExcuse) {
-    var exTok = found.excuse[0];
-    add(92, '“' + josa(exTok, '을', '를') + '” 앞세운 건 만날 명분을 공식 발급한 거야. 진짜 용건은 그 뒤에 숨어 있어.');
+  if (!/[가-힣A-Za-z0-9]/.test(text)) return 'none';
+  var parts = text.split(/[\s,.!?~…"'“”‘’()·ㅋㅎㅠㅜ]+/).filter(Boolean);
+  var polite = 0, casual = 0;
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i];
+    if (/(요|습니다|세요|이에요|예요|해요|어요|아요|니다|까요|나요|는데요|거든요|네요)$/.test(p)) polite++;
+    else if (/(야|어|아|지|냐|니|라|자|마|래|게|잖아|거든|는데|었어|았어|였어|할게|줄게|거야|다|까|함|임|됨)$/.test(p)) casual++;
   }
-  if (f.hasCare) {
-    var careTok = found.care[0];
-    if (['밥', '먹어', '챙겨'].indexOf(careTok) !== -1)
-      add(87, '“' + careTok + '” 챙기라는 말 밑에 “그거 말고는 할 말이 없어서 미안”이 깔려 있어.');
-    else
-      add(86, '“' + josa(careTok, '을', '를') + '” 걱정하는 척했지만, 사실은 네가 먼저 안부를 묻고 싶었던 거야.');
-  }
-  if (f.hasDirect) {
-    add(85, '“' + found.direct[0] + '” — 가볍게 나온 말이 아니라 참다가 지쳐서 나온 말이야. 그 무게는 보내는 너와 읽는 상대가 나눠 들어야 해.');
-  }
-  if (f.hasReconnect) {
-    var rcTok = found.reconnect[0];
-    add(82, '“' + josa(rcTok, '은', '는') + '” 질문이 아니라 캘린더에 네 이름을 다시 넣고 싶다는 신청서야.');
-  }
-  if (f.hasQ) {
-    if (f.qCount >= 2) add(80, '물음표가 ' + f.qCount + '개. 질문을 이어 붙이면 상대는 답장을 쓸 자리를 찾기 더 어려워져.');
-    else add(79, '물음표로 끝냈지만 진짜 묻는 건 하나야. “나 아직 거기 있어?”');
-  }
-  if (f.hasThinking) {
-    if (text.indexOf('갑자기') !== -1) add(78, '“갑자기 생각나서”는 거짓말이야. 그 생각은 최소 몇 시간째 네 머릿속에 상주 중이었어.');
-    else add(77, '“생각”이라는 단어를 꺼냈다면, 오늘 하루 중 그 생각이 안 난 시간을 세는 게 더 빠를 거야.');
-  }
-  if (f.hasClosure) {
-    var clTok = found.closure[0];
-    add(84, '“' + josa(clTok, '은', '는') + '” 한 마디. 쿨한 척이지만, 그 한 마디를 고르는 데 몇 분이 걸렸는지는 상대가 몰라.');
-  }
-  if (f.hasTime) {
-    var tmTok = found.timeCue[0];
-    add(75, '“' + tmTok + '”' + (hasFinalConsonant(tmTok) ? '이라는' : '라는') + ' 말은 문장을 부드럽게 들리게 하지만, 실제로는 그 시간 동안 네가 혼자였다는 뜻이야.');
-  }
-  if (f.hasMask) {
-    if (f.maxLaugh >= 4) add(74, '“' + f.longLaugh + '” 길이만큼 여유롭다는 건 이미 다 보여. 웃음이 길수록 문장은 더 조심스러워 보여.');
-    else add(73, '“ㅋ”을 붙인다고 쿨해 보이지는 않아. 덜 긁힐까 싶어서 두른 붕대처럼 보여.');
-  }
-  if (f.ellCount) {
-    if (f.ellCount >= 2) add(72, '말줄임표가 ' + f.ellCount + '군데. 고민한 흔적이 문장보다 길어.');
-    else add(71, '말줄임표는 말을 아낀 게 아니라 “누르지 마”라는 빨간불이야.');
-  }
-  if (f.polite.count) {
-    add(70, '갑자기 “' + f.polite.sample + '”처럼 존댓말이 섞였어. 둘 사이에 누가 먼저 세운 거리감인지 애매해졌어.');
-  }
-  if (f.exCount) add(69, '느낌표가 ' + f.exCount + '개. 감정이 문장보다 먼저 달려 나갔어.');
-  if (f.isVeryLong) add(76, f.len + '자 장문. 상대는 끝까지 읽기 전에 이미 마음의 문을 닫았을 확률이 높아.');
-  else if (f.isLong) add(68, f.len + '자. 장문은 감정의 양이 아니라 상대가 도망가지 못하게 문을 잠근 거야.');
-  if (f.isShort) add(67, f.len + '자 안에 다 담았네. 길이를 줄인 만큼 후회는 길어졌겠다.');
-  if (f.hasGreeting) add(66, '“안녕” 한 마디로 문을 두드렸어. 문이 열릴지 닫힐지는 상대가 정하는 거야.');
-  if (f.night >= 72) add(64, '밤 11시가 넘으면 이 문장의 온도는 두 배로 읽혀. 보낼 거면 오전 열한 시에 다시 읽어 보고.');
-
-  if (!lines.length) {
-    add(52, '딱히 튀는 키워드는 없는데, 그게 오히려 밤새 지우고 다시 쓰고 있다는 증거일 수 있어.');
-    add(50, '문장은 깔끔한데 마음은 그렇지 않은 타입. 덜 보낸 만큼 더 남아 있을 수도 있어.');
-  }
-  return lines;
+  if (polite && casual) return 'mixed';
+  if (polite) return 'polite';
+  if (casual) return 'casual';
+  if (/[가-힣A-Za-z]/.test(text)) return 'casual';
+  return 'none';
 }
 
-/* ---------- diagnostic lines: English ---------- */
-function linesEn(f){
-  var lines = [];
-  function add(p, s){ lines.push({ p: p, s: s }); }
-  var found = f.found, text = f.text, low = f.textLower;
+function styleWord(style, lang){
+  if (lang === 'en') {
+    return style === 'polite' ? 'polite register' : style === 'mixed' ? 'mixed register' : style === 'none' ? 'no real syntax' : 'casual tone';
+  }
+  return style === 'polite' ? '존댓말' : style === 'mixed' ? '반말·존댓말 혼용' : style === 'none' ? '말투 없음' : '반말';
+}
 
-  if (f.elapsedLine) add(95, f.elapsedLine);
+function hourLabel(hour, lang){
+  if (lang === 'en') {
+    if (hour === 0) return 'midnight';
+    if (hour < 12) return hour + ' a.m.';
+    if (hour === 12) return 'noon';
+    return (hour - 12) + ' p.m.';
+  }
+  if (hour === 0) return '자정 12시';
+  if (hour <= 4) return '새벽 ' + hour + '시';
+  if (hour <= 7) return '이른 아침 ' + hour + '시';
+  if (hour <= 11) return '오전 ' + hour + '시';
+  if (hour === 12) return '낮 12시';
+  if (hour <= 17) return '오후 ' + (hour - 12) + '시';
+  if (hour <= 20) return '저녁 ' + hour + '시';
+  return '밤 ' + hour + '시';
+}
 
-  if (f.hasApology) {
-    if (low.indexOf('back then') !== -1) add(90, '“Back then” is the exact moment an apology quietly turns into an explanation.');
-    else add(88, 'If “sorry” made the cut, this is a line you\'ve already rewritten ten times in your head.');
+function buildPunctWord(s){
+  var ko = s.lang !== 'en';
+  var bits = [];
+  if (s.emojiCount && !s.hasWords) return ko ? '이모지 ' + s.emojiCount + '개' : s.emojiCount + ' emoji' + (s.emojiCount > 1 ? 's' : '');
+  if (s.qCount) bits.push(ko ? '물음표 ' + s.qCount + '개' : s.qCount + ' question mark' + (s.qCount > 1 ? 's' : ''));
+  if (s.exCount) bits.push(ko ? '느낌표 ' + s.exCount + '개' : s.exCount + ' exclamation mark' + (s.exCount > 1 ? 's' : ''));
+  if (s.ellCount) bits.push(ko ? '말줄임표 ' + s.ellCount + '개' : (s.ellCount > 1 ? s.ellCount + ' ellipses' : 'an ellipsis'));
+  if (s.emojiCount && s.hasWords) bits.push(ko ? '이모지 ' + s.emojiCount + '개' : s.emojiCount + ' emoji' + (s.emojiCount > 1 ? 's' : ''));
+  if (!bits.length) {
+    if (s.jamoRuns.length) return ko ? '자음 반복' : 'jamo spam';
+    return ko ? '마침표 없음' : 'no punctuation';
   }
-  if (f.hasExcuse) {
-    var exTok = found.excuse[0];
-    add(92, 'Leading with “' + exTok + '” is an officially issued excuse to see them. The real reason is hiding right behind it.');
-  }
-  if (f.hasCare) {
-    var careTok = found.care[0];
-    if (['eating', 'ate yet', 'eat well', 'have you eaten', 'did you eat', 'have you had'].indexOf(careTok) !== -1)
-      add(87, '“' + careTok + '” is a care package with a note tucked underneath: “I didn\'t know what else to say.”');
-    else
-      add(86, '“' + careTok + '” sounds like concern, but really you just wanted to be the one who asks first.');
-  }
-  if (f.hasDirect) {
-    add(85, '“' + found.direct[0] + '” didn\'t come from nowhere — it came from holding it in too long. That weight gets split between you and whoever reads it.');
-  }
-  if (f.hasReconnect) {
-    var rcTok = found.reconnect[0];
-    add(82, '“' + rcTok + '” isn\'t a question. It\'s an application to put your name back on their calendar.');
-  }
-  if (f.hasQ) {
-    if (f.qCount >= 2) add(80, f.qCount + ' question marks. Stacked like that, it leaves them nowhere easy to stand and answer.');
-    else add(79, 'It ends on a question mark, but the only real question is: “Are you still there?”');
-  }
-  if (f.hasThinking) {
-    if (low.indexOf('out of nowhere') !== -1 || low.indexOf('suddenly') !== -1)
-      add(78, '“Out of nowhere” is a lie. That thought has been living in your head for hours.');
-    else
-      add(77, 'You said “' + found.thinking[0] + '” — count how many minutes today it didn\'t cross your mind. That number is smaller than you think.');
-  }
-  if (f.hasClosure) {
-    var clTok = found.closure[0];
-    add(84, '“' + clTok + '” — one word. Effortlessly cool, except only you know how long it took to pick it.');
-  }
-  if (f.hasTime) {
-    var tmTok = found.timeCue[0];
-    add(75, '“' + tmTok + '” softens the wording, but it also tells on you: that\'s another stretch of the night you spent alone.');
-  }
-  if (f.hasMask) {
-    if (f.maxLaugh >= 4) add(74, 'That much “' + f.longLaugh + '” isn\'t chill — the longer the laugh, the more careful the sentence.');
-    else add(73, '“' + (f.longLaugh || 'lol') + '” doesn\'t make it look casual. It reads like a bandage wrapped around something still stinging.');
-  }
-  if (f.ellCount) {
-    if (f.ellCount >= 2) add(72, f.ellCount + ' sets of dots. The hesitating took longer than the sentence.');
-    else add(71, 'The ellipsis isn\'t holding back — it\'s a red light that says “don\'t press it.”');
-  }
-  if (f.exCount) add(69, f.exCount + ' exclamation mark' + (f.exCount > 1 ? 's' : '') + '. The feeling got out ahead of the words.');
-  if (f.isVeryLong) add(76, f.len + ' characters. They\'ll decide how they feel long before they reach the end of it.');
-  else if (f.isLong) add(68, f.len + ' characters. A long message isn\'t more feeling — it\'s locking the door so they can\'t walk out mid-read.');
-  if (f.isShort) add(67, f.len + ' characters, all of it. Shortened the length, didn\'t shorten the regret.');
-  if (f.hasGreeting) add(66, 'One “' + found.greeting[0] + '” to knock on the door. Whether it opens is their call now.');
-  if (f.night >= 72) add(64, 'After 11 p.m., every line reads twice as heavy. If you\'re sending it at all, re-read it at eleven in the morning.');
+  return bits.join(ko ? '·' : ' + ');
+}
 
-  if (!lines.length) {
-    add(52, 'No obvious keywords — which is its own tell. You\'ve been deleting and retyping this all night.');
-    add(50, 'Clean sentence, not-so-clean heart. What you left unsaid may still be in there.');
+/* ---------- detectors (return matched token arrays) ---------- */
+
+var RAGE_KO_RE = /(시+발|씨+발|씨빨|시팔|씨팔|씹+|병신|뻉신|개새끼|개새|개년|개놈|개같|좆+|좆같|꺼져|꺼지|닥쳐|닥치|썅|염병|미친놈|미친년|미친새|빡치|빡쳐|열받|화나|화가 나|짜증|한심|멍청|등신|ㅅㅂ|ㅆㅂ|ㅄ|ㄲㅈ)/g;
+var RAGE_EN_RE = /\b(fuck\w*|shit\w*|bitch\w*|bastard\w*|asshole\w*|stfu|screw you|piss off|dumbass|idiot|moron|jackass|wtf|ffs|die|hate you|i hate you|go to hell)\b/gi;
+
+var PETTY_KO_RE = /(똥|오줌|방귀|코딱지|바퀴벌레|쓰레기|개소리|헛소리|먹어라|먹도록|처먹|마셔라|뒤져|뒈져|지랄|미쳤|미치겠|정신차|정신 차|돌았|재수없|역겨|구질|찌질|한심|멍청|등신|닳아|부레|토나와|극혐|혐오|똥싸|꼴값|꼴같|급식|초딩)/g;
+var PETTY_EN_RE = /\b(eat shit|poop|trash|clown|pathetic|disgusting|gross|loser|weirdo|go eat|rot in|eat dirt|stupid|ugly|lame|smell|braindead|brainrot)\b/gi;
+
+var DRUNK_KO_TOKENS = ['술','취했','취해','취한','한잔','맥주','소주','와인','양주','폭탄주','필름','만취','자냐','ㅁ해','ㅁㅊ','ㅇㅇ','ㅇㅅㅇ','머해','뭐하냐','어디냐','잠깐만'];
+var DRUNK_EN_TOKENS = ['drunk','wasted','tipsy','hammered','beer','vodka','whiskey','soju','drank','drinking','booze','alcohol','hjg','asdf','sdfg','qwer','zxcv','lololol','lmao','lmfao'];
+
+var BEGGING_KO_TOKENS = ['돌아와','돌아와줘','돌아와 줘','제발','사랑해','다시 만나','다시 만나줘','다시 시작','재회','만나줘','안아줘','한 번만','한번만','기회를','놓지 마','놓지마','가지 마','가지마','떠나지 마','떠나지마','미칠 것 같','너 없이','너없이','한 번 더','다시 한번','다시 한 번','보내지 마','취소해','용서해 줘','용서해줘'];
+var BEGGING_EN_TOKENS = ['come back','please','love you','i love you','take me back','try again','want you back','one more chance','give me one more','need you','don\'t leave','dont leave','stay with me','can we try','without you','beg'];
+
+var TRIGGER_KO_TOKENS = ['노래','카페','바다','술집','영화','드라마','그곳','그 길','그길','버스','지하철','그 식당','그집','그 집','우리 동네','산책','공원','우리 노래','사진관','그 자리','그 골목','첫 데이트','그때 그'];
+var TRIGGER_EN_TOKENS = ['song','cafe','coffee shop','beach','our place','that place','movie','drama','bus stop','subway','park','our street','our song','playlist','the place we','our spot'];
+
+var MISS_KO_TOKENS = ['보고싶','보고 싶','그리워','그립','생각나','생각이 나','꿈에','꿈에서','꿈 꿨어','떠올라','자꾸 떠','아직도 기억','기억나','그때 생각'];
+var MISS_EN_TOKENS = ['miss you','i miss','miss your','thinking of you','think of you','thought of you','dreamt','dream about','dreamed','memories','remember you','nostalgia','still think about','popped into my head','on my mind'];
+
+var WAIT_KO_TOKENS = ['안 자?','자고 있어?','집이야?','어디야','뭐하고 있어','뭐 하고 있어','잠들었어?','생존신고','생존 신고','자?','자니'];
+var WAIT_EN_TOKENS = ['u up','you up','u awake','you awake','wyd','what r u doing','what are you doing','still awake','you asleep','u asleep','you still up','you there','u there','you around','you free'];
+
+var WEATHER_KO_TOKENS = ['밥','먹었','먹어','챙겨','추워','추우','감기','눈이 와','눈와','비 와','비와','우산','날씨','일교차','따뜻하게','물 마셔','잘 먹어','식사','끼니','빨리 추워','얼었'];
+var WEATHER_EN_TOKENS = ['cold','rain','snow','freezing','weather','eating','ate yet','have you eaten','did you eat','eat well','umbrella','stay warm','wear a coat','catch a cold','have you had lunch','have you had dinner','how are you','how have you been','how\'s it going','how are things'];
+
+var EXCUSE_KO_TOKENS = ['짐','옷','충전기','카드','돈','계좌','택배','후드티','후디','재킷','자켓','코트','스웨터','니트','책','파일','과제','빌린','빌려','돌려줄','돌려주','돌려 드','물건','이어폰','에어팟','열쇠','송금','정산','보관','맡긴','가져갈게','가져다줄','놓고 간','두고 간','찾으러','수거','반납'];
+var EXCUSE_KO_BOUNDARY = ['짐','옷','카드','돈','책','코트','니트'];
+var EXCUSE_EN_TOKENS = ['hoodie','hoody','charger','stuff','my things','your things','keys','jacket','sweater','clothes','book','package','parcel','umbrella','earbuds','airpods','money','cash','transfer','owe','return','give back','drop off','pick up','borrowed','left at my','left something','belongings','coat'];
+
+var BLAME_KO_TOKENS = ['네 탓','너 탓','너 때문에','네 때문에','너 때문','이기적','네가 그랬','네가 다','네 잘못','너 잘못','가스라이팅','네 문제','너 문제','네가 만든','너가 만든','네가 망친','너가 망친','다 너 때문'];
+var BLAME_EN_TOKENS = ['your fault','because of you','selfish','you made me','you ruined','it\'s all you','you did this','your problem','you caused','blame you','you broke'];
+
+var APOLOGY_KO_TOKENS = ['미안','잘못','서툴','후회','사과','용서','반성','어렸','그때','내가 너무','변명','잘해주지','못해줘서','이해해줘','봐줘','철들','부족했'];
+var APOLOGY_EN_TOKENS = ['sorry','my bad','apologize','apologise','regret','forgive','messed up','my fault','shouldn\'t have','should have been','wasn\'t better','wasn\'t enough','back then','i was wrong','immature','too young','i wasn\'t'];
+
+var STALK_KO_TOKENS = ['누구','스토리','인스타','인스타그램','팔로우','팔로워','새로','프사','프로필','사진','댓글','좋아요','하트','염탐','비공개','계정','맞팔','언팔','새 남자','새 여자','새남자','새여자','새사람','새 사람'];
+var STALK_EN_TOKENS = ['story','insta','instagram','following','follower','new guy','new girl','new bf','new gf','profile pic','pfp','liked','comments','who\'s that','who is that','who is she','who is he','stalking','stalked','saw your story','private account','new person'];
+
+var HOLIDAY_KO_TOKENS = ['생일','새해','해피뉴이어','복 많이','복많이','명절','추석','설날','크리스마스','연말','2027','2026','메리 크리스마스'];
+var HOLIDAY_EN_TOKENS = ['birthday','hbd','new year','happy new year','merry christmas','xmas','christmas','holidays','2027','2026','new years'];
+
+var HEALTH_KO_TOKENS = ['아프','아파','다치','병원','건강','감기','몸은 괜찮','괜찮아?','많이 아','몸조리','약 먹','푹 쉬','입원'];
+var HEALTH_EN_TOKENS = ['sick','hospital','hurt','injury','injured','get well','feel better','health','take medicine','clinic','are you okay','you ok','you okay'];
+
+var PET_KO_TOKENS = ['고양이','강아지','냥이','댕댕','멍멍','친구','산책','사료','동물','보호소'];
+var PET_EN_TOKENS = ['dog','cat','kitten','puppy','mutual friend','our friend','friend said','shelter'];
+
+var ULTIMATUM_KO_TOKENS = ['마지막','기회','딱 한 번','오늘 안에','답장 안 하면','지금 말해','마지막으로','최후통첩','3일 안에','삼일 안에'];
+var ULTIMATUM_EN_TOKENS = ['last chance','final chance','last warning','ultimatum','one last chance','last time','final notice','reply or','by tonight or'];
+
+var PASSIVE_KO_TOKENS = ['그래서','왜','말해','답장','어쩌라고','뭐 어쩌','대답해','말 좀 해','이유가 뭐','어떻게 그럴','감히'];
+var PASSIVE_EN_TOKENS = ['why','explain','answer me','so what','and then','how could you','seriously','wow'];
+
+var BRAG_KO_RE = /(나\s*잘\s*지내|잘\s*지내고\s*있|잘\s*살고\s*있|바빠|바빠서|새로\s*만|새\s*사람|새\s*남자|새\s*여자|새로\s*시작|승진|성공|잘\s*풀려|요즘\s*좋아|더\s*좋아졌|만난지|새\s*프로젝트|잘나가|잘\s*나가)/g;
+var BRAG_EN_TOKENS = ['doing great','better without','moved on','seeing someone','so busy','busy lately','killing it','thriving','upgraded','doing amazing','new job','promotion','living my best','doing fine without','happy without'];
+
+var BLESS_KO_RE = /(행복해|행복하|행복했으면|잘 살아|잘살아|좋은 사람|좋은사람|잘 만나|행복하게|좋은 곳|좋은곳)/g;
+var BLESS_EN_TOKENS = ['be happy','wish you well','wish you the best','hope you\'re happy','hope you are happy','have a good life','hope you smile','someone better','good person','be well'];
+
+var COLD_KO_RE = /(끝|차단|다신|다시는|연락하지 마|연락하지마|답장하지 마|답장하지마|끝내자|끝낼게|손절|이제 끝|진짜 끝|완전 끝)/g;
+var COLD_EN_TOKENS = ['blocked','block you','never again','done','cut off','no contact','cut you off','it\'s over','its over','we\'re done','were done','goodbye forever','over forever','don\'t contact','dont contact','leave me alone','stop texting'];
+
+var MOVED_KO_TOKENS = ['고마웠','고마워','고맙','감사','수고했','수고하셨','수고','잘 가','잘가','안녕','peace','행복했어','그동안','그만하자','그만해','그만','정리하자','정리됐','잘 지내','연락 안 할게','연락 안할게','미련 없','후회 없','덕분에'];
+var MOVED_EN_TOKENS = ['thank','thanks','grateful','appreciate','take care','good luck','goodbye','bye','peace','farewell','adios','wish you luck','it was nice','we\'re good','were good','all good','no worries','got it','understood','moving on','i\'m fine','im fine','it\'s fine','its fine','no need','don\'t worry about me','dont worry about me','take it easy','enjoy','stay well','be well','have fun'];
+
+var ONEWORD_TOKENS = ['야','어','응','아','음','헐','흠','hey','hi','yo','sup','ok','kay','k','kk','hmm','huh','what','wow','oh','ah'];
+
+/* ---------- rule evaluation ---------- */
+
+function evaluateRules(text, low, s){
+  var hits = {};
+  var r;
+
+  r = matchRe(text, RAGE_KO_RE, 'g'); hits.rage = r.slice();
+  var rageEnText = text.replace(/eat\s+shit/ig, ' ');
+  var r2 = matchRe(rageEnText, RAGE_EN_RE, 'gi'); hits.rage = hits.rage.concat(r2);
+
+  r = matchRe(text, PETTY_KO_RE, 'g'); hits.petty_curse = r.slice();
+  var p2 = matchRe(text, PETTY_EN_RE, 'gi'); hits.petty_curse = hits.petty_curse.concat(p2);
+
+  hits.begging = matchTokens(text, low, BEGGING_KO_TOKENS).concat(matchTokens(text, low, BEGGING_EN_TOKENS));
+  if (/다시(?!는)/.test(text)) hits.begging.push('다시');
+
+  /* drunk */
+  hits.drunk = [];
+  var jrs = matchRe(text, /[ㅋㅎㅠㅜ]{2,}/g, 'g');
+  hits.drunk = hits.drunk.concat(jrs);
+  hits.drunk = hits.drunk.concat(matchTokens(text, low, DRUNK_KO_TOKENS));
+  hits.drunk = hits.drunk.concat(matchTokens(text, low, DRUNK_EN_TOKENS));
+  hits.drunk = hits.drunk.concat(matchRe(text, /\b(hjg|asdf|sdfg|dfgh|qwer|zxcv|uiop|asdfg|hjkl)\w*/gi, 'gi'));
+  hits.drunk = hits.drunk.concat(matchRe(text, /([a-zA-Z])\1{3,}/g, 'g'));
+  hits.drunk = hits.drunk.concat(matchRe(text, /([가-힣])\1{2,}/g, 'g'));
+
+  hits.pet = matchTokens(text, low, PET_KO_TOKENS).concat(matchTokens(text, low, PET_EN_TOKENS));
+  hits.trigger = matchTokens(text, low, TRIGGER_KO_TOKENS).concat(matchTokens(text, low, TRIGGER_EN_TOKENS));
+  hits.miss = matchTokens(text, low, MISS_KO_TOKENS).concat(matchTokens(text, low, MISS_EN_TOKENS));
+
+  hits.night_wait = matchTokens(text, low, WAIT_KO_TOKENS).concat(matchTokens(text, low, WAIT_EN_TOKENS));
+  if (/자\s*\?/.test(text)) hits.night_wait.push('자?');
+
+  hits.excuse = matchTokens(text, low, EXCUSE_KO_TOKENS, EXCUSE_KO_BOUNDARY).concat(matchTokens(text, low, EXCUSE_EN_TOKENS));
+  hits.blame = matchTokens(text, low, BLAME_KO_TOKENS).concat(matchTokens(text, low, BLAME_EN_TOKENS));
+  hits.bait_apology = matchTokens(text, low, APOLOGY_KO_TOKENS).concat(matchTokens(text, low, APOLOGY_EN_TOKENS));
+  hits.stalker = matchTokens(text, low, STALK_KO_TOKENS).concat(matchTokens(text, low, STALK_EN_TOKENS));
+  hits.holiday = matchTokens(text, low, HOLIDAY_KO_TOKENS).concat(matchTokens(text, low, HOLIDAY_EN_TOKENS));
+  hits.health = matchTokens(text, low, HEALTH_KO_TOKENS).concat(matchTokens(text, low, HEALTH_EN_TOKENS));
+  hits.ultimatum = matchTokens(text, low, ULTIMATUM_KO_TOKENS).concat(matchTokens(text, low, ULTIMATUM_EN_TOKENS));
+  hits.passive = matchTokens(text, low, PASSIVE_KO_TOKENS).concat(matchTokens(text, low, PASSIVE_EN_TOKENS));
+  hits.brag = matchRe(text, BRAG_KO_RE, 'g').concat(matchTokens(text, low, BRAG_EN_TOKENS));
+  hits.fake_blessing = matchRe(text, BLESS_KO_RE, 'g').concat(matchTokens(text, low, BLESS_EN_TOKENS));
+  hits.cold_cut = matchRe(text, COLD_KO_RE, 'g').concat(matchTokens(text, low, COLD_EN_TOKENS));
+  hits.weather = matchTokens(text, low, WEATHER_KO_TOKENS).concat(matchTokens(text, low, WEATHER_EN_TOKENS));
+  if (/잘\s*지내\s*\?|어떻게\s*지내\s*\?|잘\s*지내\?\?/.test(text)) hits.weather.push('잘 지내?');
+  hits.moved_on = matchTokens(text, low, MOVED_KO_TOKENS).concat(matchTokens(text, low, MOVED_EN_TOKENS));
+  hits.oneword = [];
+  if (s.meaningfulLen > 0 && s.meaningfulLen <= (s.lang === 'en' ? 3 : 2)) hits.oneword = [text];
+  var core = text.replace(/[\s.,!?~…'"“”‘’()]+/g, '').toLowerCase();
+  if (ONEWORD_TOKENS.indexOf(core) !== -1 && hits.oneword.length === 0) hits.oneword = [text];
+
+  hits.novel = s.en ? (s.len >= 90 ? ['long'] : []) : (s.len >= 45 ? ['long'] : []);
+  hits.punct = (!s.hasWords && s.emojiOnlyOrPunct) ? [text] : [];
+  hits.brainrot = [];
+
+  return hits;
+}
+
+var ROUTE = ['rage','petty_curse','novel','begging','drunk','pet','trigger','miss','night_wait','excuse','blame','bait_apology','brag','stalker','holiday','health','ultimatum','passive','fake_blessing','cold_cut','weather','punct','moved_on','oneword'];
+
+function pickQuote(text, hits, key, len){
+  var clean = text.replace(/^[\s"“”'‘’]+|[\s"“”'‘’]+$/g, '').trim();
+  var clen = Array.from(clean.replace(/\s+/g, '')).length;
+  if (key === 'novel') {
+    var arr = Array.from(clean.replace(/\s+/g, ' '));
+    return arr.length > 18 ? arr.slice(0, 18).join('').trim() + '…' : clean;
   }
-  return lines;
+  if (clen <= 14) return clean;
+  if (hits && hits.length) {
+    var target = String(hits[0]).replace(/[()[\]{}.*+?^$\\|]/g, '');
+    if (target) {
+      var words = clean.split(/\s+/);
+      for (var i = 0; i < words.length; i++) {
+        if (words[i].toLowerCase().indexOf(target.toLowerCase()) !== -1) {
+          var w = words[i].replace(/^["“”'‘’.,!?~…]+|["“”'‘’.,!?~…]+$/g, '');
+          return Array.from(w).length > 20 ? Array.from(w).slice(0, 20).join('') + '…' : w;
+        }
+      }
+      var tt = String(hits[0]);
+      return Array.from(tt).length > 20 ? Array.from(tt).slice(0, 20).join('') + '…' : tt;
+    }
+  }
+  var arr2 = Array.from(clean);
+  return arr2.length > 16 ? arr2.slice(0, 16).join('').trim() + '…' : clean;
+}
+
+function renderTpl(tpl, ctx){
+  return String(tpl).replace(/\{(\w+)\}/g, function(m, k){
+    return ctx[k] != null ? ctx[k] : '';
+  }).replace(/\s+/g, ' ').trim();
 }
 
 function analyzeMessage(raw, elapsedKey, lang){
@@ -936,202 +1861,175 @@ function analyzeMessage(raw, elapsedKey, lang){
   var source = raw == null ? '' : String(raw);
   var text = source.replace(/\s+/g, ' ').trim();
   if (!text) return null;
-  var textLower = text.toLowerCase();
+
+  var low = text.toLowerCase();
   var compact = text.replace(/\s+/g, '');
   var len = Array.from(compact).length;
-  var meaningful = compact.replace(/[^\p{L}\p{N}]/gu, '');
-  if (meaningful.length < 1) return null;
-
-  var found = {};
-  Object.keys(D.tokens).forEach(function(k){
-    found[k] = D.tokens[k].filter(function(t){ return hitToken(text, textLower, t, lang, D.exact); });
-  });
+  var noPunctText = text.replace(/[\s.,!?~…'"“”‘’()\[\]{}<>:;·ㅋㅎㅠㅜ\-_]/g, '');
+  var meaningful = text.replace(/[^\p{L}\p{N}]/gu, '');
+  var meaningfulLen = Array.from(meaningful).length;
+  if (len < 1) return null;
 
   var qCount = (text.match(/[?？]/g) || []).length;
   var exCount = (text.match(/[!！]/g) || []).length;
-  var ellCount = (text.match(/\.{2,}|…+/g) || []).length;
+  var ellCount = (text.match(/\.{2,}|…+|·{2,}/g) || []).length;
+  var emojis = [];
+  try { emojis = text.match(/\p{Extended_Pictographic}/gu) || []; } catch (e) { emojis = []; }
+  var jamoRuns = text.match(/[ㅋㅎㅠㅜ]{2,}/g) || [];
+  var hasHangul = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(text);
+  var hasAlnum = /[A-Za-z0-9]/.test(text);
+  var hasWords = hasHangul || hasAlnum;
+  var letters = text.replace(/[^A-Za-z]/g, '');
+  var capsRatio = letters.length >= 4 && (letters.replace(/[^A-Z]/g, '').length / letters.length) >= 0.7;
+  var repeated = /\b([가-힣A-Za-z]{2,})\s+\1\b/.test(text) || /([가-힣a-zA-Z])\1{2,}/.test(text) || jamoRuns.length > 0;
+  var style = speechStyle(text, lang);
+  var hour = (typeof window !== 'undefined' && window.__lingeringHour != null) ? window.__lingeringHour : new Date().getHours();
 
-  var maxLaugh = 0, longLaugh = '', laughs = [];
-  if (lang === 'en') {
-    laughs = textLower.match(/\b(?:lo+l|lmao+|ha(?:ha)+|he(?:he)+|hah)\b/g) || [];
-  } else {
-    laughs = text.match(/[ㅋㅎ]+/g) || [];
+  var s = {
+    lang: lang, en: lang === 'en', text: text, len: len, meaningfulLen: meaningfulLen,
+    hasWords: hasWords, emojiCount: emojis.length, hasEmoji: emojis.length > 0,
+    emojiOnlyOrPunct: !hasWords,
+    qCount: qCount, exCount: exCount, ellCount: ellCount, jamoRuns: jamoRuns,
+    capsRatio: capsRatio, repeated: repeated, style: style, hour: hour
+  };
+  s.punctWord = buildPunctWord(s);
+  s.hourWord = hourLabel(hour, lang);
+  s.styleWord = styleWord(style, lang);
+
+  var hits = evaluateRules(text, low, s);
+
+  /* ---------- route ---------- */
+  var key = 'brainrot';
+  for (var i = 0; i < ROUTE.length; i++) {
+    var k = ROUTE[i];
+    if (hits[k] && hits[k].length) { key = k; break; }
   }
-  laughs.forEach(function(s){ if (s.length > maxLaugh) { maxLaugh = s.length; longLaugh = s; } });
 
-  var polite = (lang === 'ko') ? politeEnding(text) : { count: 0, sample: '' };
+  var A = ARCH[key];
+  var hitsForQuote = hits[key] || [];
+  var quote = maskQuote(pickQuote(text, hitsForQuote, key, len));
+  var h = hashString(text + '|' + key + '|' + lang);
+  var jitter = ((h % 1000) / 1000) * 0.06;
 
-  var th = D.thresholds;
-  var isTiny = len <= th.tiny;
-  var isShort = len <= th.short;
-  var isLong = len >= th.long;
-  var isVeryLong = len >= th.vlong;
-
-  var hasQ = qCount > 0 || found.question.length > 0;
-  var hasApology = found.apology.length > 0;
-  var hasClosure = found.closure.length > 0;
-  var hasMask = maxLaugh >= 1;
-  var hasCare = found.care.length > 0;
-  var hasExcuse = found.excuse.length > 0;
-  var hasTime = found.timeCue.length > 0;
-  var hasThinking = found.thinking.length > 0;
-  var hasDirect = found.direct.length > 0;
-  var hasReconnect = found.reconnect.length > 0;
-  var hasGreeting = found.greeting.length > 0;
+  /* ---------- intensity → total within archetype range ---------- */
+  var hitTotal = 0;
+  var winHits = hits[key] || [];
+  hitTotal = Math.min(winHits.length, 4);
+  var f = 0;
+  f += Math.min(len, 12) / 12 * 0.28;
+  f += Math.min(hitTotal, 4) * 0.18;
+  f += Math.min(exCount, 3) * 0.10;
+  f += Math.min(ellCount, 2) * 0.08;
+  f += Math.min(qCount, 3) * 0.06;
+  if (len <= 2) f += 0.06; else if (len <= 4) f += 0.02;
+  if (/(련|년|놈|새끼|아|야|you)$/i.test(text.replace(/[\s.!?~…]+$/, ''))) f += 0.07;
+  if (repeated) f += 0.08;
+  if (capsRatio) f += 0.08;
+  if (jamoRuns.length) f += 0.06;
 
   var E = (elapsedKey && D.elapsed[elapsedKey]) ? D.elapsed[elapsedKey] : null;
-  var dE = E ? E.expect : 0, dR = E ? E.regret : 0, dG = E ? E.guard : 0, dN = E ? E.night : 0;
-
-  /* ---------- sub-scores ---------- */
-  var expect = 38;
-  if (hasQ) expect += 14 + Math.min(qCount, 3) * 3;
-  if (hasReconnect) expect += 16;
-  if (hasThinking) expect += 8;
-  if (hasDirect) expect += 10;
-  if (hasCare) expect += 8;
-  if (hasApology) expect += 4;
-  if (hasExcuse) expect += 10;
-  if (hasGreeting) expect += 9;
-  if (hasClosure) expect -= 14;
-  if (isLong) expect -= 8;
-  if (isVeryLong) expect -= 10;
-  if (hasMask) expect -= 4;
-  expect += dE;
-
-  var regret = 26;
-  if (hasApology) regret += 22 + (found.apology.length >= 2 ? 4 : 0);
-  if (hasDirect) regret += 20;
-  if (hasThinking) regret += 12;
-  if (ellCount) regret += Math.min(ellCount, 2) * 5;
-  if (hasTime) regret += 6;
-  if (exCount) regret += Math.min(exCount, 3) * 3;
-  if (isLong) regret += 10;
-  if (isVeryLong) regret += 10;
-  if (polite.count) regret += 5;
-  if (isShort) regret -= 6;
-  if (isTiny) regret -= 6;
-  if (hasMask) regret -= 8;
-  if (hasClosure) regret -= 10;
-  regret += dR;
-
-  var guard = 40;
-  if (hasExcuse) guard += 22;
-  if (hasClosure) guard += 24;
-  if (hasMask) guard += 12 + (maxLaugh >= 4 ? 6 : 0);
-  if (isShort) guard += 12;
-  if (isTiny) guard += 8;
-  if (hasApology) guard -= 14;
-  if (hasDirect) guard -= 18;
-  if (isLong) guard -= 12;
-  if (isVeryLong) guard -= 10;
-  if (hasCare) guard += 8;
-  if (polite.count) guard += 6;
-  if (hasQ) guard -= 4;
-  if (hasReconnect) guard -= 6;
-  guard += dG;
-
-  var night = 24;
-  if (ellCount) night += 12;
-  if (hasDirect) night += 18;
-  if (hasThinking) night += 10;
-  if (hasTime) night += 12;
-  if (exCount) night += Math.min(exCount, 3) * 3;
-  if (isLong) night += 8;
-  if (isVeryLong) night += 10;
-  if (qCount >= 2) night += 6;
-  if (hasQ && qCount >= 1) night += 4;
-  if (hasApology) night += 4;
-  if (maxLaugh >= 4) night += 6;
-  if (hasClosure) night -= 12;
-  if (hasExcuse) night -= 8;
-  if (isShort) night -= 6;
-  night += dN;
-
-  expect = clampScore(expect, 8, 98);
-  regret = clampScore(regret, 8, 98);
-  guard  = clampScore(guard, 8, 98);
-  night  = clampScore(night, 8, 98);
-
-  var total = 0.28 * expect + 0.27 * regret + 0.17 * guard + 0.28 * night;
-  if (isVeryLong) total += 4;
-  if (isShort) total -= 2;
-  if (isTiny) total -= 2;
-  if (hasClosure) total -= 4;
-  if (hasDirect) total += 4;
-  total += E ? E.total : 0;
-  total = clampScore(total, 12, 97);
-
-  /* ---------- archetype ---------- */
-  var archScores = {
-    night_wait: expect * 0.45 + night * 0.55 + (hasTime ? 6 : 0) + (qCount >= 2 ? 4 : 0),
-    apologetic: regret * 0.45 + expect * 0.25 + guard * 0.10
-                + (hasApology ? 12 : 0) + (hasExcuse ? 6 : 0) + (hasReconnect ? 8 : 0) + (hasDirect ? 4 : 0),
-    cool:       guard * 0.50 + (isShort ? 12 : 0) + (hasExcuse ? 10 : 0) + (hasCare ? 12 : 0)
-                + (hasMask ? 8 : 0) + (hasClosure ? 8 : 0) - regret * 0.15,
-    closure:    (100 - expect) * 0.35 + guard * 0.35 + (isShort ? 8 : 0) + (hasClosure ? 15 : 0)
-                + (elapsedKey === 'months3' ? 5 : 0) + (elapsedKey === 'year1' ? 9 : 0) - regret * 0.20,
-    overheated: regret * 0.45 + night * 0.40 + (isLong ? 16 : 0) + (isVeryLong ? 10 : 0)
-                + (hasDirect ? 14 : 0) + (exCount >= 2 ? 8 : 0) + (ellCount >= 2 ? 6 : 0)
-  };
-  var archKey = ARCH_ORDER[0], best = -Infinity;
-  ARCH_ORDER.forEach(function(k){
-    if (archScores[k] > best + 1e-9) { best = archScores[k]; archKey = k; }
-  });
-  var arch = D.archetypes[archKey];
-
-  /* ---------- diagnostic lines ---------- */
-  var f = {
-    text: text, textLower: textLower, len: len, found: found,
-    qCount: qCount, exCount: exCount, ellCount: ellCount,
-    maxLaugh: maxLaugh, longLaugh: longLaugh, polite: polite,
-    isTiny: isTiny, isShort: isShort, isLong: isLong, isVeryLong: isVeryLong,
-    hasQ: hasQ, hasApology: hasApology, hasClosure: hasClosure, hasMask: hasMask,
-    hasCare: hasCare, hasExcuse: hasExcuse, hasTime: hasTime, hasThinking: hasThinking,
-    hasDirect: hasDirect, hasReconnect: hasReconnect, hasGreeting: hasGreeting,
-    night: night, elapsedLine: E ? E.line : null
-  };
-  var raw = (lang === 'en') ? linesEn(f) : linesKo(f);
-  raw.sort(function(a, b){ return b.p - a.p; });
-  var picked = raw.slice(0, 3).map(function(x){ return x.s; });
-  if (picked.length < 2) {
-    picked.push(lang === 'en'
-      ? 'Clean sentence, not-so-clean heart. What you left unsaid may still be in there.'
-      : '문장은 깔끔한데 마음은 그렇지 않은 타입. 덜 보낸 만큼 더 남아 있을 수도 있어.');
+  var t = 0.05 + f + jitter;
+  if (key === 'novel') {
+    var th = lang === 'en' ? 90 : 45;
+    t += Math.min((len - th) / 120, 1) * 0.22;
   }
+  if (key === 'moved_on' && E) t -= 0.05;
+  t = Math.max(0, Math.min(1, t));
+  var total = Math.round(A.lo + (A.hi - A.lo) * t);
+  if (E) total += Math.round(E.total * 0.5);
+  total = Math.max(A.lo, Math.min(A.hi, total));
 
-  /* ---------- derived viral numbers ---------- */
+  /* ---------- metrics ---------- */
+  var mid = (A.lo + A.hi) / 2;
+  var delta = total - mid;
+  var isLate = (hour >= 22 || hour <= 4);
+  var metrics = {};
+  METRIC_KEYS.forEach(function(mk){
+    var v = A.m[mk] + delta * 0.55;
+    if (E) v += E[mk];
+    if (mk === 'night' && isLate) v += 4;
+    if (mk === 'expect' && qCount > 0) v += Math.min(qCount, 3) * 3;
+    if (mk === 'regret' && ellCount > 0) v += 4;
+    if (mk === 'guard' && exCount > 0) v += 2;
+    metrics[mk] = Math.max(5, Math.min(99, Math.round(v)));
+  });
+
+  var regretChance = Math.max(5, Math.min(99, Math.round(total * 0.6 + metrics.night * 0.4 + A.rb)));
   var percentile = Math.max(0.1, Math.min(99.9, Math.round((100 - total) * 10) / 10));
-  var regretChance = clampScore(total * 0.55 + night * 0.45 + REGRET_BONUS[archKey], 5, 99);
+
+  /* ---------- render copy ---------- */
+  var ctx = {
+    q: quote,
+    len: String(len),
+    style: s.styleWord,
+    punct: s.punctWord,
+    hour: s.hourWord,
+    qmark: String(qCount)
+  };
+  var vPool = A.verdicts[lang];
+  var verdict = renderTpl(vPool[(h >>> 2) % vPool.length], ctx);
+  var oPool = A.obs[lang];
+  var obsLine = renderTpl(oPool[(h >>> 5) % oPool.length], ctx);
+  var pPool = A.pool[lang];
+  var p1 = (h >>> 9) % pPool.length;
+  var step = 1 + ((h >>> 13) % Math.max(1, pPool.length - 1));
+  var p2 = (p1 + step) % pPool.length;
+  if (p2 === p1) p2 = (p1 + 1) % pPool.length;
+  var lines = [obsLine, renderTpl(pPool[p1], ctx), renderTpl(pPool[p2], ctx)];
+  if (E) lines[2] = E.line;
+
+  /* ---------- signals strip ---------- */
+  var sig = [];
+  sig.push(lang === 'en' ? len + ' char' + (len > 1 ? 's' : '') : len + '글자');
+  sig.push(s.styleWord);
+  sig.push(s.punctWord);
+  sig.push(s.hourWord);
+  if (repeated) sig.push(lang === 'en' ? 'repetition' : '반복');
+  if (capsRatio) sig.push('ALL CAPS');
 
   return {
     lang: lang,
     text: text,
-    quote: maskQuote(text),
+    quote: '“' + quote + '”',
+    quoteRaw: quote,
     len: len,
     elapsedKey: E ? elapsedKey : null,
     elapsedLabel: E ? E.label : null,
-    metrics: { expect: expect, regret: regret, guard: guard, night: night },
+    archetypeKey: key,
+    archetype: {
+      label: A.label[lang],
+      desc: A.desc[lang],
+      stamp: A.stamp[lang],
+      stampTone: ['fake_blessing','excuse','holiday','pet','brag','moved_on','weather','oneword','cold_cut','bait_apology'].indexOf(key) !== -1 ? 'cobalt' : 'red'
+    },
     total: total,
     tier: tierOf(total, lang),
     percentile: percentile,
     regretChance: regretChance,
-    archetypeKey: archKey,
-    archetype: { label: arch.label, desc: arch.desc, verdict: arch.verdict },
-    lines: picked,
-    verdict: arch.verdict,
-    seed: hashString(text + '|' + total + '|' + archKey)
+    metrics: metrics,
+    lines: lines,
+    verdict: verdict,
+    signals: sig,
+    seed: hashString(text + '|' + total + '|' + key),
+    hourUsed: hour
   };
 }
 
 /* =====================================================================
    CANVAS RECEIPT (1080×1920, zero external libs, ko + en)
+   Printed thermal-paper ticket on flat charcoal: paper #F7F4EE, ink #111110,
+   signal red #C82820. No glow, no gradients on paper.
    ===================================================================== */
 var C = {
-  bg:'#0B0D10', surface:'#13161B', ink:'#ECEEF2', muted:'#8D96A5', dim:'#5E6775',
-  line:'#232830', accent:'#A8D1FF'
+  bg: '#141413',
+  paper: '#F7F4EE', paperHi: '#FCFAF4', paperLo: '#EFEAE0',
+  ink: '#111110', ink2: '#4A463F', ink3: '#7C766B', ink4: '#A29B8E',
+  line: 'rgba(17,17,16,0.18)', line2: 'rgba(17,17,16,0.10)',
+  red: '#C82820', redSoft: 'rgba(200,40,32,0.16)',
+  cream: '#F4EFE4'
 };
-var SANS = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
-var MONO = '"JetBrains Mono","SF Mono","IBM Plex Mono","Noto Sans Mono CJK KR","Menlo","Consolas",monospace';
+var SANS = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif';
+var MONO = '"JetBrains Mono","SF Mono","IBM Plex Mono","Noto Sans Mono CJK KR",ui-monospace,Menlo,Consolas,monospace';
 
 function rr(ctx, x, y, w, h, r){
   var rad = Math.min(r, w / 2, h / 2);
@@ -1198,7 +2096,7 @@ function wrapLines(ctx, text, maxWidth, maxLines){
   return { lines: lines, truncated: false };
 }
 
-function drawBarcode(ctx, x, y, w, h, seed){
+function drawBarcode(ctx, x, y, w, h, seed, color){
   var s = (seed >>> 0) || 1;
   function rnd(){
     s ^= s << 13; s >>>= 0;
@@ -1207,7 +2105,7 @@ function drawBarcode(ctx, x, y, w, h, seed){
     return s / 4294967296;
   }
   var cx = x;
-  ctx.fillStyle = '#3B4452';
+  ctx.fillStyle = color || C.ink;
   while (cx < x + w - 2) {
     var bw = 2 + Math.floor(rnd() * 4);
     var gap = 2 + Math.floor(rnd() * 3);
@@ -1218,6 +2116,51 @@ function drawBarcode(ctx, x, y, w, h, seed){
   }
 }
 
+function paperPath(ctx, x, top, w, bottomY, zig, n){
+  var r = 3;
+  ctx.beginPath();
+  ctx.moveTo(x, top + r);
+  ctx.quadraticCurveTo(x, top, x + r, top);
+  ctx.lineTo(x + w - r, top);
+  ctx.quadraticCurveTo(x + w, top, x + w, top + r);
+  ctx.lineTo(x + w, bottomY);
+  var step = w / n;
+  for (var i = 1; i <= n; i++) {
+    var px = x + w - i * step;
+    var py = bottomY + (i % 2 ? zig : 0);
+    ctx.lineTo(px, py);
+  }
+  ctx.lineTo(x, top + r);
+  ctx.closePath();
+}
+
+function drawStamp(ctx, cx, cy, w, h, mainText, color){
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-9 * Math.PI / 180);
+  ctx.globalAlpha = 0.92;
+  rr(ctx, -w / 2, -h / 2, w, h, 10);
+  ctx.fillStyle = 'rgba(247,244,238,0.88)';
+  ctx.fill();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 7;
+  rr(ctx, -w / 2, -h / 2, w, h, 10);
+  ctx.stroke();
+  ctx.lineWidth = 2.5;
+  rr(ctx, -w / 2 + 13, -h / 2 + 13, w - 26, h - 26, 6);
+  ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  fitFontSize(ctx, mainText, '900', SANS, 50, 28, w - 70);
+  ctx.fillText(mainText, 0, -9);
+  ctx.font = '700 15px ' + MONO;
+  setTracking(ctx, 3);
+  ctx.fillText('2027 · MOKIV', 0, 31);
+  setTracking(ctx, 0);
+  ctx.restore();
+}
+
 function renderReceiptCanvas(r, meta){
   var W = 1080, H = 1920;
   var lang = r.lang === 'en' ? 'en' : 'ko';
@@ -1225,162 +2168,283 @@ function renderReceiptCanvas(r, meta){
   var canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   var ctx = canvas.getContext('2d');
-  var PAD = 96, RIGHT = W - PAD, MID = W / 2;
 
-  /* backdrop: matte obsidian + faint dot grid */
-  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(236,238,242,0.05)';
-  for (var gy = 16; gy < H; gy += 28) {
-    for (var gx = 16; gx < W; gx += 28) {
-      ctx.beginPath(); ctx.arc(gx, gy, 1.2, 0, Math.PI * 2); ctx.fill();
-    }
-  }
+  /* ---------- flat charcoal backdrop + crop marks ---------- */
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(244,239,228,0.34)';
+  ctx.lineWidth = 2;
+  var cm = 44, cl = 34;
+  [[cm, cm, 1, 1], [W - cm, cm, -1, 1], [cm, H - cm, 1, -1], [W - cm, H - cm, -1, -1]].forEach(function(c){
+    ctx.beginPath();
+    ctx.moveTo(c[0] + c[2] * cl, c[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0], c[1] + c[3] * cl);
+    ctx.stroke();
+  });
+  ctx.fillStyle = 'rgba(244,239,228,0.42)';
+  ctx.font = '600 17px ' + MONO;
+  ctx.textAlign = 'center';
+  setTracking(ctx, 4);
+  ctx.fillText('SEND-LATER RECEIPT · 2027', W / 2, 62);
+  ctx.fillText('LINGERING-SCORE.NETLIFY.APP', W / 2, 1880);
+  setTracking(ctx, 0);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
 
-  /* card surface */
+  /* ---------- paper ---------- */
+  var PX = 76, PW = 928, PTOP = 110, PBOT = 1782, ZIG = 14, ZN = 32;
   ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18;
-  ctx.fillStyle = C.surface; rr(ctx, 44, 44, W - 88, H - 88, 40); ctx.fill();
+  ctx.shadowColor = 'rgba(0,0,0,0.55)';
+  ctx.shadowBlur = 48; ctx.shadowOffsetY = 20;
+  paperPath(ctx, PX, PTOP, PW, PBOT, ZIG, ZN);
+  var pg = ctx.createLinearGradient(0, PTOP, 0, PBOT);
+  pg.addColorStop(0, C.paperHi);
+  pg.addColorStop(0.45, C.paper);
+  pg.addColorStop(1, C.paperLo);
+  ctx.fillStyle = pg;
+  ctx.fill();
   ctx.restore();
-  ctx.strokeStyle = C.line; ctx.lineWidth = 2; rr(ctx, 44, 44, W - 88, H - 88, 40); ctx.stroke();
 
-  function hairline(y){
-    ctx.save(); ctx.strokeStyle = C.line; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(PAD, y); ctx.lineTo(RIGHT, y); ctx.stroke(); ctx.restore();
-  }
+  var L = PX + 68;          // 144
+  var R = PX + PW - 68;     // 936
+  var IW = R - L;           // 792
+  var MID = W / 2;
+
   function dashed(y){
-    ctx.save(); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.setLineDash([9, 9]);
-    ctx.beginPath(); ctx.moveTo(PAD, y); ctx.lineTo(RIGHT, y); ctx.stroke(); ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = 'rgba(17,17,16,0.30)';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([10, 9]);
+    ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
+    ctx.restore();
+  }
+  function hair(y){
+    ctx.save();
+    ctx.strokeStyle = C.line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
+    ctx.restore();
   }
 
-  ctx.textBaseline = 'alphabetic';
-  ctx.textAlign = 'left';
-
-  /* header */
-  ctx.fillStyle = C.muted; ctx.font = '500 26px ' + MONO; setTracking(ctx, 3);
-  ctx.fillText('MOKIV · LINGERING SCORE', PAD, 122);
+  /* ---------- header ---------- */
+  ctx.fillStyle = C.ink3;
+  ctx.font = '600 21px ' + MONO;
+  setTracking(ctx, 3);
+  ctx.fillText('MOKIV · LINGERING SCORE', L, 172);
+  ctx.textAlign = 'right';
+  ctx.fillText('NO. ' + meta.receiptNo, R, 172);
   setTracking(ctx, 0);
-  ctx.textAlign = 'right'; ctx.fillStyle = C.dim; ctx.font = '500 24px ' + MONO;
-  ctx.fillText(meta.dateStr, RIGHT, 122);
+  ctx.font = '500 17px ' + MONO;
+  ctx.fillText(meta.dateStr, R, 202);
   ctx.textAlign = 'left';
-  hairline(146);
+  ctx.fillText('SEND-LATER RECEIPT · 2027', L, 202);
+  hair(224);
 
-  /* title + subtitle */
-  fitFontSize(ctx, TU.cardTitle, '800', SANS, 48, 30, RIGHT - PAD);
+  /* ---------- masthead ---------- */
+  fitFontSize(ctx, TU.masthead, '900', SANS, 36, 26, IW);
   ctx.fillStyle = C.ink;
-  ctx.fillText(TU.cardTitle, PAD, 216);
-  ctx.fillStyle = C.dim; ctx.font = '500 24px ' + MONO; setTracking(ctx, 1.5);
-  ctx.fillText('SEND-LATER RECEIPT · NO. ' + meta.receiptNo, PAD, 258);
-  setTracking(ctx, 0);
+  ctx.fillText(TU.masthead, L, 286);
+  dashed(314);
 
-  /* score label + percentile */
-  ctx.fillStyle = C.muted; ctx.font = '500 27px ' + MONO; setTracking(ctx, 3);
-  ctx.fillText(TU.scoreCap, PAD, 336);
-  setTracking(ctx, 0);
-  ctx.textAlign = 'right'; ctx.fillStyle = C.accent; ctx.font = '700 28px ' + SANS;
-  ctx.fillText(TU.percentile.replace('{p}', r.percentile.toFixed(1)), RIGHT, 336);
-  ctx.fillStyle = C.accent; ctx.font = '700 32px ' + SANS;
-  ctx.fillText(r.tier, RIGHT, 482);
-  ctx.textAlign = 'left';
-
-  /* big number */
-  ctx.fillStyle = C.ink; ctx.font = '700 168px ' + MONO;
-  var numStr = String(r.total);
-  var nw = ctx.measureText(numStr).width;
-  ctx.fillText(numStr, PAD, 506);
-  ctx.fillStyle = C.dim; ctx.font = '500 38px ' + MONO;
-  ctx.fillText('/ 100', PAD + nw + 16, 506);
-
-  /* meter */
-  var cells = 24, gap = 6, cw = (RIGHT - PAD - gap * (cells - 1)) / cells, cy = 540, chh = 18;
-  var filled = Math.max(1, Math.round(r.total / 100 * cells));
-  for (var i = 0; i < cells; i++) {
-    ctx.fillStyle = i < filled ? C.accent : '#20252D';
-    rr(ctx, PAD + i * (cw + gap), cy, cw, chh, 4); ctx.fill();
+  /* ---------- score ring ---------- */
+  var cx = 302, cy = 552, RING = 148, SW = 24;
+  // ticks
+  ctx.save();
+  ctx.strokeStyle = 'rgba(17,17,16,0.30)';
+  ctx.lineWidth = 3;
+  for (var ti = 0; ti < 48; ti++) {
+    var ang = (ti / 48) * Math.PI * 2 - Math.PI / 2;
+    var r0 = RING + 18, r1 = RING + 26;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+    ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+    ctx.stroke();
   }
-  ctx.font = '500 21px ' + MONO; ctx.fillStyle = C.dim;
-  ctx.textAlign = 'left'; ctx.fillText(TU.scale0, PAD, 600);
-  ctx.textAlign = 'center'; ctx.fillText(TU.scale50, MID, 600);
-  ctx.textAlign = 'right'; ctx.fillText(TU.scale100, RIGHT, 600);
-  ctx.textAlign = 'left';
+  ctx.restore();
 
-  /* archetype pill */
-  var arch = r.archetype;
-  fitFontSize(ctx, arch.label, '800', SANS, 42, 28, RIGHT - PAD - 60);
-  var aw = ctx.measureText(arch.label).width;
-  var pillY = 632, pillH = 76, pillW = Math.min(RIGHT - PAD, aw + 64);
-  rr(ctx, PAD, pillY, pillW, pillH, 38);
-  ctx.fillStyle = 'rgba(168,209,255,0.08)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(168,209,255,0.34)'; ctx.lineWidth = 2;
-  rr(ctx, PAD, pillY, pillW, pillH, 38); ctx.stroke();
-  ctx.fillStyle = C.accent; ctx.textBaseline = 'middle';
-  ctx.fillText(arch.label, PAD + 32, pillY + pillH / 2 + 2);
+  // track
+  ctx.beginPath();
+  ctx.arc(cx, cy, RING, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(17,17,16,0.13)';
+  ctx.lineWidth = SW;
+  ctx.lineCap = 'butt';
+  ctx.stroke();
+
+  // progress — flat signal red, no gradient
+  var frac = Math.max(0.02, Math.min(1, r.total / 100));
+  ctx.beginPath();
+  ctx.arc(cx, cy, RING, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
+  ctx.strokeStyle = C.red;
+  ctx.lineWidth = SW;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // center text
+  ctx.textAlign = 'center';
+  ctx.fillStyle = C.ink3;
+  ctx.font = '700 19px ' + MONO;
+  setTracking(ctx, 3);
+  ctx.fillText(TU.scoreCap, cx, cy - 62);
+  setTracking(ctx, 0);
+  ctx.fillStyle = C.ink;
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 122px ' + SANS;
+  ctx.fillText(String(r.total), cx, cy + 6);
   ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = C.ink3;
+  ctx.font = '600 22px ' + MONO;
+  ctx.fillText('/ 100', cx, cy + 86);
 
-  /* archetype desc */
-  ctx.font = '400 30px ' + SANS; ctx.fillStyle = C.muted;
-  var dw = wrapLines(ctx, arch.desc, RIGHT - PAD, 2);
-  var y = 766;
-  dw.lines.forEach(function(l){ ctx.fillText(l, PAD, y); y += 40; });
-  var dy1 = y + 14; dashed(dy1);
+  /* right column */
+  var RX = 494;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = C.ink3;
+  ctx.font = '700 18px ' + MONO;
+  setTracking(ctx, 3);
+  ctx.fillText(TU.scoreSub, RX, 448);
+  setTracking(ctx, 0);
+  ctx.fillStyle = C.red;
+  ctx.font = '800 31px ' + SANS;
+  fitFontSize(ctx, TU.percentile.replace('{p}', r.percentile.toFixed(1)), '800', SANS, 31, 22, R - RX);
+  ctx.fillText(TU.percentile.replace('{p}', r.percentile.toFixed(1)), RX, 502);
+  ctx.fillStyle = C.ink;
+  fitFontSize(ctx, r.tier, '900', SANS, 46, 26, R - RX);
+  ctx.fillText(r.tier, RX, 566);
 
-  /* quote */
-  y = dy1 + 52;
-  ctx.font = '500 24px ' + MONO; ctx.fillStyle = C.dim; setTracking(ctx, 2);
-  ctx.fillText(TU.quoteCap, PAD, y);
+  /* stamp */
+  var stampColor = r.archetype.stampTone === 'cobalt' ? C.ink : C.red;
+  drawStamp(ctx, 724, 672, 388, 116, r.archetype.stamp, stampColor);
+
+  dashed(806);
+
+  /* ---------- archetype ---------- */
+  var y = 850;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = C.red;
+  ctx.font = '700 17px ' + MONO;
+  setTracking(ctx, 3);
+  ctx.fillText(TU.archKicker, L, y);
   setTracking(ctx, 0);
 
-  ctx.font = '600 40px ' + SANS; ctx.fillStyle = C.ink;
-  var qw = wrapLines(ctx, '“' + r.quote, RIGHT - PAD, 3);
-  var qLines = qw.lines.slice();
-  if (qLines.length) qLines[qLines.length - 1] = qLines[qLines.length - 1] + '”';
-  var qy = y + 60;
-  qLines.forEach(function(l){ ctx.fillText(l, PAD, qy); qy += 54; });
-  var dy2 = qy + 12; dashed(dy2);
+  y += 68;
+  ctx.fillStyle = C.ink;
+  var lblSize = fitFontSize(ctx, r.archetype.label, '900', SANS, 62, 34, IW);
+  var lbl = wrapLines(ctx, r.archetype.label, IW, 2);
+  lbl.lines.forEach(function(line, li){
+    ctx.font = '900 ' + lblSize + 'px ' + SANS;
+    ctx.fillText(line, L, y + li * (lblSize + 8));
+  });
+  y += (lbl.lines.length - 1) * (lblSize + 8) + 50;
 
-  /* 4 sub-metrics */
+  ctx.font = '500 29px ' + SANS;
+  ctx.fillStyle = C.ink2;
+  var dw = wrapLines(ctx, r.archetype.desc, IW, 2);
+  dw.lines.forEach(function(line, li){
+    ctx.fillText(line, L, y + li * 41);
+  });
+  y += (dw.lines.length - 1) * 41 + 34;
+
+  // signal strip (mono, small)
+  ctx.fillStyle = C.ink3;
+  ctx.font = '600 18px ' + MONO;
+  var sigLine = r.signals.join('  ·  ');
+  fitFontSize(ctx, sigLine, '600', MONO, 18, 13, IW);
+  ctx.fillText(sigLine, L, y);
+  y += 30;
+  dashed(y);
+
+  /* ---------- quote ---------- */
+  y += 56;
+  ctx.font = '800 38px ' + SANS;
+  var qText = r.quote;
+  var qw = wrapLines(ctx, qText, IW - 46, 3);
+  var qStart = y + 54;
+  var qEnd = qStart + (qw.lines.length - 1) * 50;
+  // box first (so the label draws on top)
+  ctx.fillStyle = '#EDE7DC';
+  ctx.fillRect(L - 18, y - 30, IW + 36, (qEnd + 26) - (y - 30));
+  ctx.fillStyle = C.red;
+  ctx.fillRect(L - 18, y - 30, 8, (qEnd + 26) - (y - 30));
+  ctx.fillStyle = C.ink3;
+  ctx.font = '700 17px ' + MONO;
+  setTracking(ctx, 3);
+  ctx.fillText(TU.quoteCap, L + 4, y);
+  setTracking(ctx, 0);
+  ctx.fillStyle = C.ink;
+  ctx.font = '800 38px ' + SANS;
+  qw.lines.forEach(function(line, li){
+    ctx.fillText(line, L + 4, qStart + li * 50);
+  });
+  y = qEnd + 26 + 32;
+  dashed(y);
+
+  /* ---------- metrics: 4 thermometers ---------- */
+  y += 34;
+  var colW = IW / 4;
   var labels = TU.metricLabels;
-  var mTop = dy2 + 36;
   METRIC_KEYS.forEach(function(key, idx){
     var v = r.metrics[key];
-    var ry = mTop + idx * 70;
-    ctx.textAlign = 'left'; ctx.font = '500 30px ' + SANS; ctx.fillStyle = '#B9C2CF';
-    ctx.fillText(labels[idx], PAD, ry + 28);
-    ctx.textAlign = 'right'; ctx.font = '700 36px ' + MONO; ctx.fillStyle = C.ink;
-    ctx.fillText(String(v), RIGHT, ry + 28);
-    ctx.textAlign = 'left';
-    rr(ctx, PAD, ry + 40, RIGHT - PAD, 12, 6); ctx.fillStyle = '#1E232B'; ctx.fill();
-    var wv = Math.max(10, (RIGHT - PAD) * v / 100);
-    rr(ctx, PAD, ry + 40, wv, 12, 6); ctx.fillStyle = C.accent; ctx.fill();
+    var cx0 = L + idx * colW;
+    // thermometer track
+    ctx.fillStyle = 'rgba(17,17,16,0.06)';
+    ctx.fillRect(cx0, y, 16, 78);
+    ctx.strokeStyle = 'rgba(17,17,16,0.45)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(cx0 + 1, y + 1, 14, 76);
+    var fh = Math.max(2, Math.round(76 * v / 100));
+    ctx.fillStyle = C.red;
+    ctx.fillRect(cx0 + 2, y + 77 - fh, 12, fh - 1);
+    // value + label
+    ctx.fillStyle = C.ink;
+    ctx.font = '700 34px ' + MONO;
+    ctx.fillText(String(v), cx0 + 28, y + 40);
+    ctx.fillStyle = C.ink3;
+    fitFontSize(ctx, labels[idx], '600', SANS, 18, 12, colW - 34);
+    ctx.fillText(labels[idx], cx0 + 28, y + 72);
   });
-  var mBottom = mTop + 3 * 70 + 40 + 12;
-  var dy3 = mBottom + 38; dashed(dy3);
+  y += 78 + 36;
+  dashed(y);
 
-  /* regret forecast (emphasized single line) */
-  var regretText = TU.regretPlain.replace('{n}', String(r.regretChance));
-  fitFontSize(ctx, regretText, '600', SANS, 30, 22, RIGHT - PAD);
-  ctx.fillStyle = C.accent;
-  ctx.fillText(regretText, PAD, dy3 + 46);
-
-  /* one-line verdict */
-  ctx.font = '500 22px ' + MONO; ctx.fillStyle = C.accent; setTracking(ctx, 3);
-  ctx.fillText(TU.verdictKicker, PAD, dy3 + 92);
+  /* ---------- verdict ---------- */
+  y += 44;
+  ctx.fillStyle = C.ink3;
+  ctx.font = '700 17px ' + MONO;
+  setTracking(ctx, 3);
+  ctx.fillText(TU.verdictKicker, L, y);
   setTracking(ctx, 0);
-  ctx.font = '700 36px ' + SANS;
-  var vw = wrapLines(ctx, r.verdict, RIGHT - PAD - 34, 2);
-  var vTop = dy3 + 112;
-  var vH = vw.lines.length * 50;
-  rr(ctx, PAD, vTop, 6, vH, 3); ctx.fillStyle = C.accent; ctx.fill();
-  ctx.fillStyle = C.ink;
-  vw.lines.forEach(function(l, li){ ctx.fillText(l, PAD + 32, dy3 + 148 + li * 50); });
 
-  /* footer */
-  dashed(1736);
-  drawBarcode(ctx, PAD, 1768, 250, 44, r.seed);
+  ctx.fillStyle = C.ink;
+  ctx.font = '900 35px ' + SANS;
+  var vw = wrapLines(ctx, r.verdict, IW, 2);
+  var vStart = y + 54;
+  vw.lines.forEach(function(line, li){
+    var by = vStart + li * 48;
+    var tw = ctx.measureText(line).width;
+    ctx.fillStyle = C.redSoft;
+    ctx.fillRect(L, by - 11, tw, 13);
+    ctx.fillStyle = C.ink;
+    ctx.fillText(line, L, by);
+  });
+  y = vStart + (vw.lines.length - 1) * 48 + 48;
+
+  /* regret */
+  ctx.fillStyle = C.red;
+  var regText = TU.regretPlain.replace('{n}', String(r.regretChance));
+  fitFontSize(ctx, regText, '700', SANS, 27, 19, IW);
+  ctx.fillText(regText, L, y);
+  y += 16;
+
+  /* ---------- footer ---------- */
+  var fy = 1698;
+  dashed(fy);
+  drawBarcode(ctx, L, fy + 22, 268, 50, r.seed, C.ink);
   ctx.textAlign = 'right';
-  ctx.font = '500 24px ' + MONO; ctx.fillStyle = C.muted;
-  ctx.fillText(TU.trackKicker, RIGHT, 1788);
-  ctx.font = '700 30px ' + SANS; ctx.fillStyle = C.accent;
-  ctx.fillText(TU.footerCredit, RIGHT, 1830);
+  ctx.fillStyle = C.ink3;
+  ctx.font = '700 14px ' + MONO;
+  setTracking(ctx, 3);
+  ctx.fillText(TU.trackKicker, R, fy + 30);
+  setTracking(ctx, 0);
+  ctx.fillStyle = C.ink;
+  ctx.font = '800 27px ' + SANS;
+  ctx.fillText(TU.footerCredit, R, fy + 66);
   ctx.textAlign = 'left';
 
   return canvas;
@@ -1396,10 +2460,13 @@ var msgEl = $('msg'), charCountEl = $('charCount');
 var sampleRow = $('sampleRow'), elapsedRow = $('elapsedRow');
 var errorMsg = $('errorMsg'), analyzeBtn = $('analyzeBtn');
 var backBtn = $('backBtn'), saveBtn = $('saveBtn'), copyBtn = $('copyBtn'), retryBtn = $('retryBtn'), toastEl = $('toast');
-var scoreNum = $('scoreNum'), scoreMeter = $('scoreMeter'), tierBadge = $('tierBadge'), pctBadge = $('pctBadge');
-var archLabel = $('archLabel'), archDesc = $('archDesc'), quoteBox = $('quoteBox');
+var scoreNum = $('scoreNum'), tierBadge = $('tierBadge'), pctBadge = $('pctBadge');
+var archLabel = $('archLabel'), archDesc = $('archDesc'), quoteBox = $('quoteBox'), signalLine = $('signalLine');
 var diagLines = $('diagLines'), metricsBox = $('metricsBox'), verdictText = $('verdictText'), regretLine = $('regretLine');
-var receiptNoEl = $('receiptNo'), receiptDateEl = $('receiptDate');
+var receiptNoEl = $('receiptNo'), receiptDateEl = $('receiptDate'), inputNoEl = $('inputNo');
+var ringFill = $('ringFill'), stampBadge = $('stampBadge'), stampText = $('stampText'), barcodeBox = $('barcodeBox');
+var scanBox = $('scanBox'), scanTag = $('scanTag'), scanStep = $('scanStep'), scanBarFill = $('scanBarFill');
+var receiptCard = $('receiptCard');
 var audio = $('previewAudio'), playBtn = $('playBtn'), trackFill = $('trackFill'), trackTime = $('trackTime');
 var langToggle = $('langToggle');
 
@@ -1407,6 +2474,9 @@ var currentLang = 'ko';
 var elapsedKey = null;
 var currentResult = null, currentMeta = null;
 var toastTimer = null;
+var scanTimers = [];
+var RING_C0 = 2 * Math.PI * 84;
+var COBALT_TONE = ['fake_blessing','excuse','holiday','pet','brag','moved_on','weather','oneword','cold_cut','bait_apology'];
 
 function detectLang(){
   var nav = '';
@@ -1421,14 +2491,13 @@ function pad2(n){ return String(n).padStart(2, '0'); }
 function fmtDate(d){
   return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
 }
+function prefersReduced(){
+  try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+}
 
-/* --- static scaffolding --- */
 (function initStatic(){
-  for (var i = 0; i < 24; i++) {
-    var cell = document.createElement('span');
-    cell.className = 'cell';
-    scoreMeter.appendChild(cell);
-  }
+  var d = new Date();
+  inputNoEl.textContent = String(((d.getDate() * 37 + d.getHours() * 13 + d.getMinutes()) % 9000) + 1000);
 })();
 
 function buildSampleChips(){
@@ -1499,6 +2568,7 @@ function applyStaticLang(){
   var trackBar = document.querySelector('.track-bar');
   if (trackBar) trackBar.setAttribute('aria-label', t.ariaTrack);
   playBtn.setAttribute('aria-label', audio.paused ? t.playLabel : t.pauseLabel);
+  scanTag.textContent = t.scanTag;
   Array.prototype.forEach.call(langToggle.children, function(b){
     var on = b.dataset.lang === currentLang;
     b.classList.toggle('active', on);
@@ -1541,60 +2611,101 @@ function showToast(msg){
   toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3400);
 }
 
-/* --- analyze + render --- */
-function paintMeterCells(val){
-  var cells = scoreMeter.children;
-  var filled = Math.round(val / 100 * cells.length);
-  for (var i = 0; i < cells.length; i++) cells[i].classList.toggle('on', i < filled);
-}
-
-function animateScore(target){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { scoreNum.textContent = String(target); paintMeterCells(target); return; }
-  var t0 = performance.now(), dur = 760;
-  function frame(now){
-    var p = Math.min(1, (now - t0) / dur);
-    var e = 1 - Math.pow(1 - p, 3);
-    var cur = Math.round(target * e);
-    scoreNum.textContent = String(cur);
-    paintMeterCells(cur);
-    if (p < 1) requestAnimationFrame(frame);
+/* ---------- barcode (page) ---------- */
+function drawPageBarcode(seed){
+  barcodeBox.textContent = '';
+  var s = (seed >>> 0) || 1;
+  function rnd(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }
+  var total = 0, frag = document.createDocumentFragment();
+  for (var i = 0; i < 44; i++) {
+    var bar = document.createElement('i');
+    var w = 1 + Math.floor(rnd() * 2.6);
+    var h = 62 + Math.floor(rnd() * 38);
+    bar.style.width = w + 'px';
+    bar.style.height = h + '%';
+    bar.style.marginRight = (1 + Math.floor(rnd() * 2)) + 'px';
+    frag.appendChild(bar);
+    total += w + 2;
+    if (total > 200) break;
   }
-  requestAnimationFrame(frame);
+  barcodeBox.appendChild(frag);
 }
 
-function renderMetricRows(){
+/* ---------- result rendering ---------- */
+function renderMetrics(r){
   var labels = T().metricLabels;
   metricsBox.textContent = '';
   METRIC_KEYS.forEach(function(key, i){
     var row = document.createElement('div');
     row.className = 'metric';
-    var head = document.createElement('div');
-    head.className = 'metric-head';
+    var th = document.createElement('span');
+    th.className = 'thermo';
+    var fill = document.createElement('span');
+    fill.className = 'thermo-fill'; fill.id = 'fill_' + key;
+    th.appendChild(fill);
+    var body = document.createElement('div');
+    body.className = 'metric-body';
     var lab = document.createElement('span');
     lab.className = 'metric-label'; lab.textContent = labels[i];
     var val = document.createElement('span');
-    val.className = 'metric-val'; val.id = 'val_' + key; val.textContent = '0';
-    head.appendChild(lab); head.appendChild(val);
-    var track = document.createElement('div');
-    track.className = 'metric-track';
-    var fill = document.createElement('span');
-    fill.className = 'metric-fill'; fill.id = 'fill_' + key;
-    track.appendChild(fill);
-    row.appendChild(head); row.appendChild(track);
+    val.className = 'metric-val'; val.id = 'val_' + key; val.textContent = String(r.metrics[key]);
+    body.appendChild(lab); body.appendChild(val);
+    row.appendChild(th); row.appendChild(body);
     metricsBox.appendChild(row);
   });
 }
 
-function runAnalyze(){
-  var r = analyzeMessage(msgEl.value, elapsedKey, currentLang);
-  if (!r) {
-    showError(msgEl.value.trim() ? T().errorPunct : T().errorEmpty);
-    msgEl.focus();
+function setRingValue(val){
+  ringFill.style.transition = 'none';
+  ringFill.style.strokeDasharray = '0 ' + RING_C0;
+  void ringFill.getBoundingClientRect();
+  ringFill.style.transition = '';
+  ringFill.style.strokeDasharray = (RING_C0 * val / 100) + ' ' + RING_C0;
+}
+
+function animateNumber(target){
+  if (prefersReduced()) { scoreNum.textContent = String(target); return; }
+  var t0 = performance.now(), dur = 760;
+  function frame(now){
+    var p = Math.min(1, (now - t0) / dur);
+    var e = 1 - Math.pow(1 - p, 3);
+    scoreNum.textContent = String(Math.round(target * e));
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function clearScan(){
+  scanTimers.forEach(function(t){ clearTimeout(t); });
+  scanTimers = [];
+  scanBox.hidden = true;
+}
+
+function revealResult(r){
+  clearScan();
+  if (prefersReduced()) {
+    scoreNum.textContent = String(r.total);
+    ringFill.style.strokeDasharray = (RING_C0 * r.total / 100) + ' ' + RING_C0;
+    METRIC_KEYS.forEach(function(k){ var el = $('fill_' + k); if (el) el.style.height = r.metrics[k] + '%'; });
     return;
   }
-  hideError();
-  showResult(r, false);
+  requestAnimationFrame(function(){
+    scoreNum.textContent = '0';
+    animateNumber(r.total);
+    ringFill.style.strokeDasharray = (RING_C0 * r.total / 100) + ' ' + RING_C0;
+    METRIC_KEYS.forEach(function(k){ var el = $('fill_' + k); if (el) el.style.height = r.metrics[k] + '%'; });
+  });
+}
+
+function runScan(r){
+  var steps = T().scanSteps;
+  clearScan();
+  scanBox.hidden = false;
+  scanStep.textContent = steps[0];
+  scanBarFill.style.width = '6%';
+  scanTimers.push(setTimeout(function(){ scanStep.textContent = steps[1]; scanBarFill.style.width = '42%'; }, 360));
+  scanTimers.push(setTimeout(function(){ scanStep.textContent = steps[2]; scanBarFill.style.width = '76%'; }, 720));
+  scanTimers.push(setTimeout(function(){ scanBarFill.style.width = '100%'; revealResult(r); }, 1080));
 }
 
 function showResult(r, instant){
@@ -1611,9 +2722,19 @@ function showResult(r, instant){
   pctBadge.textContent = t.percentile.replace('{p}', r.percentile.toFixed(1));
   archLabel.textContent = r.archetype.label;
   archDesc.textContent = r.archetype.desc;
-  quoteBox.textContent = '“' + r.quote + '”';
+
+  signalLine.textContent = '';
+  r.signals.forEach(function(s){
+    var sp = document.createElement('span');
+    sp.textContent = s;
+    signalLine.appendChild(sp);
+  });
+
+  quoteBox.textContent = r.quote;
   verdictText.textContent = r.verdict;
   regretLine.innerHTML = t.regretHtml.replace('{n}', String(r.regretChance));
+  stampText.textContent = r.archetype.stamp;
+  stampBadge.classList.toggle('cobalt', COBALT_TONE.indexOf(r.archetypeKey) !== -1);
 
   diagLines.textContent = '';
   r.lines.forEach(function(s){
@@ -1622,38 +2743,55 @@ function showResult(r, instant){
     diagLines.appendChild(li);
   });
 
-  renderMetricRows();
-  scoreNum.textContent = '0';
-  paintMeterCells(0);
-  METRIC_KEYS.forEach(function(k){
-    $('val_' + k).textContent = String(r.metrics[k]);
-    $('fill_' + k).style.width = '0%';
-  });
+  renderMetrics(r);
+  drawPageBarcode(r.seed);
+
+  // restart stamp animation
+  stampBadge.style.animation = 'none';
+  void stampBadge.offsetWidth;
+  stampBadge.style.animation = '';
 
   viewInput.hidden = true;
   viewResult.hidden = false;
   window.scrollTo(0, 0);
 
+  scoreNum.textContent = '0';
+  setRingValue(0);
+  METRIC_KEYS.forEach(function(k){ var el = $('fill_' + k); if (el) el.style.height = '0%'; });
+
   if (instant) {
+    clearScan();
     scoreNum.textContent = String(r.total);
-    paintMeterCells(r.total);
-    METRIC_KEYS.forEach(function(k){ $('fill_' + k).style.width = r.metrics[k] + '%'; });
+    ringFill.style.strokeDasharray = (RING_C0 * r.total / 100) + ' ' + RING_C0;
+    METRIC_KEYS.forEach(function(k){ var el = $('fill_' + k); if (el) el.style.height = r.metrics[k] + '%'; });
+  } else if (prefersReduced()) {
+    revealResult(r);
   } else {
-    requestAnimationFrame(function(){
-      METRIC_KEYS.forEach(function(k){ $('fill_' + k).style.width = r.metrics[k] + '%'; });
-      animateScore(r.total);
-    });
+    runScan(r);
   }
+}
+
+function runAnalyze(){
+  var r = analyzeMessage(msgEl.value, elapsedKey, currentLang);
+  if (!r) {
+    showError(msgEl.value.trim() ? T().errorPunct : T().errorEmpty);
+    msgEl.focus();
+    return;
+  }
+  hideError();
+  showResult(r, false);
 }
 
 analyzeBtn.addEventListener('click', runAnalyze);
 backBtn.addEventListener('click', function(){
+  clearScan();
   viewResult.hidden = true;
   viewInput.hidden = false;
   window.scrollTo(0, 0);
   msgEl.focus({ preventScroll: true });
 });
 retryBtn.addEventListener('click', function(){
+  clearScan();
   msgEl.value = '';
   elapsedKey = null;
   syncCharCount();
@@ -1666,7 +2804,7 @@ retryBtn.addEventListener('click', function(){
   msgEl.focus({ preventScroll: true });
 });
 
-/* --- PNG export --- */
+/* ---------- PNG export ---------- */
 function exportReceipt(){
   if (!currentResult) return;
   var canvas = renderReceiptCanvas(currentResult, currentMeta);
@@ -1680,26 +2818,24 @@ function exportReceipt(){
     setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
     showToast(T().toastSaved);
   }
-  if (canvas.toBlob) {
-    canvas.toBlob(function(blob){ trigger(blob); }, 'image/png');
-  } else {
-    trigger(null);
-  }
+  if (canvas.toBlob) canvas.toBlob(function(blob){ trigger(blob); }, 'image/png');
+  else trigger(null);
 }
 saveBtn.addEventListener('click', exportReceipt);
 
-/* --- text summary copy --- */
+/* ---------- text summary ---------- */
 function buildSummary(r, meta){
   var t = T();
   var dash = '─'.repeat(18);
   return [
     t.shareHead.replace('{no}', meta.receiptNo),
     dash,
-    '“' + r.quote + '”',
+    r.quote,
     '',
     t.shareScore.replace('{total}', String(r.total)).replace('{tier}', r.tier),
     '   ' + t.percentile.replace('{p}', r.percentile.toFixed(1)),
     t.shareType.replace('{v}', r.archetype.label),
+    '   ' + r.signals.join(' · '),
     '',
     t.shareMetrics.replace('{e}', r.metrics.expect).replace('{r}', r.metrics.regret).replace('{g}', r.metrics.guard).replace('{n}', r.metrics.night),
     '',
@@ -1737,7 +2873,7 @@ function copySummary(){
 }
 copyBtn.addEventListener('click', copySummary);
 
-/* --- audio preview --- */
+/* ---------- audio preview ---------- */
 function fmtTime(t){
   if (!isFinite(t) || t < 0) t = 0;
   var m = Math.floor(t / 60), s = Math.floor(t % 60);
@@ -1780,7 +2916,7 @@ $('trackProgressHit').addEventListener('click', function(e){
   syncAudioTime();
 });
 
-/* --- ad slot (bottom of page only, never inside the receipt PNG) --- */
+/* ---------- ad slot (bottom of page only, never inside the receipt PNG) ---------- */
 function initAdSlot(){
   var slot = document.getElementById('adSlot');
   if (!slot) return;
@@ -1835,7 +2971,7 @@ function initAdSlot(){
   }
 }
 
-/* --- boot --- */
+/* ---------- boot ---------- */
 currentLang = detectLang();
 applyStaticLang();
 buildSampleChips();
@@ -1850,6 +2986,8 @@ window.__lingering = {
   renderReceiptCanvas: renderReceiptCanvas,
   buildSummary: buildSummary,
   LANG_DATA: LANG_DATA,
+  ARCH: ARCH,
+  ARCH_ORDER: ARCH_ORDER,
   ELAPSED_ORDER: ELAPSED_ORDER,
   getLang: function(){ return currentLang; },
   setLanguage: setLanguage,
